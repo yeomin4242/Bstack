@@ -1,10 +1,10 @@
-# Bstack 배포 정책 — 0.0.1
+# Bstack 배포 정책 — 0.0.2
 
 **로컬 개발과 팀 공유용 배포입니다.** Core 30 또는 Full 38 중 하나를 고릅니다. 별도 `bstack` CLI로 프로젝트에 플랫폼별 Skill을 설치하거나 ZIP을 호스트 플러그인으로 등록할 수 있습니다. 공개 Marketplace 제출이나 자동 설치를 이 릴리스의 완료 조건으로 주장하지 않습니다.
 
 ## 결정된 범위
 
-- 플러그인 ZIP은 **지침 파일과 호스트 설정**을 제공합니다. CLI 설치는 `bstack install --variant core --tools codex,claude-code,cursor --yes`로 시작합니다. CLI 배포 파일은 ZIP과 별도로 받습니다.
+- 플러그인 ZIP은 **지침 파일과 호스트 설정**을 제공합니다. CLI 설치는 `npx --yes bstack-cli install --variant core --tools codex,claude-code,cursor --yes`로 시작합니다. CLI 배포 파일은 ZIP과 별도로 받습니다.
 - 세 호스트의 기존 로컬 플러그인 기능을 사용합니다. **각 호스트에서 실제로 불러오기 전까지 상태는 `NOT RUN`**입니다.
 - Bstack은 여섯 개 **역할**을 정의하지만 Cursor/Claude Code의 네이티브 **하위 Agent**는 BMAD 역할 다섯 개만 노출합니다. Poteto는 엔지니어링 Skill이 최상위 세션에 적용하는 Owner 역할입니다.
 - Core와 Full은 플러그인 식별자 `bstack`을 공유합니다. 같은 호스트의 같은 범위에 둘 다 설치하지 않습니다.

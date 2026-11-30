@@ -1,4 +1,4 @@
-# Bstack 0.0.1 host acceptance
+# Bstack host acceptance
 
 Test against **real Cursor / Claude Code / Codex installations**. Record host version, variant, case ID, exact input, observed result, evidence and verdict. If an operation is expected to stop, record both the operation outcome and the test verdict.
 
@@ -30,7 +30,7 @@ Test against **real Cursor / Claude Code / Codex installations**. Record host ve
 
 See [host execution status](HOST_EXECUTION_STATUS.md) for outcomes with evidence.
 
-## 0.0.1 — Actual host acceptance gates (additional manual cases)
+## Actual host acceptance gates (additional manual cases)
 
 See the [Ticket E2E procedure](E2E_TICKET_ACCEPTANCE.md) for prompts and expected artifacts. Record each case independently for the tested host and variant.
 

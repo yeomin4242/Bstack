@@ -44,6 +44,6 @@ flowchart TD
 - A Poteto PR never automatically starts Babysit or Shipping. Shipping checks current head/base and independent evidence before authorized merge, and never marks Ticket done for Sofia.
 - Bstack's shared References are **instructions**, not enforced operating-system permissions or a hidden runtime.
 
-## 0.0.1 release gate: evidence, not file existence
+## Release gate: evidence, not file existence
 
 The route above is an **instructional workflow**, not a demonstrated host run. Before claiming it works end-to-end, execute the concrete [Sofia → Poteto Ticket acceptance scenario](E2E_TICKET_ACCEPTANCE.md) in the host and record outputs using [HOST_CHECKLIST.md](HOST_CHECKLIST.md). Local distribution and optional Marketplace boundaries are defined in [DISTRIBUTION.md](DISTRIBUTION.md). Recorded host-runtime outcomes are listed in [HOST_EXECUTION_STATUS.md](HOST_EXECUTION_STATUS.md).

@@ -1,4 +1,12 @@
-# Bstack 0.0.1 변경 기록
+# Bstack 변경 기록
+
+## 0.0.2
+
+- npm 패키지에 공개 GitHub 저장소와 프로젝트 홈페이지를 등록했습니다.
+- 두 README에서 영문·한국어 사용 가이드, Mermaid 작업별 흐름도, 설치 GIF로 바로 이동할 수 있습니다.
+- CLI와 Core·Full 플러그인 버전을 `0.0.2`로 맞췄습니다. [Core ZIP](bstack-core-0.0.2.zip) · [Full ZIP](bstack-full-0.0.2.zip) · [npm 배포본](https://www.npmjs.com/package/bstack-cli/v/0.0.2)
+
+## 0.0.1
 
 Core 30과 Full 38은 같은 이름의 로컬 플러그인으로 배포합니다. 두 변형의 `VERSION`과 Cursor·Claude Code·Codex Manifest, 배포 안내와 ZIP 파일명에 `0.0.1`을 사용합니다. 비교 출처는 원래의 v0.2.2 입력본입니다.
 

@@ -7,4 +7,4 @@ Explicit requests for an unavailable advanced Skill stop with instructions to sw
 Choose **one variant** under the `bstack` plugin identity; do not load both at once. See [advanced policy](engineering/references/optional-advanced.md).
 
 
-**0.0.1 distribution policy:** local host-native plugin use first; no simultaneous Core/Full installation, no automatic Marketplace publication. See [distribution](DISTRIBUTION.md) and [host status](HOST_EXECUTION_STATUS.md). The E2E contract is [manual](E2E_TICKET_ACCEPTANCE.md), not a test already passed.
+**Distribution policy:** local host-native plugin use first; no simultaneous Core/Full installation, no automatic Marketplace publication. See [distribution](DISTRIBUTION.md) and [host status](HOST_EXECUTION_STATUS.md). The E2E contract is [manual](E2E_TICKET_ACCEPTANCE.md), not a test already passed.

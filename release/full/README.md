@@ -26,7 +26,7 @@ Sofia uses [Initiative](templates/initiative.md), [Epic](templates/epic.md), and
 
 A named individual Skill ends at its own exit. Explicit multi-stage requests use `/bstack` and reset each stage's role at handoff. An explicit Plan-only request writes a Plan for even one Entry and stops. A separate Build request begins implementation. Core 30 and Full 38 differ in **public Skill entrypoints**; internal playbook prose may overlap, but a core run must not claim an uninstalled advanced Skill executed. See [routing](references/routing.md), [optional advanced](engineering/references/optional-advanced.md), and [Shipping](engineering/playbooks/shipping.md).
 
-## 0.0.1 release decision and remaining live validation
+## Distribution and live validation
 
 Install project skills with `bstack install --variant core --tools codex --yes` using the separate CLI, or register this ZIP using the host plugin loader. The precise Cursor, Claude Code and Codex steps and future Marketplace boundary are documented in [DISTRIBUTION.md](DISTRIBUTION.md).
 

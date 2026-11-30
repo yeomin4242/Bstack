@@ -4,4 +4,4 @@ This ZIP exposes **thirty core Skills plus eight advanced public Skill entrypoin
 
 Choose **one variant** with plugin identity `bstack`, not Core and Full together. Advanced Skills may still return BLOCKED when the host lacks required independent workers, tools or user authorization. See [advanced policy](engineering/references/optional-advanced.md).
 
-**0.0.1 distribution policy:** local host-native plugin use first; no simultaneous Core/Full installation, no automatic Marketplace publication. See [distribution](DISTRIBUTION.md) and [host status](HOST_EXECUTION_STATUS.md). The E2E contract is [manual](E2E_TICKET_ACCEPTANCE.md), not a test already passed.
+**Distribution policy:** local host-native plugin use first; no simultaneous Core/Full installation, no automatic Marketplace publication. See [distribution](DISTRIBUTION.md) and [host status](HOST_EXECUTION_STATUS.md). The E2E contract is [manual](E2E_TICKET_ACCEPTANCE.md), not a test already passed.

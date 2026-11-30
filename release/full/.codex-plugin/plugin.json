@@ -1,6 +1,6 @@
 {
   "name": "bstack",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "BMAD V7 planning and Ticket workflows with Poteto engineering playbooks; instruction-only.",
   "skills": "./skills/",
   "interface": {

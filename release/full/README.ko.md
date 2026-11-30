@@ -41,7 +41,7 @@ Bstack은 BMAD-METHOD의 기획·티켓 워크플로와 pstack의 엔지니어�
 - Core와 Full의 차이는 [공개 Skill 진입점](engineering/references/optional-advanced.md)입니다. Core에 내부 플레이북 문서가 있다고 해서 Arena나 Eval을 실행했다고 말하지 않습니다.
 - Shipping은 현재 PR·Base·Head·CI와 독립 검증 근거를 대조합니다. Rebase 후 이전 검증을 무조건 재사용하지 않습니다.
 
-## 0.0.1 — 남은 실사용 검증의 처리
+## 배포와 실사용 검증
 
 별도 CLI에서 `bstack install --variant core --tools codex --yes`로 프로젝트 Skill을 설정합니다. Cursor·Claude Code·Codex에서 이 ZIP을 플러그인으로 등록하는 절차는 [DISTRIBUTION.md](DISTRIBUTION.md)에 있습니다.
 

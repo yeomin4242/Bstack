@@ -1,6 +1,6 @@
 # Bstack
 
-[한국어](README.ko.md)
+[한국어](https://github.com/yeomin4242/Bstack/blob/main/README.ko.md)
 
 Bstack installs project-level skills for AI coding tools. Use them to write a product brief, turn an approved requirement into a ticket, plan the implementation, or review a change. Requirements, tickets, and plans live in your project so you can pick up the work in a later session.
 
@@ -34,10 +34,10 @@ See the [usage guide](https://github.com/yeomin4242/Bstack/blob/main/docs/usage.
 
 | Package | What's included |
 | --- | --- |
-| **Core** · 30 skills | Discovery, product requirements, UX, architecture, tickets, implementation, QA, code review, and pull request workflows. [Core skill list](release/core/CATALOG.md) |
-| **Full** · 38 skills | Everything in Core plus Arena, Swarm, Formal, Reflect, Party, Shard, Eval, and Customize. [Full skill list](release/full/CATALOG.md) |
+| **Core** · 30 skills | Discovery, product requirements, UX, architecture, tickets, implementation, QA, code review, and pull request workflows. [Core skill list](https://github.com/yeomin4242/Bstack/blob/main/release/core/CATALOG.md) |
+| **Full** · 38 skills | Everything in Core plus Arena, Swarm, Formal, Reflect, Party, Shard, Eval, and Customize. [Full skill list](https://github.com/yeomin4242/Bstack/blob/main/release/full/CATALOG.md) |
 
-Some Full skills depend on capabilities provided by your coding tool, such as worker delegation or verification tools. See the [0.0.1 validation report](release/FINAL_VALIDATION.md) for the tested workflows and results by host.
+Some Full skills depend on capabilities provided by your coding tool, such as worker delegation or verification tools. [Release notes and ZIP downloads](https://github.com/yeomin4242/Bstack/blob/main/release/CHANGELOG.md) · [0.0.1 host validation](https://github.com/yeomin4242/Bstack/blob/main/release/FINAL_VALIDATION.md)
 
 ## Project settings
 
@@ -50,10 +50,10 @@ npx bstack-cli status
 
 The setting is stored in `.bstack/config.json`. It applies when creating new artifacts. Existing artifacts stay where they are, and plans tied to a ticket stay beside the ticket.
 
-The [installation guide (Korean)](docs/installation.md) covers non-interactive installation, project layout, and ZIP setup.
+The [installation guide (Korean)](https://github.com/yeomin4242/Bstack/blob/main/docs/installation.md) covers non-interactive installation, project layout, and ZIP setup.
 
 ## Credits and license
 
 Bstack is an independent project that adapts planning and ticket workflows from BMAD-METHOD and engineering workflows from pstack. [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) · [pstack](https://github.com/cursor/plugins/tree/35a90942a7f02e1ebbc2443643179815f2147954/pstack)
 
-Bstack's own code and documentation are released under the [MIT License](LICENSE). Upstream authors, source revisions, and license texts are listed in the [third-party notices](THIRD_PARTY_NOTICES.md).
+Bstack's own code and documentation are released under the [MIT License](https://github.com/yeomin4242/Bstack/blob/main/LICENSE). Upstream authors, source revisions, and license texts are listed in the [third-party notices](https://github.com/yeomin4242/Bstack/blob/main/THIRD_PARTY_NOTICES.md).

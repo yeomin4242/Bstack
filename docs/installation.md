@@ -1,4 +1,4 @@
-# Bstack 0.0.1 설치
+# Bstack 0.0.2 설치
 
 Node.js 22 이상이 필요합니다. 설치할 프로젝트의 루트에서 실행합니다.
 
@@ -70,7 +70,7 @@ npx bstack-cli status \
   --directory /path/to/project
 ```
 
-인터넷 연결 없이 설치하려면 [npm의 0.0.1 tarball](https://registry.npmjs.org/bstack-cli/-/bstack-cli-0.0.1.tgz)을 미리 내려받아 `npx --offline --yes file:/path/to/bstack-cli-0.0.1.tgz`를 실행합니다. 저장소를 내려받은 경우 `node /path/to/Bstack/cli/bstack.mjs`로도 설치 메뉴를 열 수 있습니다.
+인터넷 연결 없이 설치하려면 [npm의 0.0.2 tarball](https://registry.npmjs.org/bstack-cli/-/bstack-cli-0.0.2.tgz)을 미리 내려받아 `npx --offline --yes file:/path/to/bstack-cli-0.0.2.tgz`를 실행합니다. 저장소를 내려받은 경우 `node /path/to/Bstack/cli/bstack.mjs`로도 설치 메뉴를 열 수 있습니다.
 
 `npx bstack-cli --list-tools`로 플랫폼 ID를 확인합니다. `antigravity`, `agy`, `antigravity-cli`는 같은 선택으로 처리합니다.
 

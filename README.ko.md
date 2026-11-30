@@ -1,6 +1,6 @@
 # Bstack
 
-[English](README.md)
+[English](https://github.com/yeomin4242/Bstack/blob/main/README.md)
 
 Bstack은 AI 코딩 도구에 기획, 구현, 검토 스킬을 추가합니다. 아이디어를 제품 요구사항으로 구체화하거나, 승인된 티켓의 구현 계획부터 잡을 수 있습니다. 요구사항과 티켓, 계획은 프로젝트에 남아 새 세션에서도 작업을 이어갈 수 있습니다.
 
@@ -34,10 +34,10 @@ npx bstack-cli
 
 | 패키지 | 구성 |
 | --- | --- |
-| **Core** · 스킬 30개 | 조사, 제품 요구사항, UX, 아키텍처, 티켓, 구현, QA, 리뷰, PR 점검·병합. [Core 스킬 목록](release/core/CATALOG.md) |
-| **Full** · 스킬 38개 | Core 전체에 Arena, Swarm, Formal, Reflect, Party, Shard, Eval, Customize 추가. [Full 스킬 목록](release/full/CATALOG.md) |
+| **Core** · 스킬 30개 | 조사, 제품 요구사항, UX, 아키텍처, 티켓, 구현, QA, 리뷰, PR 점검·병합. [Core 스킬 목록](https://github.com/yeomin4242/Bstack/blob/main/release/core/CATALOG.md) |
+| **Full** · 스킬 38개 | Core 전체에 Arena, Swarm, Formal, Reflect, Party, Shard, Eval, Customize 추가. [Full 스킬 목록](https://github.com/yeomin4242/Bstack/blob/main/release/full/CATALOG.md) |
 
-Full의 일부 스킬은 작업을 다른 에이전트에 위임하거나 검증 도구를 실행할 수 있어야 합니다. 도구별로 어디까지 실행을 확인했는지는 [0.0.1 검증 보고서](release/FINAL_VALIDATION.md)에 정리했습니다.
+Full의 일부 스킬은 작업을 다른 에이전트에 위임하거나 검증 도구를 실행할 수 있어야 합니다. [변경 기록 및 ZIP 다운로드](https://github.com/yeomin4242/Bstack/blob/main/release/CHANGELOG.md) · [0.0.1 도구별 검증 결과](https://github.com/yeomin4242/Bstack/blob/main/release/FINAL_VALIDATION.md)
 
 ## 프로젝트 설정
 
@@ -50,10 +50,10 @@ npx bstack-cli status
 
 설정은 `.bstack/config.json`에 저장됩니다. 기존 산출물은 원래 위치에서 이어서 쓰고, 티켓에 연결된 계획은 해당 티켓 옆에 저장합니다.
 
-자동 설치, 설치 후 폴더 구조, ZIP 설치 방법은 [설치 안내](docs/installation.md)에서 확인할 수 있습니다.
+자동 설치, 설치 후 폴더 구조, ZIP 설치 방법은 [설치 안내](https://github.com/yeomin4242/Bstack/blob/main/docs/installation.md)에서 확인할 수 있습니다.
 
 ## 출처와 라이선스
 
 Bstack은 BMAD-METHOD의 기획·티켓 워크플로와 pstack의 엔지니어링 절차를 바탕으로 만든 독립 프로젝트입니다. [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) · [pstack](https://github.com/cursor/plugins/tree/35a90942a7f02e1ebbc2443643179815f2147954/pstack)
 
-Bstack에서 작성한 코드와 문서는 [MIT 라이선스](LICENSE)로 공개합니다. 원본 프로젝트의 저작권자, 참조 커밋, 라이선스 전문은 [제3자 고지](THIRD_PARTY_NOTICES.md)에 있습니다.
+Bstack에서 작성한 코드와 문서는 [MIT 라이선스](https://github.com/yeomin4242/Bstack/blob/main/LICENSE)로 공개합니다. 원본 프로젝트의 저작권자, 참조 커밋, 라이선스 전문은 [제3자 고지](https://github.com/yeomin4242/Bstack/blob/main/THIRD_PARTY_NOTICES.md)에 있습니다.
