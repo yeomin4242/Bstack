@@ -1,0 +1,59 @@
+# Bstack
+
+[한국어](README.ko.md)
+
+Bstack installs project-level skills for AI coding tools. Use them to write a product brief, turn an approved requirement into a ticket, plan the implementation, or review a change. Requirements, tickets, and plans live in your project so you can pick up the work in a later session.
+
+## Quick start
+
+You need Node.js 22 or later and a coding tool from the table below. Run this command from your project folder.
+
+```sh
+npx bstack-cli
+```
+
+Use the arrow keys to choose Core or Full and press Enter. On the next screen, toggle your coding tools with Space and press Enter again. At the output folder prompt, press Enter to use `_bstack-output/` or type a path of your choice.
+
+![The Bstack installer running in iTerm, from package selection to the installation summary](https://raw.githubusercontent.com/yeomin4242/Bstack/main/docs/installation.gif)
+
+Open a new session in the same project and select the Bstack skill for your tool.
+
+| Coding tool | Start with Bstack |
+| --- | --- |
+| Codex | `$bstack` |
+| Claude Code | `/bstack` |
+| Cursor | `/bstack` |
+| Google Antigravity CLI (`agy`) | Check `/skills`, then use `/bstack` |
+| Gemini CLI | Ask Gemini to use the `bstack` skill |
+
+Try a request such as “Write a plan for this approved ticket and stop after saving it.” When you're ready to implement the plan, make a separate request using the `bstack-build` skill. For a single task such as drafting a PRD, you can start with `bstack-prd` directly.
+
+See the [usage guide](https://github.com/yeomin4242/Bstack/blob/main/docs/usage.md) for skill selection and example prompts, or jump to the [workflow diagrams](https://github.com/yeomin4242/Bstack/blob/main/docs/usage.md#workflow-diagrams).
+
+## Core or Full
+
+| Package | What's included |
+| --- | --- |
+| **Core** · 30 skills | Discovery, product requirements, UX, architecture, tickets, implementation, QA, code review, and pull request workflows. [Core skill list](release/core/CATALOG.md) |
+| **Full** · 38 skills | Everything in Core plus Arena, Swarm, Formal, Reflect, Party, Shard, Eval, and Customize. [Full skill list](release/full/CATALOG.md) |
+
+Some Full skills depend on capabilities provided by your coding tool, such as worker delegation or verification tools. See the [0.0.1 validation report](release/FINAL_VALIDATION.md) for the tested workflows and results by host.
+
+## Project settings
+
+The installer keeps its settings in `.bstack/` and registers skills where your selected coding tools can find them. To send new Bstack documents to `docs/`, update the project's output folder.
+
+```sh
+npx bstack-cli config --output-folder docs
+npx bstack-cli status
+```
+
+The setting is stored in `.bstack/config.json`. It applies when creating new artifacts. Existing artifacts stay where they are, and plans tied to a ticket stay beside the ticket.
+
+The [installation guide (Korean)](docs/installation.md) covers non-interactive installation, project layout, and ZIP setup.
+
+## Credits and license
+
+Bstack is an independent project that adapts planning and ticket workflows from BMAD-METHOD and engineering workflows from pstack. [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) · [pstack](https://github.com/cursor/plugins/tree/35a90942a7f02e1ebbc2443643179815f2147954/pstack)
+
+Bstack's own code and documentation are released under the [MIT License](LICENSE). Upstream authors, source revisions, and license texts are listed in the [third-party notices](THIRD_PARTY_NOTICES.md).

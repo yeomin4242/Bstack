@@ -1,0 +1,25 @@
+{
+  "name": "bstack-cli",
+  "version": "0.0.1",
+  "description": "Install Bstack skills in Codex, Claude Code, Cursor, Antigravity, and Gemini CLI projects",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yeomin4242/Bstack.git"
+  },
+  "homepage": "https://github.com/yeomin4242/Bstack#readme",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "bstack": "cli/bstack.mjs" },
+  "engines": { "node": ">=22" },
+  "files": [
+    "THIRD_PARTY_NOTICES.md",
+    "licenses/",
+    "cli/",
+    "docs/installation.md",
+    "docs/usage.md",
+    "docs/usage.ko.md",
+    "docs/workflows/",
+    "release/core",
+    "release/full"
+  ]
+}

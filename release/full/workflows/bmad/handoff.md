@@ -1,0 +1,44 @@
+# Handoff — BMAD planning/Ticket roles → Poteto
+
+## Minimal accountable handoff
+
+| Field | Origin | Receiving responsibility |
+|---|---|---|
+| Goal and observable Done-when | Actual user/approved product decision | Preserve; do not reduce or invent |
+| Scope, exclusions, Constraints | Sofia's Ticket / authorized source | Implement within boundaries |
+| Owning paths | Initiative → refined Epic → planned `[[entry]]`, or standalone backlog | Resolve by owning path and local ID |
+| Requirements | Qualified parent/child `R<n>` and source IDs | Follow settled intent; report conflicts to Sofia |
+| Acceptance | Existing Entry `verify` or approved Story criteria | Plan may add runnable technical checks; not new product behavior |
+| UX/architecture | Actual companion document path or URL | Read only relevant adopted decisions |
+| Baseline and code area | Git state when observed | Plan-only drafts may leave `baseline_revision` blank. Build records the actual HEAD immediately before its first code edit. |
+| Risk, unresolved decisions, permissions | Source-supported facts and user/host grants | Do not manufacture approval or launch a forbidden action |
+
+Example Ticket ref: `workspace/initiative-checkout/tickets/epic-cart/tickets/tickets.toml → [[entry]] id=1`. `R1` by itself is **not** globally unique.
+
+## Stage transition
+
+1. Finish current stage and record the artifact paths, factual decisions and unresolved gaps. Handoff *files and facts*, not the previous Agent's persona or a pretend independent conversation.
+2. Previous Owner releases its stage authority. New Owner activates its own role/Skill and reads authoritative files first. Only one Engineering Owner is active for a code change.
+3. Poteto verifies the owning path and local ID before writing a Plan. If the Entry lives directly under an Initiative and its routing is unresolved, return its existing path and ID to Sofia and stop with no file writes. For a resolved Epic Entry, read Epic Requirements and the applicable Sources/Companions. Use the owning Ticket for standalone backlog work. For a small direct task without a Ticket, use bounded user intent and reproducible acceptance without creating planning files.
+4. Missing product decisions go to John/Sally/Winston and Sofia. Poteto may select engineering details but must not silently modify Sofia's derived Requirements.
+5. Distinguish `built`, `done`, `MERGED`, and Epic closure; none implies another.
+
+## Direct Skill versus multi-stage `/bstack`
+
+- An explicitly named individual Skill runs to **its own** exit and stops, even if the message requests follow-up stages; name the follow-up Skill and necessary artifact.
+- An explicitly multi-stage `/bstack` request can proceed through the stages **within that request** with one Owner at a time. Stop at missing decisions/approval, unsupported capabilities, or a requested plan-only/read-only exit.
+- Investigation ends with a report. A Plan-only invocation ends when the Plan file is written. Check for a new, explicit Build request before implementing. Babysit and Shipping each require their own request.
+
+See [routing](../../references/routing.md), [Ticket templates](../../templates/ticket-tree-examples.md), and [Story execution plan](../../templates/story-plan.md).
+
+## End-to-end contract check (per handoff)
+
+Before Sofia describes an Entry as ready for Poteto, record **all of these from actual files**, not from a role's memory:
+
+1. **Qualified identity:** owning initiative path → Epic path → the correct `tickets/tickets.toml` → local `[[entry]].id` (or the concrete standalone backlog file). Bare `R1` / `1` is not enough.
+2. **Approved intent:** PRD/source path, accepted user decisions (if any), Epic `refined` status, stable `covers` references and readable Constraints. If not approved, state `UNAPPROVED` and halt the dependent stage.
+3. **Executable acceptance:** actual `[[entry]].verify`, known prerequisites in `after`, unresolved `unknown` or `hitl` work. Missing runnable acceptance means return to Sofia, not an invented Poteto test.
+4. **Engineering boundary:** Poteto may add code-level checks and a Plan, but may not change Sofia's product Requirements, create an approval, or silently mark a Ticket `done`.
+5. **Allowed next action:** record whether the user requested a Plan, implementation or another scoped action. When the request is Plan-only, the only write is the Plan file. During Build, capture the actual first-edit baseline and preserve it on resume. Use the [Board workflow](board.md) to read Ticket completion.
+
+A source-backed handoff may be represented as a concise message with these fields; **no additional manifest or new persistent file is required**. A concrete manual test, including negative cases, is documented in [Sofia → Poteto E2E](../../E2E_TICKET_ACCEPTANCE.md). The fixture there is illustrative and not evidence of an actual host run.

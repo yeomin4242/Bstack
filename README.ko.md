@@ -1,0 +1,59 @@
+# Bstack
+
+[English](README.md)
+
+Bstack은 AI 코딩 도구에 기획, 구현, 검토 스킬을 추가합니다. 아이디어를 제품 요구사항으로 구체화하거나, 승인된 티켓의 구현 계획부터 잡을 수 있습니다. 요구사항과 티켓, 계획은 프로젝트에 남아 새 세션에서도 작업을 이어갈 수 있습니다.
+
+## 빠른 시작
+
+Node.js 22 이상과 아래 표에 있는 도구가 하나 이상 필요합니다. 프로젝트 폴더에서 다음 명령을 실행합니다.
+
+```sh
+npx bstack-cli
+```
+
+방향키로 Core 또는 Full을 고른 뒤 Enter를 누릅니다. 다음 화면에서는 스페이스바로 플랫폼을 선택하고 Enter로 확정합니다. 산출물 경로를 입력하거나 Enter를 눌러 기본값인 `_bstack-output/`을 사용합니다.
+
+![iTerm에서 패키지 선택부터 Bstack 설치 완료까지](https://raw.githubusercontent.com/yeomin4242/Bstack/main/docs/installation.gif)
+
+설치가 끝나면 같은 프로젝트에서 새 세션을 열고 Bstack 스킬을 실행합니다.
+
+| 도구 | 시작 방법 |
+| --- | --- |
+| Codex | `$bstack` |
+| Claude Code | `/bstack` |
+| Cursor | `/bstack` |
+| Google Antigravity CLI (`agy`) | `/skills`로 확인한 뒤 `/bstack` |
+| Gemini CLI | `bstack` 스킬을 사용해 달라고 요청 |
+
+처음에는 “승인된 티켓의 구현 계획을 작성하고, 저장한 뒤 멈춰줘”처럼 요청해 보세요. 구현을 시작할 때는 `bstack-build` 스킬을 별도로 호출합니다. PRD 초안만 필요하다면 `bstack-prd`로 바로 시작할 수 있습니다.
+
+작업에 맞는 스킬과 예제 요청은 [사용 가이드](https://github.com/yeomin4242/Bstack/blob/main/docs/usage.ko.md), 단계별 순서와 분기 조건은 [작업별 흐름도](https://github.com/yeomin4242/Bstack/blob/main/docs/usage.ko.md#작업별-흐름도)에서 확인할 수 있습니다.
+
+## Core와 Full
+
+| 패키지 | 구성 |
+| --- | --- |
+| **Core** · 스킬 30개 | 조사, 제품 요구사항, UX, 아키텍처, 티켓, 구현, QA, 리뷰, PR 점검·병합. [Core 스킬 목록](release/core/CATALOG.md) |
+| **Full** · 스킬 38개 | Core 전체에 Arena, Swarm, Formal, Reflect, Party, Shard, Eval, Customize 추가. [Full 스킬 목록](release/full/CATALOG.md) |
+
+Full의 일부 스킬은 작업을 다른 에이전트에 위임하거나 검증 도구를 실행할 수 있어야 합니다. 도구별로 어디까지 실행을 확인했는지는 [0.0.1 검증 보고서](release/FINAL_VALIDATION.md)에 정리했습니다.
+
+## 프로젝트 설정
+
+설치기는 `.bstack/`에 설정을 저장하고, 선택한 도구가 읽을 수 있는 위치에 스킬을 등록합니다. 새 산출물을 `docs/`에 저장하려면 다음 명령으로 경로를 바꿉니다.
+
+```sh
+npx bstack-cli config --output-folder docs
+npx bstack-cli status
+```
+
+설정은 `.bstack/config.json`에 저장됩니다. 기존 산출물은 원래 위치에서 이어서 쓰고, 티켓에 연결된 계획은 해당 티켓 옆에 저장합니다.
+
+자동 설치, 설치 후 폴더 구조, ZIP 설치 방법은 [설치 안내](docs/installation.md)에서 확인할 수 있습니다.
+
+## 출처와 라이선스
+
+Bstack은 BMAD-METHOD의 기획·티켓 워크플로와 pstack의 엔지니어링 절차를 바탕으로 만든 독립 프로젝트입니다. [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) · [pstack](https://github.com/cursor/plugins/tree/35a90942a7f02e1ebbc2443643179815f2147954/pstack)
+
+Bstack에서 작성한 코드와 문서는 [MIT 라이선스](LICENSE)로 공개합니다. 원본 프로젝트의 저작권자, 참조 커밋, 라이선스 전문은 [제3자 고지](THIRD_PARTY_NOTICES.md)에 있습니다.

@@ -1,0 +1,11 @@
+{
+  "name": "bstack",
+  "version": "0.0.1",
+  "description": "BMAD V7 planning and Ticket workflows with Poteto engineering playbooks; instruction-only.",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Bstack",
+    "shortDescription": "BMAD planning and Poteto engineering",
+    "longDescription": "A Markdown-first collection of product planning, Ticket-as-Spec, and evidence-based engineering Skills."
+  }
+}

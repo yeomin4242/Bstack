@@ -1,0 +1,33 @@
+# Bstack — instruction-only agent skills plugin
+
+Bstack combines five **BMAD V7** planning/ticket roles and a **Poteto** engineering-owner role adapted from pstack `/poteto-mode`. This plugin ZIP contains instructions and host manifests. Bstack also ships a separate project installer.
+
+Two alternate distributions are provided: **Core 30 Skills** and **Full 38 Skills** (the extra eight are advanced). Install only one variant under the `bstack` plugin name. Both variants contain six role profiles, 23 engineering playbooks, 24 principles, five BMAD Ticket workflows and eight shared reference guides.
+
+## Host-native use
+
+Keep the entire `bstack/` directory together.
+
+- **Cursor**: `.cursor-plugin/plugin.json`; import the whole folder as a local plugin. The host discovers 30 or 38 Skills and five native BMAD subagents. Poteto is activated in the owning session through an Engineering Skill.
+- **Claude Code**: `.claude-plugin/plugin.json`; for development `claude --plugin-dir ./bstack`. Claude Skills are namespaced, e.g. `/bstack:bstack-prd` or `/bstack:bstack-build`.
+- **Codex**: `.codex-plugin/plugin.json`; register the entire plugin in the supported plugin manager. Roles are read via selected Skills, not asserted as native subagents.
+
+See `adapters/` for host-specific instructions, `CATALOG.md` for the Skill catalog, `FINAL_WORKFLOW.md` for the end-to-end path, `THIRD_PARTY_NOTICES.md` for attribution, and `HOST_CHECKLIST.md` for live acceptance cases.
+
+**Direct Skill requests are never rerouted.** A multi-stage request has one Owner per stage. Poteto owns Engineering playbooks, worker delegation and code verification; Sofia owns Ticket requirements. A PR does not imply merging or Ticket completion. Instruction documents are not enforced operating-system permissions.
+
+## Credits and license
+
+Bstack is an independent project that adapts planning and ticket workflows from BMAD-METHOD and engineering workflows from pstack. Bstack-authored work is released under the MIT License. The upstream license texts and credits accompany this package. [Bstack MIT License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+## Canonical Ticket / handoff format
+
+Sofia uses [Initiative](templates/initiative.md), [Epic](templates/epic.md), and [Ticket Tree examples](templates/ticket-tree-examples.md) as **Markdown writing aids**, including `[[epic]]` / `[[entry]]` TOML examples. Poteto records work in a separate [Story Plan](templates/story-plan.md) with frontmatter `ticket`, `status`, `baseline_revision`; the optional [decision log example](templates/memlog-example.md) is a Bstack adaptation and does not overwrite native BMAD logs.
+
+A named individual Skill ends at its own exit. Explicit multi-stage requests use `/bstack` and reset each stage's role at handoff. An explicit Plan-only request writes a Plan for even one Entry and stops. A separate Build request begins implementation. Core 30 and Full 38 differ in **public Skill entrypoints**; internal playbook prose may overlap, but a core run must not claim an uninstalled advanced Skill executed. See [routing](references/routing.md), [optional advanced](engineering/references/optional-advanced.md), and [Shipping](engineering/playbooks/shipping.md).
+
+## 0.0.1 release decision and remaining live validation
+
+Install project skills with `bstack install --variant core --tools codex --yes` using the separate CLI, or register this ZIP using the host plugin loader. The precise Cursor, Claude Code and Codex steps and future Marketplace boundary are documented in [DISTRIBUTION.md](DISTRIBUTION.md).
+
+See [host execution status](HOST_EXECUTION_STATUS.md) for observed results and unexecuted cases.

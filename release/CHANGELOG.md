@@ -1,0 +1,47 @@
+# Bstack 0.0.1 변경 기록
+
+Core 30과 Full 38은 같은 이름의 로컬 플러그인으로 배포합니다. 두 변형의 `VERSION`과 Cursor·Claude Code·Codex Manifest, 배포 안내와 ZIP 파일명에 `0.0.1`을 사용합니다. 비교 출처는 원래의 v0.2.2 입력본입니다.
+
+배포 작업본과 npm 패키지 내부에서 `release/core/`와 `release/full/`을 사용합니다. ZIP 이름에도 변형과 버전을 표시합니다. [Core ZIP](bstack-core-0.0.1.zip) · [Full ZIP](bstack-full-0.0.1.zip)
+
+| 변경 파일 | 사용자에게 보이는 동작 |
+|---|---|
+| `skills/bstack/SKILL.md`, `skills/bstack-build/SKILL.md`, `references/routing.md`, `references/contracts.md`, `engineering/references/routing.md`, `engineering/playbooks/multi-phase-plan.md`, `workflows/bmad/handoff.md`, `templates/story-plan.md` | 단일 Entry도 Plan-only 호출로 계획 파일을 만들고 종료합니다. 별도로 Build를 요청해야 구현하며 첫 코드 편집 직전에 기준 HEAD를 기록합니다. |
+| `workflows/bmad/slice.md`, `templates/ticket-tree-examples.md`, `skills/bstack-stories/SKILL.md`, `references/tickets.md` | 새 Entry는 정제된 Epic을 소유자로 둡니다. 독립 작업은 backlog 또는 직접 Poteto 요청으로 처리합니다. 기존 Initiative 직속 Entry는 경로와 ID를 보존합니다. |
+| `workflows/bmad/board.md`, `skills/bstack-tickets/SKILL.md`, `templates/memlog-example.md`, `templates/story-plan.md` | Ticket 완료는 소유 Ticket의 승인 기록 또는 프로젝트가 지정한 트래커에서 읽습니다. Plan의 실행 상태와 완료 판정을 따로 표시합니다. |
+| `E2E_TICKET_ACCEPTANCE.md`, `HOST_CHECKLIST.md`, `HOST_EXECUTION_STATUS.md`, `DISTRIBUTION.md`, `adapters/codex/README.md`, `FINAL_REVIEW.md`, `FINAL_WORKFLOW.md`, `README.md`, `README.ko.md`, `PACKAGE_VARIANT.md` | 호스트·변형별 파일럿과 배포 기준, 실제 테스트 상태, Codex 네이티브 Skill 이름을 제공합니다. Shipping의 실제 병합과 기대된 차단을 별도 판정합니다. |
+
+실제 시험의 범위와 로그는 [검증 보고서](FINAL_VALIDATION.md)에 있습니다.
+
+프로젝트용 `bstack` CLI에서 Core·Full과 Codex·Claude Code·Cursor·Google Antigravity(`agy`)·Gemini CLI를 선택할 수 있습니다. Antigravity는 `.agents/skills/`에서 Skill을 읽고 `.agents/agents/`에 BMAD 하위 Agent를 등록합니다. Codex와 Antigravity, 그리고 함께 선택한 Cursor·Gemini CLI는 Skill 폴더를 공유합니다. 기존 사용자 파일과 충돌하면 쓰기 전에 멈춥니다. [CLI 설치 및 프로젝트 구조](../docs/installation.md)
+
+터미널에서 `bstack`을 실행하면 ASCII 배너와 설치 메뉴가 열립니다. Core·Full 설명을 읽고 방향키로 고르며, 플랫폼은 스페이스바로 여러 개 선택합니다. 완료 화면에서 Skill 경로와 카탈로그, 설정 파일, 플랫폼별 첫 호출, 상태 확인과 재설치 인수를 확인합니다. [설치 메뉴 사용법](../docs/installation.md#터미널에서-선택) · [Core·Full 구성](../docs/installation.md#core-30과-full-38-구성)
+
+새 Bstack 산출물은 기본적으로 프로젝트의 `_bstack-output/`에 저장합니다. 설치 화면 또는 `--output-folder`에서 경로를 지정하고, 설치 후에는 `bstack config --output-folder`로 바꿀 수 있습니다. 설정은 `.bstack/config.json`에 저장되며 기존 산출물은 현재 경로에서 계속 작업합니다. [산출물 경로 설정](../docs/installation.md#산출물-경로-설정)
+
+Bstack 자체 코드와 문서에 MIT 라이선스를 적용했습니다. README에 BMAD-METHOD와 pstack의 출처를 명시했고, npm 배포 파일과 Core·Full ZIP에 Bstack의 `LICENSE`, 제3자 고지, 고정 커밋의 원본 라이선스 전문을 동봉했습니다. [Bstack MIT 라이선스](../LICENSE) · [제3자 고지](../THIRD_PARTY_NOTICES.md)
+
+## Codex 후속 검증에서 고친 동작
+
+Core의 Build 직접 호출에 계획만 요청했을 때 기존 Plan이 수정됐습니다. 두 변형의 `skills/bstack-build/SKILL.md`에서 계획 전용 요청의 종료 조건을 앞에 배치하고, 기존 Plan을 포함한 파일 쓰기를 허용하지 않는다고 명시했습니다. 이 경우 Codex에는 `bstack:bstack`을 선택하라고 안내합니다.
+
+Full의 첫 Build는 제품 코드 편집 이후에 Plan baseline을 기록했습니다. 두 변형 모두 첫 코드 편집이나 구현 위임 전에 baseline을 Plan에 쓰고 다시 읽게 했습니다. 재개 시에는 기존 baseline과 현재 HEAD를 각각 읽습니다.
+
+Core의 중단 기록에 잘못된 PRD 상대 링크가 생겼습니다. 변경된 Plan의 참조는 Plan 파일이 있는 폴더를 기준으로 확인하도록 Build 지침을 보강했습니다.
+
+## Ticket 경로 보강
+
+- Build는 Ticket의 소유 경로와 로컬 ID를 먼저 확인합니다. 기존 Initiative 직속 Entry의 경로 판단이 남아 있으면 Build와 Plan-only 모두 파일 쓰기 전에 멈춥니다.
+- Board는 기존 직속 Entry의 위치와 계획 상태를 표시하고, 실행 인계 가능 여부를 따로 보여 줍니다.
+- 티켓 없는 소규모 직접 수정은 기존 코드와 실행 결과를 확인하며 별도 Ticket이나 Story Plan을 생성하지 않습니다.
+
+## Codex 갱신과 재검증
+
+- 같은 버전의 로컬 소스를 교체한 다음 네이티브 설치를 다시 실행하는 절차를 Codex 설치 안내에 추가했습니다.
+- 동일 버전 갱신과 Build·재개·Board 재실행 스크립트는 로컬에 보관합니다.
+- 격리된 Gitea의 실제 PR과 트래커로 Shipping의 병합·보류, Board의 상태 분리와 기준 선택을 검증했습니다. 검증 절차와 ZIP 검사 코드를 저장소에 남겼습니다.
+
+## 병합 직전 변경 방어
+
+- Forge가 이전 head를 거절하면 기존 시도를 끝내고 최신 PR 상태를 다시 조회합니다. 새 head/base에 맞는 검증을 요구하고 자동 재시도와 대기열 등록을 금지합니다.
+- 첫 Gitea 시험에서는 base가 최종 조회 뒤 이동해도 병합됐습니다. 정확한 base 고정이 승인 조건이면 쓰기 시점에 그 SHA를 강제하는 기능이 확인된 경우에만 병합을 요청합니다.
