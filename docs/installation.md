@@ -12,6 +12,17 @@ npx bstack-cli
 
 완료 화면에서 설치 위치, 산출물 경로, 전체 Skill 목록을 담은 `CATALOG.md`, 호스트별 첫 호출을 확인합니다. `Verify`와 `Reinstall`은 위에서 실행한 `npx` 명령 뒤에 붙이는 인수입니다.
 
+## 기존 설치 업데이트
+
+프로젝트 루트에서 아래 명령을 실행합니다. 기존 Core·Full 선택, 플랫폼, 산출물 경로를 다시 사용하며, 작성한 문서는 기존 위치에 유지됩니다.
+
+```sh
+npx bstack-cli@latest install --yes
+npx bstack-cli@latest status
+```
+
+직접 변경한 관리 파일이 있으면 설치기가 경로를 표시하고 업데이트 전에 멈춥니다. 그 파일의 변경을 보존한 뒤 충돌을 정리하고 다시 실행합니다. 업데이트가 끝나면 코딩 도구에서 새 세션을 시작합니다.
+
 ## 산출물 경로 설정
 
 기본값은 프로젝트의 `_bstack-output/`입니다. 대화형 설치에서 `Output folder`에 `docs`나 원하는 경로를 입력할 수 있습니다. 자동 설치에서는 `--output-folder docs`를 붙입니다.

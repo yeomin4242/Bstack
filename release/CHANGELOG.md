@@ -4,6 +4,7 @@
 
 - Antigravity에서 하위 에이전트 호출과 결과 도착을 구분합니다. Party가 먼저 반환되면 대기 중인 역할과 받은 의견을 표시합니다.
 - `bstack status`가 CLI 버전과 플랫폼별 하위 에이전트 정의를 확인합니다.
+- 기존 설치에서 `npx bstack-cli@latest install --yes`로 업데이트하는 방법을 문서에 추가했습니다. 공개된 `0.0.1`에서 설정과 프로젝트 문서를 유지하고, 직접 수정한 관리 파일을 만나면 변경 없이 멈추는 것을 확인했습니다.
 - Build는 작업 단위의 위임과 검증 상태를 Plan에 기록하고 재개할 때 기존 결과를 확인합니다.
 - 설치 화면과 문서에 Grok Build 데스크톱의 새 이름을 반영했습니다. `--tools grok-build`와 `--tools cursor`는 같은 프로젝트 구성을 사용합니다.
 - Codex 프로젝트 설치에 여섯 역할을 등록하고 Party, Arena, Swarm, Code Review, Eval의 하위 에이전트 호출을 보강했습니다. [Core ZIP](bstack-core-0.0.3.zip) · [Full ZIP](bstack-full-0.0.3.zip) · [npm 설치용 tarball](bstack-cli-0.0.3.tgz)

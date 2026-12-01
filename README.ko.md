@@ -41,6 +41,16 @@ npx bstack-cli
 
 Full의 일부 스킬은 작업을 다른 에이전트에 위임하거나 검증 도구를 실행할 수 있어야 합니다. [변경 기록 및 ZIP 다운로드](https://github.com/yeomin4242/Bstack/blob/main/release/CHANGELOG.md) · [도구별 검증 결과](https://github.com/yeomin4242/Bstack/blob/main/release/core/HOST_EXECUTION_STATUS.md)
 
+## 기존 설치 업데이트
+
+프로젝트 폴더에서 실행합니다.
+
+```sh
+npx bstack-cli@latest install --yes
+```
+
+기존 Core·Full 선택, 플랫폼, 산출물 경로, 프로젝트 문서를 유지합니다. Bstack이 관리하는 파일을 직접 수정했다면 설치기가 해당 경로를 표시하고 변경 전에 멈춥니다. 업데이트한 뒤에는 코딩 도구에서 새 세션을 여세요.
+
 ## 프로젝트 설정
 
 설치기는 `.bstack/`에 설정을 저장하고, 선택한 도구가 읽을 수 있는 위치에 스킬을 등록합니다. 새 산출물을 `docs/`에 저장하려면 다음 명령으로 경로를 바꿉니다.

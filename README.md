@@ -41,6 +41,16 @@ Use `bstack` to write an implementation Plan and `bstack-build` to carry it out.
 
 Some Full skills depend on capabilities provided by your coding tool, such as worker delegation or verification tools. [Release notes and ZIP downloads](https://github.com/yeomin4242/Bstack/blob/main/release/CHANGELOG.md) · [Host validation](https://github.com/yeomin4242/Bstack/blob/main/release/core/HOST_EXECUTION_STATUS.md)
 
+## Update an existing installation
+
+Run this from your project folder.
+
+```sh
+npx bstack-cli@latest install --yes
+```
+
+Bstack keeps your Core or Full choice, selected platforms, output folder, and existing project documents. If you edited a file managed by Bstack, the installer reports its path and stops before making changes. Open a new session in your coding tool after updating.
+
 ## Project settings
 
 The installer keeps its settings in `.bstack/` and registers skills where your selected coding tools can find them. To send new Bstack documents to `docs/`, update the project's output folder.
