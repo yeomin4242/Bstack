@@ -1,12 +1,13 @@
 {
   "name": "bstack",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "BMAD V7 planning and Ticket workflows with Poteto engineering playbooks; instruction-only.",
   "agents": [
     "./agents/analyst.md",
     "./agents/product-manager.md",
     "./agents/ux-designer.md",
     "./agents/architect.md",
-    "./agents/product-owner.md"
+    "./agents/product-owner.md",
+    "./agents/poteto.md"
   ]
 }

@@ -21,8 +21,8 @@ description: "Review code changes for bugs, scope or regressions. Not for Produc
 
 ## Procedure
 1. Identify base/head/current diff, accepted behavior and changed surfaces.
-2. Inspect correctness, API compatibility, tests, failure paths, concurrency and security-sensitive boundaries relevant to the diff.
-3. Use independent reading/worker contexts when available, but verify claims against actual code. Avoid speculative lint/style noise.
+2. Assign distinct review lenses to read-only host subagents when available using [Host agent calls](../../engineering/references/delegation.md#host-agent-calls). Share the base/head or diff and acceptance context. Choose lenses that match the change, such as behavioral correctness, failure paths, or test coverage.
+3. Wait for reviewer results, check claims against actual code and deduplicate findings. If the host cannot delegate, perform the review in the current session and state the limitation.
 4. Report reproducible issues and evidence; defer fixes to Poteto rather than quietly implementing them.
 
 ## Output and stop

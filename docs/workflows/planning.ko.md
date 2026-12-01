@@ -34,6 +34,12 @@ flowchart TD
 
 ## 구현 단계에 넘길 것
 
-예제의 `#1`은 해당 파일 안의 작업 번호입니다. 승인한 자료, 세션에서 받은 실제 티켓 경로와 번호, 인수 조건, 티켓 옆에 저장한 계획 초안을 함께 전달합니다. 계획을 검토한 다음 별도로 구현을 요청합니다.
+계획을 검토한 뒤 `bstack-build`를 선택하고 “`<계획 파일 경로>`의 승인된 내용을 구현하고 인수 조건을 검증해줘”라고 요청합니다. 티켓이 있다면 경로와 번호도 함께 전달합니다. 예제의 `#1`은 그 티켓 파일 안의 작업 번호입니다.
+
+범위가 이미 정해져 있고 한 번에 진행하려면 `bstack`에 “구현 계획을 저장하고 그 계획대로 지금 구현해줘”라고 요청합니다. Poteto 모드의 Build가 저장한 계획을 이어받습니다. 계획을 먼저 검토하겠다고 요청하면 저장한 뒤 멈춥니다.
+
+아직 선택이 남았다면 Full의 `bstack-party`를 사용합니다. Party는 관련 하위 에이전트에 의견을 요청하고 누가 참여했는지 알려줍니다. 현재 세션이 대신 검토한 관점은 결과에 따로 표시합니다. 선택을 마친 뒤 결정한 내용을 `bstack`에 전달해 계획으로 옮깁니다.
+
+Antigravity의 print 모드에서 `PENDING`을 받으면 `agy --conversation <conversation-id>`로 같은 대화를 열어 남은 결과를 모아 달라고 요청합니다. 상위 대화 ID는 JSON 출력이나 `agy conversations list`에서 확인할 수 있습니다. 대화형 세션에서는 `/agents`로 아직 작업 중인 에이전트를 확인합니다.
 
 [Bstack 티켓 구조 예제](../../release/core/templates/ticket-tree-examples.md) · [구현과 재개 흐름](build.ko.md) · [BMAD 기획 가이드](https://docs.bmad-method.org/plan/plan-the-work/)

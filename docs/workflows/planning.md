@@ -34,6 +34,12 @@ flowchart TD
 
 ## Hand off to Build
 
-Use the path returned by your session. The number after `#` identifies the entry within that particular file. Continue with the approved source, the ticket path and ID, its acceptance check, and the draft Plan beside the ticket. Send a separate Build request once you've reviewed the Plan.
+Use the actual Plan path returned by your session. After review, select `bstack-build` and say “Implement the approved Plan at `<path>` and run its acceptance check.” Include the ticket path and ID if there is one. The number after `#` identifies the entry within that particular ticket file.
+
+If the scope is already settled and you want both steps in one request, select `bstack` and say “Save the implementation Plan, then implement that Plan now.” The same Plan carries through to Build in Poteto mode. If you ask to review it first, Bstack stops after saving the Plan.
+
+With Full, use `bstack-party` when a choice is still open. Party asks relevant subagents for read-only perspectives and compares their findings. It reports which agents contributed and identifies any perspectives filled in by the current session. Once you've chosen, give that decision to `bstack` as input for the Plan.
+
+If Antigravity print mode returns `PENDING`, continue the original conversation with `agy --conversation <conversation-id>` and ask for the outstanding results. Use the parent conversation ID from the JSON output or `agy conversations list`. In an interactive session, `/agents` shows the outstanding workers.
 
 [Bstack ticket examples](../../release/core/templates/ticket-tree-examples.md) · [Build flow](build.md) · [BMAD: Plan the Work](https://docs.bmad-method.org/plan/plan-the-work/)

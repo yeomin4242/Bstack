@@ -22,13 +22,15 @@ npx bstack-cli
 | --- | --- |
 | Codex | `$bstack` |
 | Claude Code | `/bstack` |
-| Cursor | `/bstack` |
+| Grok Build 데스크톱 (구 Cursor) | `/bstack` |
 | Google Antigravity CLI (`agy`) | `/skills`로 확인한 뒤 `/bstack` |
 | Gemini CLI | `bstack` 스킬을 사용해 달라고 요청 |
 
 처음에는 “승인된 티켓의 구현 계획을 작성하고, 저장한 뒤 멈춰줘”처럼 요청해 보세요. 구현을 시작할 때는 `bstack-build` 스킬을 별도로 호출합니다. PRD 초안만 필요하다면 `bstack-prd`로 바로 시작할 수 있습니다.
 
 작업에 맞는 스킬과 예제 요청은 [사용 가이드](https://github.com/yeomin4242/Bstack/blob/main/docs/usage.ko.md), 단계별 순서와 분기 조건은 [작업별 흐름도](https://github.com/yeomin4242/Bstack/blob/main/docs/usage.ko.md#작업별-흐름도)에서 확인할 수 있습니다.
+
+`bstack`으로 구현 계획을 쓰고 `bstack-build`로 실행합니다. 현재 세션이 Poteto 모드에서 구현 범위를 정해 `bstack-poteto` 하위 에이전트에 맡기고 결과를 검증합니다. [도구별 Poteto 사용법](https://github.com/yeomin4242/Bstack/blob/main/docs/installation.md#poteto-모드와-구현-위임)
 
 ## Core와 Full
 
@@ -37,7 +39,17 @@ npx bstack-cli
 | **Core** · 스킬 30개 | 조사, 제품 요구사항, UX, 아키텍처, 티켓, 구현, QA, 리뷰, PR 점검·병합. [Core 스킬 목록](https://github.com/yeomin4242/Bstack/blob/main/release/core/CATALOG.md) |
 | **Full** · 스킬 38개 | Core 전체에 Arena, Swarm, Formal, Reflect, Party, Shard, Eval, Customize 추가. [Full 스킬 목록](https://github.com/yeomin4242/Bstack/blob/main/release/full/CATALOG.md) |
 
-Full의 일부 스킬은 작업을 다른 에이전트에 위임하거나 검증 도구를 실행할 수 있어야 합니다. [변경 기록 및 ZIP 다운로드](https://github.com/yeomin4242/Bstack/blob/main/release/CHANGELOG.md) · [0.0.1 도구별 검증 결과](https://github.com/yeomin4242/Bstack/blob/main/release/FINAL_VALIDATION.md)
+Full의 일부 스킬은 작업을 다른 에이전트에 위임하거나 검증 도구를 실행할 수 있어야 합니다. [변경 기록 및 ZIP 다운로드](https://github.com/yeomin4242/Bstack/blob/main/release/CHANGELOG.md) · [도구별 검증 결과](https://github.com/yeomin4242/Bstack/blob/main/release/core/HOST_EXECUTION_STATUS.md)
+
+## 기존 설치 업데이트
+
+프로젝트 폴더에서 실행합니다.
+
+```sh
+npx bstack-cli@latest install --yes
+```
+
+기존 Core·Full 선택, 플랫폼, 산출물 경로, 프로젝트 문서를 유지합니다. Bstack이 관리하는 파일을 직접 수정했다면 설치기가 해당 경로를 표시하고 변경 전에 멈춥니다. 업데이트한 뒤에는 코딩 도구에서 새 세션을 여세요.
 
 ## 프로젝트 설정
 

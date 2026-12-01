@@ -31,6 +31,10 @@ Select the skill in your coding tool. A named skill returns the result of its ow
 
 [Core skill list](../release/core/CATALOG.md) · [Full skill list](../release/full/CATALOG.md)
 
+## Build in Poteto mode
+
+Select `bstack-build` in your current session and give it the Plan path. Build runs in Poteto mode, splits the implementation into scoped assignments, and delegates them to the installed `bstack-poteto` subagent. The current session reviews the diff, reruns the acceptance checks, and records the result in the Plan. [Tool-specific commands](installation.md#poteto-모드와-구현-위임) · [Planning examples](workflows/planning.md)
+
 ## Hand work over to another session
 
 Pass the ticket path and local ID, the Plan path, and the last verification result. Include any decision still needed before work can continue.

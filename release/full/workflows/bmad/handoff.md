@@ -27,7 +27,7 @@ Example Ticket ref: `workspace/initiative-checkout/tickets/epic-cart/tickets/tic
 
 - An explicitly named individual Skill runs to **its own** exit and stops, even if the message requests follow-up stages; name the follow-up Skill and necessary artifact.
 - An explicitly multi-stage `/bstack` request can proceed through the stages **within that request** with one Owner at a time. Stop at missing decisions/approval, unsupported capabilities, or a requested plan-only/read-only exit.
-- Investigation ends with a report. A Plan-only invocation ends when the Plan file is written. Check for a new, explicit Build request before implementing. Babysit and Shipping each require their own request.
+- Investigation ends with a report. A Plan-only invocation ends when the Plan file is written. A later explicit Build request uses that file. If the user asks `bstack` to plan and implement in one invocation, pass the saved Plan to Build only after the required decisions and checkpoints are satisfied. Babysit and Shipping each require their own request.
 
 See [routing](../../references/routing.md), [Ticket templates](../../templates/ticket-tree-examples.md), and [Story execution plan](../../templates/story-plan.md).
 

@@ -1,7 +1,7 @@
 {
   "name": "bstack-cli",
-  "version": "0.0.2",
-  "description": "Install Bstack skills in Codex, Claude Code, Cursor, Antigravity, and Gemini CLI projects",
+  "version": "0.0.3",
+  "description": "Install Bstack skills for Codex, Claude Code, Grok Build desktop, Antigravity, and Gemini CLI",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/yeomin4242/Bstack.git"

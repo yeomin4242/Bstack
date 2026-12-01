@@ -20,7 +20,7 @@ const sharedSkillsPath = '.agents/skills';
 const platforms = {
   codex: { label: 'Codex', skills: sharedSkillsPath, entry: '$bstack' },
   'claude-code': { label: 'Claude Code', skills: '.claude/skills', agents: '.claude/agents', entry: '/bstack' },
-  cursor: { label: 'Cursor', skills: '.cursor/skills', agents: '.cursor/agents', sharedSkills: true, entry: '/bstack' },
+  cursor: { label: 'Grok Build (Cursor)', skills: '.cursor/skills', agents: '.cursor/agents', sharedSkills: true, entry: '/bstack' },
   antigravity: {
     label: 'Google Antigravity (agy)', skills: sharedSkillsPath, agents: '.agents/agents', entry: '/bstack',
     agentFlags: '\nsubagent: true\nmainAgent: false',
@@ -30,7 +30,9 @@ const platforms = {
     entry: 'Ask to use the bstack Skill',
   },
 };
-const platformAliases = new Map([['agy', 'antigravity'], ['antigravity-cli', 'antigravity'], ['gemini-cli', 'gemini']]);
+const platformAliases = new Map([
+  ['grok-build', 'cursor'], ['agy', 'antigravity'], ['antigravity-cli', 'antigravity'], ['gemini-cli', 'gemini'],
+]);
 const statePath = '.bstack/install.json';
 const configPath = '.bstack/config.json';
 const defaultOutputFolder = '_bstack-output';
@@ -38,7 +40,8 @@ const payloadPath = '.bstack/plugin';
 const lockPath = '.bstack-install';
 const platformIds = Object.keys(platforms);
 const terminal = process.stdin.isTTY && process.stdout.isTTY;
-const managedPath = /^(?:\.bstack\/plugin\/(?:[\w.-]+\/)*[\w.-]+|\.(?:agents|claude|cursor|gemini)\/skills\/bstack(?:-[a-z0-9-]+)?\/SKILL\.md|\.(?:agents|claude|cursor|gemini)\/agents\/bstack-[a-z-]+\.md)$/;
+const managedPath = /^(?:\.bstack\/plugin\/(?:[\w.-]+\/)*[\w.-]+|\.(?:agents|claude|cursor|gemini)\/skills\/bstack(?:-[a-z0-9-]+)?\/SKILL\.md)$/;
+const nativeAgentPath = /^\.(?:codex\/agents\/bstack-[a-z-]+\.toml|(?:agents|claude|cursor|gemini)\/agents\/bstack-[a-z-]+\.md)$/;
 const help = `Bstack ${version}
 
   bstack [install] [--directory PATH] [--variant core|full] [--tools ID,ID]
@@ -116,7 +119,8 @@ function readState(root) {
   const variant = variantId(saved.variant);
   const tools = toolIds(saved.tools.join(','));
   for (const [path, hash] of Object.entries(saved.files)) {
-    if (!managedPath.test(path) || path.split('/').some(part => part === '.' || part === '..') ||
+    if ((!managedPath.test(path) && !nativeAgentPath.test(path)) ||
+        path.split('/').some(part => part === '.' || part === '..') ||
         typeof hash !== 'string' || !/^[a-f0-9]{64}$/.test(hash)) {
       throw new Error(`Invalid file entry in ${statePath}: ${path}`);
     }
@@ -212,9 +216,23 @@ function bundle(variant, tools) {
   }
   for (const id of tools) {
     const platform = platforms[id];
-    if (platform.agents) {
-      for (const agent of agentManifest.agents) {
-        const name = posix.basename(agent, '.md');
+    for (const agent of agentManifest.agents) {
+      const name = posix.basename(agent, '.md');
+      if (id === 'codex') {
+        const body = name === 'poteto'
+          ? readFileSync(new URL('./agents/bstack-poteto.toml', import.meta.url))
+          : Buffer.from([
+            `name = "bstack-${name}"`,
+            `description = "Bstack ${name.replaceAll('-', ' ')}. Give it a focused task or read-only Party brief."`,
+            'developer_instructions = """',
+            `Read ${payloadPath}/agents/${name}.md in the project root for your Bstack role.`,
+            'Complete the assigned scope and return the evidence to the calling session.',
+            'For a read-only brief, report findings without changing files or taking external actions.',
+            '"""',
+            '',
+          ].join('\n'));
+        files.set(`.codex/agents/bstack-${name}.toml`, body);
+      } else if (platform.agents) {
         const target = `${platform.agents}/bstack-${name}.md`;
         const references = posix.relative(posix.dirname(target), payloadPath) + '/';
         const body = files.get(`${payloadPath}/${agent.slice(2)}`).toString()
@@ -362,6 +380,34 @@ async function install(root, values, saved, config) {
   });
 }
 
+function status(root, saved) {
+  if (!saved.raw) throw new Error(`Bstack is not installed in ${root}.`);
+  console.log(`Bstack ${saved.version} ${saved.variant} (${variants[saved.variant]} skills) — ${saved.tools.join(', ')}`);
+  console.log(root);
+  console.log(`Output folder: ${readConfig(root).outputFolder}`);
+
+  const expectedAgents = [...bundle(saved.variant, saved.tools)].filter(([path]) => nativeAgentPath.test(path));
+  const missingAgents = [];
+  const differentAgents = [];
+  for (const [path, contents] of expectedAgents) {
+    if (!Object.hasOwn(saved.files, path)) missingAgents.push(path);
+    else if (saved.files[path] !== digest(contents)) differentAgents.push(path);
+  }
+
+  const mismatches = Object.entries(saved.files).filter(([path, hash]) => {
+    const data = readProjectFile(root, path);
+    return !data || digest(data) !== hash;
+  });
+  const problems = [];
+  if (saved.version !== version) problems.push(`Installed version ${saved.version} differs from CLI version ${version}.`);
+  if (missingAgents.length) problems.push(`Agent files missing from the install manifest:\n${missingAgents.join('\n')}`);
+  if (differentAgents.length) problems.push(`Installed agent definitions differ from this CLI:\n${differentAgents.join('\n')}`);
+  if (mismatches.length) problems.push(`Missing or modified files:\n${mismatches.map(([path]) => path).join('\n')}`);
+  if (problems.length) throw new Error(problems.join('\n'));
+
+  console.log(`${Object.keys(saved.files).length} managed files verified, including ${expectedAgents.length} native agent definitions.`);
+}
+
 async function main() {
   const { positionals, values } = parseArgs({ allowPositionals: true, options: {
     directory: { type: 'string', short: 'd' }, variant: { type: 'string' }, tools: { type: 'string' },
@@ -398,16 +444,7 @@ async function main() {
   }
   const saved = readState(root);
   if (action === 'install') return install(root, values, saved, readConfig(root));
-  if (!saved.raw) throw new Error(`Bstack is not installed in ${root}.`);
-  console.log(`Bstack ${saved.version} ${saved.variant} (${variants[saved.variant]} skills) — ${saved.tools.join(', ')}`);
-  console.log(root);
-  console.log(`Output folder: ${readConfig(root).outputFolder}`);
-  const mismatches = Object.entries(saved.files).filter(([path, hash]) => {
-    const data = readProjectFile(root, path);
-    return !data || digest(data) !== hash;
-  });
-  if (mismatches.length) throw new Error(`Missing or modified files:\n${mismatches.map(([path]) => path).join('\n')}`);
-  console.log(`${Object.keys(saved.files).length} managed files verified.`);
+  status(root, saved);
 }
 
 try {

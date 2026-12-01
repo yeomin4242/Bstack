@@ -22,13 +22,15 @@ Open a new session in the same project and select the Bstack skill for your tool
 | --- | --- |
 | Codex | `$bstack` |
 | Claude Code | `/bstack` |
-| Cursor | `/bstack` |
+| Grok Build desktop (formerly Cursor) | `/bstack` |
 | Google Antigravity CLI (`agy`) | Check `/skills`, then use `/bstack` |
 | Gemini CLI | Ask Gemini to use the `bstack` skill |
 
 Try a request such as “Write a plan for this approved ticket and stop after saving it.” When you're ready to implement the plan, make a separate request using the `bstack-build` skill. For a single task such as drafting a PRD, you can start with `bstack-prd` directly.
 
 See the [usage guide](https://github.com/yeomin4242/Bstack/blob/main/docs/usage.md) for skill selection and example prompts, or jump to the [workflow diagrams](https://github.com/yeomin4242/Bstack/blob/main/docs/usage.md#workflow-diagrams).
+
+Use `bstack` to write an implementation Plan and `bstack-build` to carry it out. Build runs in the current session in Poteto mode, assigns scoped code changes to the `bstack-poteto` subagent, and verifies the result. [Use Poteto in your coding tool](https://github.com/yeomin4242/Bstack/blob/main/docs/installation.md#poteto-모드와-구현-위임)
 
 ## Core or Full
 
@@ -37,7 +39,17 @@ See the [usage guide](https://github.com/yeomin4242/Bstack/blob/main/docs/usage.
 | **Core** · 30 skills | Discovery, product requirements, UX, architecture, tickets, implementation, QA, code review, and pull request workflows. [Core skill list](https://github.com/yeomin4242/Bstack/blob/main/release/core/CATALOG.md) |
 | **Full** · 38 skills | Everything in Core plus Arena, Swarm, Formal, Reflect, Party, Shard, Eval, and Customize. [Full skill list](https://github.com/yeomin4242/Bstack/blob/main/release/full/CATALOG.md) |
 
-Some Full skills depend on capabilities provided by your coding tool, such as worker delegation or verification tools. [Release notes and ZIP downloads](https://github.com/yeomin4242/Bstack/blob/main/release/CHANGELOG.md) · [0.0.1 host validation](https://github.com/yeomin4242/Bstack/blob/main/release/FINAL_VALIDATION.md)
+Some Full skills depend on capabilities provided by your coding tool, such as worker delegation or verification tools. [Release notes and ZIP downloads](https://github.com/yeomin4242/Bstack/blob/main/release/CHANGELOG.md) · [Host validation](https://github.com/yeomin4242/Bstack/blob/main/release/core/HOST_EXECUTION_STATUS.md)
+
+## Update an existing installation
+
+Run this from your project folder.
+
+```sh
+npx bstack-cli@latest install --yes
+```
+
+Bstack keeps your Core or Full choice, selected platforms, output folder, and existing project documents. If you edited a file managed by Bstack, the installer reports its path and stops before making changes. Open a new session in your coding tool after updating.
 
 ## Project settings
 

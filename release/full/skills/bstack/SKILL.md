@@ -1,6 +1,6 @@
 ---
 name: bstack
-description: "Route a mixed or unspecified product, ticket and engineering request to BMAD-style roles or Poteto. Not for overriding a specifically named Bstack skill."
+description: "Coordinate requested Bstack stages or choose the next stage. Use for Poteto planning, a Plan-only request, or an explicit request to plan and implement."
 ---
 # bstack
 
@@ -20,15 +20,17 @@ description: "Route a mixed or unspecified product, ticket and engineering reque
 - Before saving a new requested Bstack artifact, apply the [output-folder rules](../../references/output-folder.md).
 
 ## Procedure
-1. This `/bstack` invocation is the explicit Entry Skill. Determine whether the user authorized one stage or several. If the user named a **different** individual Skill, leave that Skill to run directly rather than entering this router.
-2. For a request to write a Plan only, route to Poteto and read [multi-phase-plan](../../engineering/playbooks/multi-phase-plan.md). An explicitly requested single Entry can receive a Story Plan after its owning path, approval and routing are resolved. If a legacy Initiative-level Entry still needs Sofia's decision, report the existing path and ID with no file writes. Otherwise write only the Plan and end this invocation. To implement afterward, the user starts a separate `bstack-build` request.
-3. Choose only the necessary first stage: Mary for discovery, John for PRD, Sally for UX, Winston for shared architecture, Sofia for Ticket, Poteto for engineering/PR. Standalone specialist reviews may be directly executed.
+1. Determine which stages the user authorized and follow the requested order. A direct invocation of another Skill uses that Skill's own procedure.
+2. When the next stage is an engineering Plan, activate [Poteto](../../engineering/poteto-mode.md) and follow [multi-phase-plan](../../engineering/playbooks/multi-phase-plan.md). For Plan-only or a requested review before implementation, save the Plan, return its path and a Build handoff, and stop. For an explicit request to **save a Plan and then implement it now**, save the Plan first, read it back, and pass that same file to the [Build procedure](../bstack-build/SKILL.md) in this invocation. Poteto owns both stages. Continue only when the scope is settled and no required decision or checkpoint remains. Use the same Build procedure when asked to implement a Plan that already exists.
+3. For an explicitly requested Party stage, use `bstack-party` if the active package exposes it. On Core, report that Party requires Full. When a dependent Plan or Build needs a choice, end the discussion at the decision and wait for the user's selection. For other stages use the [owner selection table](../../references/routing.md#owner-selection-one-owner-per-stage).
 4. For each requested stage read the owning Agent role and its Skill. The current stage Owner runs its own workflow; the dispatcher does not manage Poteto's inner playbook.
 5. On a multi-stage request record stage outcome, file paths, accepted decisions, unresolved questions, and the next Owner. Continue only to stages covered by the actual request, stopping on a material product decision or missing host authority.
 6. Return a complete but concise stage report and any requested output. Avoid loops and fabricated background handoffs.
 
 ## Output and stop
 **Deliver:** Stage outputs and exact next owner when multi-stage. No automatic extra work.
+
+For a saved Plan that has not been implemented, end the reply with the actual file path and a copyable follow-up that names `bstack-build` and passes that path. If review was requested, label this as the follow-up after review. This handoff is part of reporting the Plan, even when the user asks you to stop after saving it.
 
 `/bstack` may continue only through stages explicitly requested in this invocation, with one Owner per stage and a bounded factual handoff; it stops on a missing decision, authorization, or requested plan-only/read-only exit. It never invents a downstream stage or successful tool action.
 
