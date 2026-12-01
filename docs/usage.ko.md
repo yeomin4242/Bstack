@@ -31,6 +31,10 @@
 
 [Core 스킬 목록](../release/core/CATALOG.md) · [Full 스킬 목록](../release/full/CATALOG.md)
 
+## Poteto 모드로 구현하기
+
+현재 세션에서 `bstack-build`를 선택하고 계획 파일 경로를 전달합니다. Build가 Poteto 모드에서 구현 범위를 정해 `bstack-poteto` 하위 에이전트에 맡깁니다. 현재 세션이 변경 내용을 검토하고 인수 조건을 직접 확인한 뒤 계획에 결과를 기록합니다. [도구별 호출 방법](installation.md#poteto-모드와-구현-위임) · [계획과 구현 예제](workflows/planning.ko.md)
+
 ## 다음 세션에 작업 넘기기
 
 티켓 파일의 경로와 ID, 계획 파일 경로, 마지막 검증 결과를 함께 전달합니다. 진행 전에 결정해야 할 사항이 남았다면 같이 적습니다.

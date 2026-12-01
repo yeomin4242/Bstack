@@ -16,7 +16,7 @@
 | UX and interactions | Sally (`ux-designer`) | `bstack-ux` |
 | Shared architecture / Epic architecture | Winston (`architect`) | `bstack-architecture` |
 | Initiative, Thin Epic, refined Epic, Story, board/replan/retro | Sofia (`product-owner`) | `bstack-epics`, `bstack-stories`, `bstack-tickets` |
-| Code research, implementation, PR follow-up and Shipping | Poteto (`poteto`) | `bstack-how`, `bstack-build`, `bstack-babysit`, `bstack-ship` |
+| Code research, engineering plans, implementation, PR follow-up and Shipping | Poteto (`poteto`) | `bstack-how`, `bstack` for plans, `bstack-build`, `bstack-babysit`, `bstack-ship` |
 | Independent review/QA/Interrogate | Selected specialist Skill | `bstack-code-review`, `bstack-qa`, `bstack-interrogate` |
 
 ## Multi-stage coordination (only from `/bstack`)
@@ -26,8 +26,8 @@
 3. Produce a bounded handoff: artifact path; authoritative Ticket/Requirement refs; accepted and unresolved decisions; evidence and known capability/authorization limits; exact next requested stage.
 4. **Deactivate the previous stage Owner's persona and decision authority.** The next Owner reads only the handoff and authoritative files, not assumptions from a prior conversational role. An explicitly selected persona can resume *after* the scoped request ends if the user still wants it.
 5. Continue only to the next stage already covered by `/bstack` request, when the needed product decision and host permission exist. On missing approvals stop and report rather than silently inventing agreement.
-6. A request to produce a Plan and stop ends after Poteto writes the Plan file, even for a single Entry. Subsequent implementation begins with a separate explicit `bstack-build` request. See [multi-phase-plan](../engineering/playbooks/multi-phase-plan.md).
-7. Once Poteto takes ownership, it selects Engineering Playbooks and owns Worker delegation. `/bstack` never launches a second engineering Owner or supervises inner playbook steps.
+6. Route engineering plans to Poteto. A Plan-only request or a requested review checkpoint ends with the Plan file and its handoff. If the user explicitly requests “save a Plan and implement it now,” carry the same Plan into Build after resolving the required decisions. See [multi-phase-plan](../engineering/playbooks/multi-phase-plan.md).
+7. The current session in Poteto mode selects the Engineering playbook. For Build it gives `bstack-poteto` a scoped implementation brief, then reviews the change, checks acceptance, and updates the Plan.
 
 ## Exit examples
 
@@ -37,7 +37,7 @@
 | `/bstack` research → PRD → stories | Mary → John → Sofia via explicit stage handoffs, subject to decisions; stop when requested scope ends |
 | `/bstack-stories` | Sofia produces planned `[[entry]]` records and stops; no automatic build |
 | `/bstack` plan only for an approved Entry | Poteto writes one Story Plan and stops |
-| `/bstack-build` | Poteto verifies implementation and, where authorized, creates PR; no automatic Babysit, Ship or Ticket DONE |
+| `/bstack-build` | Current session drives the Plan, delegates scoped implementation to `bstack-poteto` where available, verifies the result, and creates a PR when authorized |
 | `/bstack-ship` | Poteto verifies current PR, authorization and required independent verdict; no automatic retro or Ticket DONE |
 
 ## Related documents

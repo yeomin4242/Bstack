@@ -4,13 +4,13 @@ Bstack은 프로젝트 파일을 수정하는 설치 프로그램 없이 **호�
 
 | Host | Manifest | 기대되는 구성 | 실제 검증 |
 |---|---|---|---|
-| Cursor | `.cursor-plugin/plugin.json` | Skill 30/38개, BMAD 네이티브 하위 Agent 5개; Poteto는 Skill에서 최상위 Owner 활성화 | `NOT RUN` |
-| Claude Code | `.claude-plugin/plugin.json` | 이름공간 Skill, BMAD 네이티브 하위 Agent 5개 | `NOT RUN` |
+| Grok Build 데스크톱 (구 Cursor) | `.cursor-plugin/plugin.json` | Skill 30/38개, Poteto를 포함한 에이전트 6개 | `NOT RUN` |
+| Claude Code | `.claude-plugin/plugin.json` | 이름공간 Skill, Poteto를 포함한 에이전트 6개 | `NOT RUN` |
 | Codex | `.codex-plugin/plugin.json` | 호환 Skill 플러그인; 네이티브 BMAD 하위 Agent 동등성은 주장하지 않음 | `NOT RUN` |
 
-- Poteto는 **여섯 번째 역할**이지만 네이티브 하위 Agent 정의를 추가 설치하지 않습니다. 실제 Worker 실행은 호스트 기능에 의존합니다.
+- 프로젝트 설치 CLI는 선택한 호스트에 `bstack-poteto`와 다섯 기획 역할을 등록합니다. Build는 구현을 Poteto에 맡기고, Full의 Party는 관련 기획·아키텍처 역할에 읽기 전용 의견을 요청합니다. Codex ZIP만 설치하면 Bstack 역할 등록은 프로젝트 CLI가 담당하므로, Party는 사용할 수 있는 기본 하위 에이전트에 역할 프로필을 전달합니다.
 - Core/Full은 식별자 `bstack`을 공유하므로 같은 사용 범위에 동시에 로드하지 않습니다. 옛 Wrapper와 중복 플러그인의 실제 소유권을 확인해 수동 정리합니다.
 - Markdown 지침은 OS 권한·Git branch protection을 강제하지 않습니다. 사용자의 승인과 실제 호스트 권한을 따라야 합니다.
 - 호스트 동작은 **파일이 있다는 사실**만으로 PASS가 아닙니다. [HOST_CHECKLIST.md](../HOST_CHECKLIST.md)와 [E2E_TICKET_ACCEPTANCE.md](../E2E_TICKET_ACCEPTANCE.md)를 실제 실행해 [HOST_EXECUTION_STATUS.md](../HOST_EXECUTION_STATUS.md)에 증거를 기록합니다.
 
-호스트별 상세 절차: [Cursor](../adapters/cursor/README.md) · [Claude Code](../adapters/claude-code/README.md) · [Codex](../adapters/codex/README.md).
+호스트별 상세 절차: [Grok Build 데스크톱](../adapters/cursor/README.md) · [Claude Code](../adapters/claude-code/README.md) · [Codex](../adapters/codex/README.md).

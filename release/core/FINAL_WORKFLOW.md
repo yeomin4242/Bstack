@@ -12,7 +12,7 @@ flowchart TD
     STAGE --> OWNER{"Current Stage Owner"}
     OWNER -->|Discovery / Product| PRODUCT["Mary / John / Sally / Winston"]
     OWNER -->|Ticket| SOFIA["Sofia · Ticket Tree"]
-    OWNER -->|Engineering / PR| POTETO["Poteto · Playbook Owner"]
+    OWNER -->|Engineering / PR| POTETO["Current session · Poteto mode"]
     OWNER -->|Specialist review| REVIEW["Review / QA / Interrogate"]
     PRODUCT --> RESULT
     SOFIA --> RESULT
@@ -20,7 +20,7 @@ flowchart TD
     POTETO --> PBR{"Poteto Playbook"}
     PBR -->|Investigation| READONLY["Read-only report"]
     PBR -->|Multi-phase Plan| PLAN["Execution plan only"]
-    PBR -->|Feature / Bug Fix| BUILD["Scoped work → actual verification → authorized PR"]
+    PBR -->|Feature / Bug Fix| BUILD["Delegate scoped code to bstack-poteto → verify in Build session"]
     PBR -->|Babysit| BABY["Check CI / reviews; no merge"]
     PBR -->|Shipping| SHIP["Independent proof + current SHA + authorization"]
     READONLY --> STOP
@@ -38,9 +38,9 @@ flowchart TD
 
 - Sofia's [Initiative and Epic](templates/ticket-tree-examples.md) contain requirements and `tickets.toml` entries; Poteto's [Story Plan](templates/story-plan.md) keeps `ticket`, `status` and `baseline_revision` in Frontmatter. A planned `[[entry]]` need not have a Story file.
 - A thin Epic has `refined: false` and does not get finalized Requirements until it is actually refined.
-- Poteto records Plan `built`. Sofia records the authorized completion decision in the [Board’s designated record](workflows/bmad/board.md). PR merge and Epic closure have separate evidence.
+- The Build session marks the Plan `built` after verifying the change. Sofia records the authorized completion decision in the [Board’s designated record](workflows/bmad/board.md). PR merge and Epic closure have separate evidence.
 - Direct `/bstack-prd` with an additional Story request still stops after the PRD and suggests `/bstack-stories`. To run both in one invocation, explicitly request the multi-stage work through `/bstack`.
-- For a Plan-only request, Poteto writes one Plan file and stops. Later implementation starts with a separate explicit `bstack-build` request.
+- For a Plan-only request, Poteto writes one Plan and returns a Build handoff. An explicit `bstack` request to plan and implement can continue with the saved Plan when the scope and required decisions are settled.
 - A Poteto PR never automatically starts Babysit or Shipping. Shipping checks current head/base and independent evidence before authorized merge, and never marks Ticket done for Sofia.
 - Bstack's shared References are **instructions**, not enforced operating-system permissions or a hidden runtime.
 

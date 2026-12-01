@@ -7,7 +7,7 @@
 ## Steps
 1. Reproduce failure on the same surface that a user experiences; capture a failing command/output or observed behavior before edits. If inaccessible, state what prevented reproduction.
 2. Trace subsystem and history; form rival hypotheses and eliminate them with instrumentation or probes. Identify mechanism, not merely a plausible file.
-3. Choose minimal fix; consider code architecture when crossing boundaries. Delegate scoped edit only after mechanism is supported by evidence.
+3. Choose the smallest fix after distinguishing the cause. Delegate the scoped edit through [Build delegation](../references/delegation.md#build-delegation).
 4. Run the identical reproduction again, add focused regression tests, and verify relevant neighboring behavior. Revert changes based on disproven hypotheses.
 5. Record failing-before/passing-after evidence. Open a PR when authorized; do not auto-ship.
 

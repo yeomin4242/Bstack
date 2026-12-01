@@ -1,8 +1,5 @@
 # Poteto activation — codex
 
-Poteto is the **single owning-session Engineering Agent role**, adapted from pstack's `/poteto-mode`; it is not the original pstack delegated `poteto-agent`.
+Select `$bstack-build` in the current session and supply the Plan path, any linked ticket, and the acceptance check. The project CLI installs `.codex/agents/bstack-poteto.toml` so Build can delegate scoped implementation to the `bstack-poteto` subagent.
 
-- Activate via a Bstack Engineering Skill (`bstack-build`, `bstack-how`, `bstack-why`, `bstack-babysit`, `bstack-ship`). The Skill reads `../../agents/poteto.md` from the plugin root and `../../engineering/poteto-mode.md`.
-- The owning session chooses one matching playbook and selectively reads relevant principle notes. It may delegate bounded implementation tasks when host-native worker tools permit; otherwise it performs the task directly and accurately labels any lack of independent verification.
-- `Investigation` stays read-only. `Multi-phase Plan` delivers only a plan. Opening a PR does not automatically enable Babysit or Shipping. Merge requires genuine permission and matching verification.
-- Never claim host-specific child-worker, independent reviewer or merge actions that were not actually observed.
+The Build session runs the acceptance check and updates the Plan. With only the native Skill ZIP, select the namespaced Build Skill and use the direct implementation fallback if the worker is unavailable. For a Plan-only request, select `bstack` and stop after saving the Plan. [Poteto mode](../../engineering/poteto-mode.md) · [Implementation worker](../../agents/poteto.md)

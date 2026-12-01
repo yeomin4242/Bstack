@@ -1,10 +1,18 @@
 # Bstack 변경 기록
 
+## 0.0.3
+
+- Antigravity에서 하위 에이전트 호출과 결과 도착을 구분합니다. Party가 먼저 반환되면 대기 중인 역할과 받은 의견을 표시합니다.
+- `bstack status`가 CLI 버전과 플랫폼별 하위 에이전트 정의를 확인합니다.
+- Build는 작업 단위의 위임과 검증 상태를 Plan에 기록하고 재개할 때 기존 결과를 확인합니다.
+- 설치 화면과 문서에 Grok Build 데스크톱의 새 이름을 반영했습니다. `--tools grok-build`와 `--tools cursor`는 같은 프로젝트 구성을 사용합니다.
+- Codex 프로젝트 설치에 여섯 역할을 등록하고 Party, Arena, Swarm, Code Review, Eval의 하위 에이전트 호출을 보강했습니다. [Core ZIP](bstack-core-0.0.3.zip) · [Full ZIP](bstack-full-0.0.3.zip) · [npm 설치용 tarball](bstack-cli-0.0.3.tgz)
+
 ## 0.0.2
 
 - npm 패키지에 공개 GitHub 저장소와 프로젝트 홈페이지를 등록했습니다.
 - 두 README에서 영문·한국어 사용 가이드, Mermaid 작업별 흐름도, 설치 GIF로 바로 이동할 수 있습니다.
-- CLI와 Core·Full 플러그인 버전을 `0.0.2`로 맞췄습니다. [Core ZIP](bstack-core-0.0.2.zip) · [Full ZIP](bstack-full-0.0.2.zip) · [npm 배포본](https://www.npmjs.com/package/bstack-cli/v/0.0.2)
+- CLI와 Core·Full 플러그인 버전을 `0.0.2`로 맞췄습니다. [Core ZIP](bstack-core-0.0.2.zip) · [Full ZIP](bstack-full-0.0.2.zip) · [npm 설치용 tarball](bstack-cli-0.0.2.tgz)
 
 ## 0.0.1
 

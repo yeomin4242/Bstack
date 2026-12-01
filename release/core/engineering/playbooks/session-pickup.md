@@ -6,8 +6,8 @@
 
 ## Steps
 1. Locate only the active workspace transcript/branch/checkpoint, not unrelated personal sessions.
-2. Reconstruct branch, uncommitted changes, last verified command, open todos and decisions.
-3. Compare done vs pending; avoid redoing proven work but validate inherited claims against current artifact.
+2. Read the Plan's [Build checkpoints](../references/delegation.md#build-checkpoints) and reconstruct branch, uncommitted changes, last verified command, open tasks and decisions.
+3. Compare the checkpoint with the actual changes and any known worker status. Hand off a live or unknown worker reference with its writable paths so Build can collect or safely reconcile it before assigning more writes to that scope.
 4. Select the remaining playbook, hand it the checkpoint and finish this pickup phase.
 
 ## Exit contract
