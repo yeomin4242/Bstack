@@ -1,14 +1,14 @@
 # Redesign From First Principles
 
-**Trigger:** When an old design is being retrofitted with a foundational requirement.
+When integrating a change, don't bolt it onto the existing design. Redesign as if the requirement had been a foundational assumption from the start.
 
-## Apply
-Describe what the system would look like with the new requirement from day one; compare migration cost.
+- Read all affected files and understand the current design
+- Ask: "if we were writing this from scratch with this new requirement, what would we build?"
+- Propagate the change through every reference: types, docs, examples, rationale sections
+- Think about the whole redesign, then deliver it incrementally
 
-## Evidence
-When this principle changes a decision, record the actual choice, affected file/command and observed outcome. A principle does not replace a test or a product decision.
+This is the method for preserving option value when integrating changes into an existing design.
 
-## Anti-pattern
-Do not accumulate patches that reproduce invalid old invariants.
+---
 
-**Source lineage:** pstack `/poteto-mode` Principles index, pinned `35a90942a7f02e1ebbc2443643179815f2147954`. Adapted for Bstack; not a runtime dependency.
+**Upstream source:** [pstack `principle-redesign-from-first-principles`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-redesign-from-first-principles/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).

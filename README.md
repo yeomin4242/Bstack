@@ -41,15 +41,23 @@ Use `bstack` to write an implementation Plan and `bstack-build` to carry it out.
 
 Some Full skills depend on capabilities provided by your coding tool, such as worker delegation or verification tools. [Release notes and ZIP downloads](https://github.com/yeomin4242/Bstack/blob/main/release/CHANGELOG.md) · [Host validation](https://github.com/yeomin4242/Bstack/blob/main/release/core/HOST_EXECUTION_STATUS.md)
 
-## Update an existing installation
+## Update, global install, or uninstall
 
-Run this from your project folder.
+Run this from your project folder to update an existing installation:
 
 ```sh
 npx bstack-cli@latest install --yes
 ```
 
-Bstack keeps your Core or Full choice, selected platforms, output folder, and existing project documents. If you edited a file managed by Bstack, the installer reports its path and stops before making changes. Open a new session in your coding tool after updating.
+To install, update, check, or remove Bstack globally under your home directory (instead of one project), add `--global` (`-g`):
+
+```sh
+npx bstack-cli@latest install --global --variant full --tools codex,claude-code,antigravity,gemini --yes
+npx bstack-cli@latest status --global
+npx bstack-cli@latest uninstall --global
+```
+
+Bstack keeps your Core or Full choice, selected platforms, output folder, and existing project documents. If you edited a file managed by Bstack, `install` and `uninstall` report its path and stop before making changes (pass `--force` only when you intentionally want to override). Open a new session in your coding tool after updating.
 
 ## Project settings
 
@@ -66,6 +74,6 @@ The [installation guide (Korean)](https://github.com/yeomin4242/Bstack/blob/main
 
 ## Credits and license
 
-Bstack is an independent project that adapts planning and ticket workflows from BMAD-METHOD and engineering workflows from pstack. [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) · [pstack](https://github.com/cursor/plugins/tree/35a90942a7f02e1ebbc2443643179815f2147954/pstack)
+Bstack is an independent project that bundles and adapts planning and ticket prompts from BMAD-METHOD and engineering prompts from pstack. [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD/tree/466d3822ba28eeff215d08a52500b2aa4df06cf3) · [pstack](https://github.com/cursor/plugins/tree/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack)
 
 Bstack's own code and documentation are released under the [MIT License](https://github.com/yeomin4242/Bstack/blob/main/LICENSE). Upstream authors, source revisions, and license texts are listed in the [third-party notices](https://github.com/yeomin4242/Bstack/blob/main/THIRD_PARTY_NOTICES.md).

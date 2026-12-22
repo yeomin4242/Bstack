@@ -26,10 +26,23 @@ Select the skill in your coding tool. A named skill returns the result of its ow
 | Write a plan for an approved ticket and stop | `bstack` |
 | Implement, fix, or resume | `bstack-build` |
 | Review a diff or exercise real behavior | `bstack-code-review` for the diff, `bstack-verify` for the app, endpoint, or command |
+| Compare decision options across multiple lenses (Full) | `bstack-party` |
 | Inspect or merge an open PR | `bstack-babysit` for status, `bstack-ship` for an authorized merge |
 | Look up a ticket or record authorized completion | `bstack-tickets` |
 
 [Core skill list](../release/core/CATALOG.md) · [Full skill list](../release/full/CATALOG.md)
+
+## Compare options in Party mode (Full)
+
+Invoke `bstack-party` when an unresolved product or delivery choice needs multiple lenses. Every Party output keeps both role candidates and decision candidates visible in five blocks:
+
+1. **Decision Question & numbered Candidate Options (`Option A`, `Option B`, ...)** — If no options were supplied, Party frames 2–4 contrasting options upfront so every role evaluates the exact same list.
+2. **Party Roster & Status** — Displays Mary (📊 Analyst), John (📋 PM), Winston (🏗️ Architect), Sally (🎨 UX), and Sofia (🎯 PO) as `ACTIVE` or `STANDBY`, together with execution mode and live handles.
+3. **Roundtable Exchange** — Woven BMAD-style turns reacting to each other's arguments without flattening real disagreements.
+4. **Candidate Options Comparison Matrix** — Side-by-side stances, trade-offs, risks, and evidence gaps for every candidate option.
+5. **Decision Handoff** — Returns the open choice to the user or PO with the next skill (`bstack` for Plan or `bstack-tickets` for requirement updates).
+
+If a host does not register named `bstack-<role>` subagents, Party falls back automatically to a generic read-only worker (`fallback-worker`) with `agents/<role>.md`. If delegation is unavailable or `--mode session` is requested, it runs inline and labels the result `SIMULATED (session mode)`. Even on early `PENDING`/`PARTIAL` returns, the candidate options list, role status table, and received findings stay visible.
 
 ## Build in Poteto mode
 

@@ -1,14 +1,17 @@
 # Experience First
 
-**Trigger:** Product-facing tradeoff with usability consequences.
+When implementation convenience conflicts with user delight, choose delight.
 
-## Apply
-Compare user-visible outcomes against implementation convenience, while respecting settled product requirements.
+- Every feature, control, and option must be justified
+- Ship less, ship better (polished experience with three features beats rough one with ten)
+- Prototype before committing (design decisions are cheaper in throwaway HTML than production code)
+- Get the details right (transitions, alignment, spacing, feedback, error states)
+- Tighten the core loop (every feature should serve the central workflow or get out of the way)
 
-## Evidence
-When this principle changes a decision, record the actual choice, affected file/command and observed outcome. A principle does not replace a test or a product decision.
+The user is whoever consumes the work. For a UI that is the end user. For a library or an internal API it is the colleague who imports it. The engineer who maintains the code next is a user too. Weigh their experience the same way, and explain impact from their perspective.
 
-## Anti-pattern
-Do not redefine agreed user needs based solely on cheaper code.
+Foundations should serve the experience. Foundational thinking governs the *sequence* of work. This principle governs the *target*.
 
-**Source lineage:** pstack `/poteto-mode` Principles index, pinned `35a90942a7f02e1ebbc2443643179815f2147954`. Adapted for Bstack; not a runtime dependency.
+---
+
+**Upstream source:** [pstack `principle-experience-first`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-experience-first/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).

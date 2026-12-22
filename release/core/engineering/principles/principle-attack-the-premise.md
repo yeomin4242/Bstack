@@ -1,14 +1,13 @@
-# Attack The Premise
+# Attack the Premise
 
-**Trigger:** Several attempted fixes rely on the same untested explanation.
+When two or more fixes that share one premise have failed the same gate, suspect the premise, not the fixes.
 
-## Apply
-State the shared assumption; devise a probe that can falsify it before another change.
+- Write the premise down: the one sentence every failed fix assumed.
+- Test it before the next fix. Find an observation that would come out differently if the premise were false, and make it. Look at how the failures are distributed, not only at how large they are.
+- If the evidence contradicts the premise, look for what the failures share that it did not predict. If one part always lands on the losing side, change what puts it there instead of adding a mechanism that cleans up after it.
 
-## Evidence
-When this principle changes a decision, record the actual choice, affected file/command and observed outcome. A principle does not replace a test or a product decision.
+Do not start the next fix before the premise is written down and tested.
 
-## Anti-pattern
-Do not treat multiple failed patches as proof of complexity.
+---
 
-**Source lineage:** pstack `/poteto-mode` Principles index, pinned `35a90942a7f02e1ebbc2443643179815f2147954`. Adapted for Bstack; not a runtime dependency.
+**Upstream source:** [pstack `principle-attack-the-premise`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-attack-the-premise/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).

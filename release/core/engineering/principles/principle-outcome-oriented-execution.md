@@ -1,14 +1,19 @@
-# Outcome Oriented Execution
+# Outcome-Oriented Execution
 
-**Trigger:** Migration or phased rewrite with an explicit target end state.
+Optimize for the intended, verifiable end state rather than preserving smooth intermediate states.
 
-## Apply
-Drive each phase toward the target without preserving throwaway intermediate APIs indefinitely.
+**Why:** Keeping every intermediate step fully stable often creates temporary compatibility code that becomes long-lived debt. Converge on the target architecture and prove correctness at explicit verification boundaries.
 
-## Evidence
-When this principle changes a decision, record the actual choice, affected file/command and observed outcome. A principle does not replace a test or a product decision.
+**Core rule:**
+- Prioritize end-state integrity over transitional stability
+- Intermediate breakage is acceptable when it is planned, scoped, and reversible
 
-## Anti-pattern
-Do not count completed tasks instead of demonstrated end state.
+**Guardrails:**
+- Use this for planned rewrites and migrations with explicit phase boundaries
+- Declare where temporary breakage is acceptable
+- Keep high-signal checks for actively touched areas while migrating
+- Require full static and runtime verification at plan completion
 
-**Source lineage:** pstack `/poteto-mode` Principles index, pinned `35a90942a7f02e1ebbc2443643179815f2147954`. Adapted for Bstack; not a runtime dependency.
+---
+
+**Upstream source:** [pstack `principle-outcome-oriented-execution`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-outcome-oriented-execution/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).

@@ -1,14 +1,13 @@
 # Type System Discipline
 
-**Trigger:** Typed-language API, signature or domain model design.
+Make the compiler reject impossible states, mismatched primitives, and unhandled variants.
 
-## Apply
-Use expressive types and explicit parsing to rule out illegal states and mixing of domain IDs.
+- **Brand semantic primitives.** If two arguments share a primitive type but mean different things, give each its own type. Validate once at creation.
+- **External data is untyped until parsed.** JSON, RPC payloads, CLI args, config, environment variables, and database rows go through a parse function at the boundary that returns the typed model.
+- **Derive types from authoritative schemas.** When a schema file owns a shape, derive the type from it instead of hand-rolling a parallel one.
 
-## Evidence
-When this principle changes a decision, record the actual choice, affected file/command and observed outcome. A principle does not replace a test or a product decision.
+For TypeScript syntax, see the **typescript-best-practices** skill.
 
-## Anti-pattern
-Avoid unchecked strings for distinct identifiers.
+---
 
-**Source lineage:** pstack `/poteto-mode` Principles index, pinned `35a90942a7f02e1ebbc2443643179815f2147954`. Adapted for Bstack; not a runtime dependency.
+**Upstream source:** [pstack `principle-type-system-discipline`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-type-system-discipline/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).

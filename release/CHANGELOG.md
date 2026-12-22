@@ -1,5 +1,16 @@
 # Bstack 변경 기록
 
+## 0.0.4
+
+- BMAD-METHOD(`466d3822ba28eeff215d08a52500b2aa4df06cf3`)와 pstack(`0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`)의 최신 업스트림 원문 프롬프트를 에이전트·플레이북·원칙·PO 워크플로·스킬에 직접 번들하고, 미설치 외부 스크립트 및 Cursor 전용 명령을 멀티 호스트 Bstack 지침으로 정리했습니다.
+  - `bstack-code-review`에 `edge-case-hunter` / `verification-gap` 리뷰어 렌즈 프롬프트를 내장하고, `workflows/bmad/spec.md`에 PO `validate-checks`를, `engineering/poteto-mode.md`에 `unslop` 규칙을, `engineering/playbooks/babysit.md`에 `bugbot-triage`를, 기획 문서 스킬 5종에 `bmad-facilitate` `finalize` 절차를 통합했습니다.
+- `bstack-party`에서 참여 역할 후보군이나 선택지 후보안이 보이지 않던 문제를 수정했습니다.
+  - Canonical Bstack Party Roster(참여/대기 역할 표)와 번호가 붙은 후보안(`Option A/B/C...`) 및 Candidate Options Comparison Matrix를 필수 출력 블록으로 고정했습니다.
+  - 호스트에 `bstack-<role>` 네이티브 하위 에이전트가 없으면 일반 읽기 전용 워커(`fallback-worker`)에 `agents/<role>.md` 프로필을 전달해 자동 폴백하고, 위임 불가 또는 `--mode session` 시 `SIMULATED (session mode)`로 명시합니다. `PENDING`/`PARTIAL` 조기 반환 시에도 후보안 목록·역할 상태표·이미 도착한 의견을 유지합니다.
+  - Codex `.codex/agents/bstack-*.toml` 생성 시 각 BMAD 페르소나의 실제 설명과 Party 후보안 평가 지침을 반영합니다.
+- `bstack` CLI에 `--global` (`-g`) 전역 설치·상태 확인, 관리 파일만 안전하게 제거하는 `uninstall`, 그리고 기존 미관리/수정 Bstack 파일 정리용 `--force` 옵션을 추가했습니다. 전역 설치는 `~/.bstack/plugin/`에 번들을 저장하고 플랫폼별 전역 스킬·에이전트 경로에 절대 경로로 등록합니다.
+- 업스트림 재동기화 도구(`docs/validation/tools/sync_upstream.py`)를 추가하고, `verify_release.py`에 중복 섹션·미해결 Jinja·비호환 명령어 및 BMAD 원본 스킬명 누수·Party 필수 블록·5개 플랫폼 프로젝트/`--global` CLI 설치 및 링크 전수 검사를 추가했습니다. [Core ZIP](bstack-core-0.0.4.zip) · [Full ZIP](bstack-full-0.0.4.zip) · [npm 설치용 tarball](bstack-cli-0.0.4.tgz)
+
 ## 0.0.3
 
 - Antigravity에서 하위 에이전트 호출과 결과 도착을 구분합니다. Party가 먼저 반환되면 대기 중인 역할과 받은 의견을 표시합니다.

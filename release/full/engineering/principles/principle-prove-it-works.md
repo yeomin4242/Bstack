@@ -1,14 +1,9 @@
 # Prove It Works
 
-**Trigger:** Before declaring behavior changed or fixed.
+Verify every output by checking the real thing directly: run the feature, read the actual value, inspect the diff. Proxies (file mtimes, self-reports, cached output, "it compiles") do not count. When a check fails, suspect the observation method before the system.
 
-## Apply
-Drive matching user-visible surface and capture real observed outputs; distinguish PASS from INCONCLUSIVE.
+Script the check when you can. A deterministic script that reruns the comparison beats a one-time look. Keep its output where the human can see it, and commit it only when the trail must be auditable later.
 
-## Evidence
-When this principle changes a decision, record the actual choice, affected file/command and observed outcome. A principle does not replace a test or a product decision.
+---
 
-## Anti-pattern
-Do not equate compilation with working product behavior.
-
-**Source lineage:** pstack `/poteto-mode` Principles index, pinned `35a90942a7f02e1ebbc2443643179815f2147954`. Adapted for Bstack; not a runtime dependency.
+**Upstream source:** [pstack `principle-prove-it-works`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-prove-it-works/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).

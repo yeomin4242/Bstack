@@ -1,14 +1,9 @@
 # Separate Before Serializing Shared State
 
-**Trigger:** Concurrent work targets same file, branch, key or mutable object.
+When concurrent actors might write the same file, branch, key, or object, first ask whether they need one shared object or are publishing independent facts. Default to giving each actor its own file, key, branch, or state directory, and merge only where the state is read. Two workers writing their own field into one `state.json` is still shared mutation.
 
-## Apply
-Partition ownership or use isolated worktrees first; serialize only genuine shared invariants.
+Only when one shared write target is a real invariant, serialize access structurally (a lockfile, a single writer, sequential phases, compare-and-swap). Instructions are not concurrency control, and "we need a lock" is a smell to check first.
 
-## Evidence
-When this principle changes a decision, record the actual choice, affected file/command and observed outcome. A principle does not replace a test or a product decision.
+---
 
-## Anti-pattern
-Avoid concurrent unsynchronized writes.
-
-**Source lineage:** pstack `/poteto-mode` Principles index, pinned `35a90942a7f02e1ebbc2443643179815f2147954`. Adapted for Bstack; not a runtime dependency.
+**Upstream source:** [pstack `principle-separate-before-serializing-shared-state`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).

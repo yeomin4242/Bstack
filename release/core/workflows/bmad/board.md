@@ -1,20 +1,85 @@
-# Sofia Board and Completion
+# Board
 
-## Read the board
+Read a ticket, and its remote state if published, before changing it. Commit changed files on the current branch when `output_folder` is in a git repo; never push.
 
-1. Resolve the Ticket by its owning path and local Entry ID or by its standalone backlog file. Entries without Plans can be shown as `planned`. A read-only Board lookup shows the existing location and ID of a legacy Initiative-level Entry. Keep its displayed Plan state separate from its execution eligibility and report unresolved routing to Sofia. Hold execution handoff until Sofia's decision is recorded.
-2. Read the Plan alongside the Ticket’s completion record and any Git/PR or tracker state. Show the source of each value. Poteto records Plan `built` when implementation and verification finish. A Ticket remains incomplete until an authorized completion decision is available.
+`tickets.py --help` on a command gives its arguments and output keys.
 
-## Record and verify completion
+## Reading the tree
 
-1. Sofia checks the Ticket’s Done-when and the actual acceptance evidence. Record the authorized decision with the local Entry ID or backlog identifier, approver, approval timestamp and evidence reference.
-2. With no tracker, use the owning Epic’s `.memlog.md` for an Epic Entry and the owning Ticket’s decision record for standalone backlog work. Create the record for the first decision if needed. Append decisions using the existing project format and preserve prior entries.
-3. With a tracker, follow the project’s designated completion source (the tracker or the local decision record). Check actual permissions before writing. If the sources disagree, show both with their provenance and report the designated result. If the sources conflict and the project has designated neither, defer the completion verdict.
-4. Show Ticket `done` once the authorized completion decision is recorded. A Plan can remain `built` while its Ticket is `done`. Preserve any legacy Plan `done` value and its history. If the corresponding completion evidence is missing, show that Ticket completion is unconfirmed.
-5. Track PR `MERGED` separately. For Epic closure, check all relevant outcomes and integrated verification. Apply the project’s separate closure decision and any configured retrospective.
+- `find`'s `<ref>` is `<epic id>.<entry id>`, an entry id with its epic folder, a tracker id, a file name, or an unbroken title phrase; for looser words, pick from `status`, asking when several fit. Its `story_file` is null until pulled; `plan` is the plan's path, existing or not.
+- `tickets.py next [<folder>]` groups open tickets by next step; `tickets.py status [<folder>]` lists every ticket.
+- `<folder>` is an epic folder name, `backlog`, or the container, by default the active one, where `next` and `status` add a `backlog` key to show. On a program or parent initiative they list its child initiatives under `initiatives`.
+- With a tracker, sync first (Tracker sync) and pass `--synced` to `next`.
 
-## Publish changes
+Act with the user on any non-empty key:
 
-Validate IDs, parent relations, dependencies and the requested transition before writing. If records conflict, report the conflict and preserve existing user edits. When dropping or moving a Ticket, record the authorized decision and affected dependencies. Preserve completed work history.
+- `unpinned_after`: add the epic's `after` prerequisite to the entry that needs it.
+- `undeclared_after`: add the awaited epic, with its `needs`, to its epic's `after` in the breakdown, or drop the prerequisite.
+- `order_conflict`: reorder or merge the epics, or record why in a `Decision:` line.
+- `drift`: make the leaf file's and the entry's `after` or `hitl` equal.
+- `problems`: an orphan plan gets its `ticket` set to the entry id or file stem; an unknown status is fixed with `mark`.
+- `waiting_on` on a `blocked` row: say what the ticket waits on.
+- `unknown` on a `blocked` row: settle it, remove it, and add a dated `Decision:` line to the file's Notes, or its epic's when it has no file.
 
-Return the observed Ticket, Plan and PR states, the supporting sources, and any unresolved decisions. See the [Plan template](../../templates/story-plan.md), [completion decision example](../../templates/memlog-example.md) and [Ticket Tree examples](../../templates/ticket-tree-examples.md).
+## Publish
+
+On the repo store, approval commits (Conventions in `workflow.md`) and `publication` does not apply. On a tracker, publication is `at_inception`: `at_inception` offers to publish the agreed set after validation; `on_start` publishes each ticket when it starts. An explicit user request overrides it.
+
+Publish to a tracker through `write`:
+
+- Write the leaf's file first (`tickets.py pull` if none), then send the `title` and `body` that `tickets.py body [<folder>] <ref>` prints, or `tickets.py body <file>` for a container. The body leaves out the frontmatter, the `# <title>` line and the `## Description` heading, since the tracker shows the title and labels the description, and adds a `covers — <Requirements line>` line to References for each covered requirement. The file keeps its own form.
+- Create parents and prerequisites first, adding local prerequisites to the scope. An `after` naming a sibling's id or `<epic id>.<entry id>` is that entry's remote item; `epic-<slug>` is the epic's.
+- A type mapped to `""` is never sent; its children attach to the nearest published ancestor. Say so once.
+- Offer `setup` at first publish, or when the tracker lacks something the maps or `fields` name.
+- Then mirror, and edit a published container's `tracker_id` and `remote` into its file.
+
+An unrefined ticket may be published with `refined: false`; refinement updates the same file and remote item.
+
+## Start
+
+Offer the first `ready_to_start` row of `next` in build order, or every unassigned one when work can run in parallel. `find` it with the row's `ref`, refine a `ready_to_refine` one first per `ticket.md`, and confirm it is unassigned; the builder reads the ticket.
+
+With the user's approval, start it: on a tracker, publish it if needed, `write` it to `[tickets.status].in-progress` and mirror; on the repo store, write nothing. Recommend starting a **fresh chat** when handing off to `bstack-build` or `bstack-build`.
+
+Only an unattended run's orchestrator honors the row's `plan_checkpoint` and `done_checkpoint`.
+
+## Status
+
+The plan is `<type>-<slug>-plan.md` beside where the leaf's file is or would be, linked by its `ticket`; the leaf file's `status` counts only without a plan.
+
+The builds write `draft` through `built`, and `bstack-build` writes `blocked` when it halts; an orchestrator may set `done` through `mark`. Sofia sets `done`, `dropped`, or an assignee only when the user says so (a ticket done or dropped, or a person working it by hand).
+
+- **Repo store.** `tickets.py mark [<folder>] <ref> <status> [--assignee <who>] [--blocked <reason>]`, then commit. `mark` writes only the plan; the checks here are yours.
+- **Tracker.** `write` transitions the item to `[tickets.status].<state>`, with `<state>` as `tickets.py status` reports it, never a `status` word, and sets its assignee; then mirror. `mark` refuses a tracker store.
+- **Waiting on a person or an answer** on the repo store: `mark` with the current status (`draft` when none) and `--blocked <reason>`; a `mark` without it clears the block.
+- **A container's** `status` is Sofia's to edit in its file: absent until its first ticket starts, then `in-progress`, then `done` or `dropped` on the user's confirmation; a published one transitions through `write`.
+
+## Close, drop, move
+
+- Closing every child does not close the parent. For an epic with no `epic-<slug>-retrospective.md` in its folder, offer `bstack-retro` first. Run the closure check in `validate.md` against its requirements and `Done when`; the user confirms completion.
+- Drop only after a `Dropped:` line in the ticket's Notes, or its epic's when it has no file, says why; then set `dropped` per Status, or on a tracker an unpublished entry takes `tracker_status: dropped` through `mirror`. Never delete an entry from an approved `tickets.toml`. With the user, remove or repoint the dropped ticket in each dependent's `after` (`status` lists them under `blocks`). Cancelling a container cancels its descendants once the user confirms.
+- Move an entry with `tickets.py move`; it renumbers the entry, moves its file and plan, rewrites every `after` naming it, and reports what it rewrote. It lands last in the destination's `tickets.toml`; put it in build order by hand. Move its `covers` ids between the two epics with the user if the requirement moves. An epic moves as its whole folder with its `[[epic]]` table. Then run `tickets.py status` on the initiative and clear what it reports.
+- A done standalone ticket stays in `backlog/` beside its plan.
+
+## Tracker sync
+
+After every `write`, and after the `query` before a board view, run `tickets.py mirror [<folder>]` with a JSON array on stdin, one object per ticket: `ref` (or its `tracker_id`) plus any of `tracker_id`, `remote`, `tracker_status`, `assignee`, `after`.
+
+- `tracker_status` is the state mapped back through `[tickets.status]`: after `write`, the state sent; when two states share a tracker status the query cannot tell apart, the current one if it matches, else the earlier.
+- `after` holds tracker ids as strings; an empty string removes a key's line.
+- A tracker leaf missing from the tree, even one a known ticket's `after` names, comes back under `unmatched`: pipe the item's type, title, a one-sentence description, and its prerequisites as `after` (sibling ids as numbers) as JSON to `tickets.py add <parent folder>`, mirror again with the `ref` it prints, and put the item's body in the pulled file. Adopt an unmatched prerequisite before the items that wait on it.
+- Query published containers with their leaves; `mirror` reports them under `containers`, never `unmatched`; tell the user when one's tracker status differs from its file's, and close one only through the closure check.
+- A tracker body that differs from what `tickets.py body` prints for the ticket: show both and ask.
+- Move a ticket the tracker shows under another parent per Close, drop, move, then mirror again.
+- A failed store call: tell the user what blocks it, confirm the setup, and ask them to authenticate if that is the cause. An empty verb field you cannot infer: ask, and offer to record it per `store-setup.md`.
+
+---
+
+## Bstack native notes
+
+- Operate directly on `tickets/tickets.toml`, container markdown files, and `<type>-<slug>-plan.md` files with zero external script dependency. Use the host's configured Git/tracker tools when a remote tracker is configured.
+- Run the Closure check in [spec.md](spec.md#validation-checks) before closing any container.
+- **Completion separation:** Plan execution status (`draft` → `built`) is separate from Ticket completion (`done` / `dropped`) and PR merge state. `built` and `MERGED` never automatically set `done`; record `done` only on explicit user/owner confirmation against `Done when`.
+- Do not auto-commit without explicit user authorization.
+
+**Upstream source:** [BMAD-METHOD `bmad-agent-po/references/board.md`](https://github.com/bmad-code-org/BMAD-METHOD/blob/466d3822ba28eeff215d08a52500b2aa4df06cf3/skills/method/bmad-agent-po/references/board.md) (commit `466d3822ba28eeff215d08a52500b2aa4df06cf3`).

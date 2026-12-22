@@ -1,14 +1,12 @@
-# Migrate Callers Then Delete Legacy Apis
+# Migrate Callers Then Delete Legacy APIs
 
-**Trigger:** Replacing an internal API with several consumers.
+- Update tests to assert the new contract, and delete tests that only protect pre-refactor implementation details
 
-## Apply
-Migrate every consumer, check integrations, remove obsolete API in the same controlled wave.
+**When this applies:**
+- No external users depend on backward compatibility
+- The project can absorb coordinated breaking changes
+- The new API is part of a simplification or refactor initiative
 
-## Evidence
-When this principle changes a decision, record the actual choice, affected file/command and observed outcome. A principle does not replace a test or a product decision.
+---
 
-## Anti-pattern
-Do not leave dead compatibility paths indefinitely.
-
-**Source lineage:** pstack `/poteto-mode` Principles index, pinned `35a90942a7f02e1ebbc2443643179815f2147954`. Adapted for Bstack; not a runtime dependency.
+**Upstream source:** [pstack `principle-migrate-callers-then-delete-legacy-apis`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).

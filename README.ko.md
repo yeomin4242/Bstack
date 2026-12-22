@@ -41,15 +41,23 @@ npx bstack-cli
 
 Full의 일부 스킬은 작업을 다른 에이전트에 위임하거나 검증 도구를 실행할 수 있어야 합니다. [변경 기록 및 ZIP 다운로드](https://github.com/yeomin4242/Bstack/blob/main/release/CHANGELOG.md) · [도구별 검증 결과](https://github.com/yeomin4242/Bstack/blob/main/release/core/HOST_EXECUTION_STATUS.md)
 
-## 기존 설치 업데이트
+## 기존 설치 업데이트 · 전역 설치 · 제거
 
-프로젝트 폴더에서 실행합니다.
+프로젝트 폴더에서 기존 설치를 업데이트하려면 아래 명령을 실행합니다.
 
 ```sh
 npx bstack-cli@latest install --yes
 ```
 
-기존 Core·Full 선택, 플랫폼, 산출물 경로, 프로젝트 문서를 유지합니다. Bstack이 관리하는 파일을 직접 수정했다면 설치기가 해당 경로를 표시하고 변경 전에 멈춥니다. 업데이트한 뒤에는 코딩 도구에서 새 세션을 여세요.
+단일 프로젝트가 아니라 사용자 전역(`$HOME`)에 설치·업데이트·상태 확인·제거하려면 `--global`(`-g`)을 붙입니다.
+
+```sh
+npx bstack-cli@latest install --global --variant full --tools codex,claude-code,antigravity,gemini --yes
+npx bstack-cli@latest status --global
+npx bstack-cli@latest uninstall --global
+```
+
+기존 Core·Full 선택, 플랫폼, 산출물 경로, 프로젝트 문서를 유지합니다. Bstack이 관리하는 파일을 직접 수정했다면 `install`과 `uninstall` 모두 해당 경로를 표시하고 변경 전에 멈춥니다(의도적으로 덮어쓰거나 삭제할 때만 `--force` 사용). 업데이트한 뒤에는 코딩 도구에서 새 세션을 여세요.
 
 ## 프로젝트 설정
 
@@ -66,6 +74,6 @@ npx bstack-cli status
 
 ## 출처와 라이선스
 
-Bstack은 BMAD-METHOD의 기획·티켓 워크플로와 pstack의 엔지니어링 절차를 바탕으로 만든 독립 프로젝트입니다. [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) · [pstack](https://github.com/cursor/plugins/tree/35a90942a7f02e1ebbc2443643179815f2147954/pstack)
+Bstack은 BMAD-METHOD의 실제 기획·티켓 프롬프트와 pstack의 실제 엔지니어링 프롬프트를 번들·연결해 만든 독립 프로젝트입니다. [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD/tree/466d3822ba28eeff215d08a52500b2aa4df06cf3) · [pstack](https://github.com/cursor/plugins/tree/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack)
 
 Bstack에서 작성한 코드와 문서는 [MIT 라이선스](https://github.com/yeomin4242/Bstack/blob/main/LICENSE)로 공개합니다. 원본 프로젝트의 저작권자, 참조 커밋, 라이선스 전문은 [제3자 고지](https://github.com/yeomin4242/Bstack/blob/main/THIRD_PARTY_NOTICES.md)에 있습니다.

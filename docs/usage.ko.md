@@ -26,10 +26,23 @@
 | 승인된 티켓의 계획만 작성 | `bstack` |
 | 구현·수정·재개 | `bstack-build` |
 | 코드 검토 또는 실제 동작 확인 | 변경점 검토는 `bstack-code-review`, UI·API·CLI 실행 검증은 `bstack-verify` |
+| 여러 역할 관점으로 선택지 비교·토론 (Full) | `bstack-party` |
 | 열린 PR의 상태 확인 또는 병합 | 상태 확인은 `bstack-babysit`, 승인된 병합은 `bstack-ship` |
 | 티켓 현황 조회 또는 승인된 완료 결정 기록 | `bstack-tickets` |
 
 [Core 스킬 목록](../release/core/CATALOG.md) · [Full 스킬 목록](../release/full/CATALOG.md)
+
+## Party 모드로 후보안 비교하기 (Full)
+
+결정이 갈리는 제품·설계 안건에는 `bstack-party`를 호출합니다. Party는 항상 아래 5블록을 출력해 참여 역할이나 후보안이 누락되지 않게 합니다.
+
+1. **안건 및 번호가 붙은 후보안(`Option A`, `Option B`, `Option C`...)** — 사용자가 선택지를 주지 않은 열린 질문이어도 대조적인 후보안 2~4개를 먼저 정리합니다.
+2. **참여 역할 후보군 및 상태표** — Mary(📊 Analyst), John(📋 PM), Winston(🏗️ Architect), Sally(🎨 UX), Sofia(🎯 PO) 중 참여(`ACTIVE`)·대기(`STANDBY`) 역할과 실행 모드를 표시합니다.
+3. **라운드테이블 토론** — 각 페르소나가 서로의 논점에 직접 반박·보완하며 의견을 제시합니다.
+4. **후보안 비교 매트릭스** — 모든 후보안에 대한 역할별 찬반·트레이드오프·근거 공백을 한 표로 정리합니다.
+5. **의사결정 핸드오프** — 최종 선택을 사용자(또는 PO)에게 넘기고, 선택한 안건을 `bstack` 계획이나 `bstack-tickets`로 연결합니다.
+
+호스트에 `bstack-<role>` 네이티브 하위 에이전트가 등록되어 있지 않으면 일반 읽기 전용 워커(`fallback-worker`)에 `agents/<role>.md`를 전달해 자동 폴백하며, 하위 에이전트 호출 자체가 불가하거나 `--mode session`을 지정하면 `SIMULATED (session mode)`로 명시하고 단일 세션 토론으로 진행합니다. 비동기 조기 반환(`PENDING`/`PARTIAL`) 시에도 후보안 목록과 역할 상태표, 이미 도착한 의견을 반드시 출력합니다.
 
 ## Poteto 모드로 구현하기
 
