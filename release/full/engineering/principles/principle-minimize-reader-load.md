@@ -1,14 +1,13 @@
 # Minimize Reader Load
 
-**Trigger:** When code takes disproportionate effort to trace.
+Reader load is the work a reader must do to understand code. It has two independent axes: layers to trace between the question and the answer, and hidden or mutable state to hold in their head. Guard both.
 
-## Apply
-Shrink mutable scope, collapse one-caller wrappers, make state and flow explicit.
+- Collapse layers that only forward: wrappers with one caller, adapters with no second implementation, pass-through methods. Inline them.
+- Shrink state scope: returns over mutations, locals over fields, fields over module state, module state over globals. Derive instead of sync.
+- Name an invariant once at the boundary, not in every consumer.
 
-## Evidence
-When this principle changes a decision, record the actual choice, affected file/command and observed outcome. A principle does not replace a test or a product decision.
+The test: can a new reader answer "where does X come from?" and "what can change X?" in under 30 seconds? If not, cut layers or cut state.
 
-## Anti-pattern
-Do not add forwarding layers without a caller need.
+---
 
-**Source lineage:** pstack `/poteto-mode` Principles index, pinned `35a90942a7f02e1ebbc2443643179815f2147954`. Adapted for Bstack; not a runtime dependency.
+**Upstream source:** [pstack `principle-minimize-reader-load`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-minimize-reader-load/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).

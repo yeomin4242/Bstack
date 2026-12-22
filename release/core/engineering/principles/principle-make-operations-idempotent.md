@@ -1,14 +1,13 @@
 # Make Operations Idempotent
 
-**Trigger:** Retryable commands, lifecycle operations, partial failures.
+Design every state-changing operation to converge to the correct state however many times it runs and wherever the previous run stopped.
 
-## Apply
-Use stable operation identity and inspect current state before retrying; repeated execution should converge.
+Derive each step from the state that exists, not from what the previous run meant to do. Read the current state, compare it to the goal, and apply only the difference.
 
-## Evidence
-When this principle changes a decision, record the actual choice, affected file/command and observed outcome. A principle does not replace a test or a product decision.
+Anything a run leaves behind (a lock, a temporary file, a half-written record, a claimed job) must be recognizable as stale by the next run, by evidence that holds wherever the previous run could have stopped. Write to a temporary path and rename it into place.
 
-## Anti-pattern
-Do not blindly repeat external side effects after timeouts.
+The test: what happens if this runs twice? What if the previous run crashed at every possible point? If the answer depends on what was left behind, add a reconciliation step.
 
-**Source lineage:** pstack `/poteto-mode` Principles index, pinned `35a90942a7f02e1ebbc2443643179815f2147954`. Adapted for Bstack; not a runtime dependency.
+---
+
+**Upstream source:** [pstack `principle-make-operations-idempotent`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-make-operations-idempotent/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).

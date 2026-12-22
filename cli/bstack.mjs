@@ -4,6 +4,7 @@ import {
   linkSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync,
   renameSync, rmdirSync, rmSync, unlinkSync, writeFileSync,
 } from 'node:fs';
+import { homedir } from 'node:os';
 import { dirname, join, posix, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -22,7 +23,9 @@ const platforms = {
   'claude-code': { label: 'Claude Code', skills: '.claude/skills', agents: '.claude/agents', entry: '/bstack' },
   cursor: { label: 'Grok Build (Cursor)', skills: '.cursor/skills', agents: '.cursor/agents', sharedSkills: true, entry: '/bstack' },
   antigravity: {
-    label: 'Google Antigravity (agy)', skills: sharedSkillsPath, agents: '.agents/agents', entry: '/bstack',
+    label: 'Google Antigravity (agy)', skills: sharedSkillsPath, agents: '.agents/agents',
+    globalSkills: '.gemini/config/skills', globalAgents: '.gemini/agents',
+    entry: '/bstack',
     agentFlags: '\nsubagent: true\nmainAgent: false',
   },
   gemini: {
@@ -40,19 +43,22 @@ const payloadPath = '.bstack/plugin';
 const lockPath = '.bstack-install';
 const platformIds = Object.keys(platforms);
 const terminal = process.stdin.isTTY && process.stdout.isTTY;
-const managedPath = /^(?:\.bstack\/plugin\/(?:[\w.-]+\/)*[\w.-]+|\.(?:agents|claude|cursor|gemini)\/skills\/bstack(?:-[a-z0-9-]+)?\/SKILL\.md)$/;
+const managedPath = /^(?:\.bstack\/plugin\/(?:[\w.-]+\/)*[\w.-]+|\.(?:agents|claude|cursor|gemini|gemini\/config)\/skills\/bstack(?:-[a-z0-9-]+)?\/SKILL\.md)$/;
 const nativeAgentPath = /^\.(?:codex\/agents\/bstack-[a-z-]+\.toml|(?:agents|claude|cursor|gemini)\/agents\/bstack-[a-z-]+\.md)$/;
 const help = `Bstack ${version}
 
-  bstack [install] [--directory PATH] [--variant core|full] [--tools ID,ID]
-                   [--output-folder PATH] [--yes]
+  bstack [install] [--directory PATH | --global] [--variant core|full] [--tools ID,ID]
+                   [--output-folder PATH] [--yes] [--force]
   bstack install --list-tools
-  bstack status [--directory PATH]
-  bstack config [--directory PATH] [--output-folder PATH]
+  bstack status [--directory PATH | --global]
+  bstack uninstall [--directory PATH | --global] [--force]
+  bstack config [--directory PATH | --global] [--output-folder PATH]
 
 Run bstack in a terminal to choose a package and platforms. For a fresh
 non-interactive install, use --yes --tools. Core is the default. On reinstall,
 omitted choices reuse the saved settings. --tools selects the complete list.
+Use --global (-g) to install, verify, or uninstall global user skills and agents under HOME.
+Use --force on install to replace existing unmanaged Bstack files, or on uninstall to remove modified managed files.
 The default output folder is ${defaultOutputFolder}. Relative paths start at the project root.
 `;
 
@@ -81,15 +87,16 @@ function toolIds(value) {
   return platformIds.filter(id => ids.has(id));
 }
 
-function usesSharedSkills(tools) {
-  return tools.some(id => platforms[id].skills === sharedSkillsPath);
+function usesSharedSkills(tools, global = false) {
+  return tools.some(id => (global ? (platforms[id].globalSkills ?? platforms[id].skills) : platforms[id].skills) === sharedSkillsPath);
 }
 
-function skillPaths(tools) {
-  const useShared = usesSharedSkills(tools);
+function skillPaths(tools, global = false) {
+  const useShared = usesSharedSkills(tools, global);
   return new Set(tools.map(id => {
     const platform = platforms[id];
-    return platform.sharedSkills && useShared ? sharedSkillsPath : platform.skills;
+    const dir = global ? (platform.globalSkills ?? platform.skills) : platform.skills;
+    return platform.sharedSkills && useShared ? sharedSkillsPath : dir;
   }));
 }
 
@@ -191,7 +198,8 @@ async function choices(root, values, saved, config, interactive) {
   return { variant, tools, outputFolder };
 }
 
-function bundle(variant, tools) {
+function bundle(variant, tools, options = {}) {
+  const { global = false, root = '' } = options;
   const source = fileURLToPath(new URL(`../release/${variant}/`, import.meta.url));
   const files = new Map();
   const entries = readdirSync(source, { recursive: true, withFileTypes: true });
@@ -206,37 +214,47 @@ function bundle(variant, tools) {
   const skills = [...files.keys()].filter(path => /^\.bstack\/plugin\/skills\/[^/]+\/SKILL\.md$/.test(path));
   if (skills.length !== variants[variant]) throw new Error(`Incomplete ${variant} skill bundle.`);
   const agentManifest = JSON.parse(files.get(`${payloadPath}/.claude-plugin/plugin.json`));
-  for (const directory of skillPaths(tools)) {
+  const absPayloadPrefix = global ? `${root.split(sep).join('/')}/${payloadPath}/` : '';
+  for (const directory of skillPaths(tools, global)) {
     for (const sourcePath of skills) {
       const name = posix.basename(posix.dirname(sourcePath));
       const target = `${directory}/${name}/SKILL.md`;
-      const references = posix.relative(posix.dirname(target), payloadPath) + '/';
+      const references = global ? absPayloadPrefix : posix.relative(posix.dirname(target), payloadPath) + '/';
       files.set(target, Buffer.from(files.get(sourcePath).toString().replaceAll('../../', references)));
     }
   }
   for (const id of tools) {
     const platform = platforms[id];
+    const agentDir = global ? (platform.globalAgents ?? platform.agents) : platform.agents;
+    const useAgentFlags = agentDir === '.agents/agents' ? (platform.agentFlags ?? '') : '';
     for (const agent of agentManifest.agents) {
       const name = posix.basename(agent, '.md');
+      const agentSource = files.get(`${payloadPath}/${agent.slice(2)}`).toString();
+      const descriptionMatch = agentSource.match(/^description:\s*"?([^"\n]+)"?$/m);
+      const description = descriptionMatch?.[1]?.trim()
+        ?? `Bstack ${name.replaceAll('-', ' ')}. Give it a focused task or read-only Party brief.`;
       if (id === 'codex') {
-        const body = name === 'poteto'
+        const body = name === 'poteto' && !global
           ? readFileSync(new URL('./agents/bstack-poteto.toml', import.meta.url))
           : Buffer.from([
             `name = "bstack-${name}"`,
-            `description = "Bstack ${name.replaceAll('-', ' ')}. Give it a focused task or read-only Party brief."`,
+            `description = ${JSON.stringify(description)}`,
             'developer_instructions = """',
-            `Read ${payloadPath}/agents/${name}.md in the project root for your Bstack role.`,
-            'Complete the assigned scope and return the evidence to the calling session.',
-            'For a read-only brief, report findings without changing files or taking external actions.',
+            global
+              ? `Use the project-local ${payloadPath}/agents/${name}.md if present. Otherwise read your global role profile at ${absPayloadPrefix}agents/${name}.md.`
+              : `Read ${payloadPath}/agents/${name}.md in the project root for your full BMAD persona, principles, and Bstack role rules.`,
+            name === 'poteto'
+              ? 'Follow engineering/worker.md and engineering/poteto-mode.md. Complete the assigned Plan step within writable paths and return verification evidence.'
+              : 'Complete the assigned scope and return the evidence to the calling session.\nFor a read-only Party brief, stay in character, evaluate every numbered Candidate Option (Support/Concern/Reject + trade-offs + preferred option or holdout), and make zero file writes or external actions.',
             '"""',
             '',
           ].join('\n'));
         files.set(`.codex/agents/bstack-${name}.toml`, body);
-      } else if (platform.agents) {
-        const target = `${platform.agents}/bstack-${name}.md`;
-        const references = posix.relative(posix.dirname(target), payloadPath) + '/';
-        const body = files.get(`${payloadPath}/${agent.slice(2)}`).toString()
-          .replaceAll('../', references).replace(/^name: ([^\n]+)$/m, `name: bstack-$1${platform.agentFlags ?? ''}`);
+      } else if (agentDir) {
+        const target = `${agentDir}/bstack-${name}.md`;
+        const references = global ? absPayloadPrefix : posix.relative(posix.dirname(target), payloadPath) + '/';
+        const body = agentSource
+          .replaceAll('../', references).replace(/^name: ([^\n]+)$/m, `name: bstack-$1${useAgentFlags}`);
         files.set(target, Buffer.from(body));
       }
     }
@@ -244,11 +262,12 @@ function bundle(variant, tools) {
   return new Map([...files].sort(([a], [b]) => a.localeCompare(b, 'en')));
 }
 
-function plannedChanges(root, saved, files, settings) {
+function plannedChanges(root, saved, files, settings, options = {}) {
+  const { global = false, force = false } = options;
   const changes = [];
-  if (settings.tools.includes('gemini')) {
+  if (settings.tools.includes('gemini') && !force) {
     // Gemini discovers both directories and prefers .agents/skills for duplicate names.
-    const [sourceRoot, otherRoot] = usesSharedSkills(settings.tools) ? ['.agents', '.gemini'] : ['.gemini', '.agents'];
+    const [sourceRoot, otherRoot] = usesSharedSkills(settings.tools, global) ? ['.agents', '.gemini'] : ['.gemini', '.agents'];
     for (const path of files.keys()) {
       if (!path.startsWith(`${sourceRoot}/skills/`)) continue;
       const alternate = otherRoot + path.slice(sourceRoot.length);
@@ -260,7 +279,7 @@ function plannedChanges(root, saved, files, settings) {
   for (const path of new Set([...Object.keys(saved.files), ...files.keys()])) {
     const old = readProjectFile(root, path);
     const expected = saved.files[path];
-    if (old && (!expected || digest(old) !== expected)) {
+    if (!force && old && (!expected || digest(old) !== expected)) {
       throw new Error(`Existing content would be replaced: ${path}`);
     }
     const next = files.get(path);
@@ -342,7 +361,7 @@ function sameFile(before, after) {
   return before === undefined ? after === undefined : after !== undefined && before.equals(after);
 }
 
-async function install(root, values, saved, config) {
+async function install(root, values, saved, config, global = false) {
   const interactive = terminal && !values.yes &&
     (values.variant === undefined || values.tools === undefined || values['output-folder'] === undefined);
   const { outputFolder, ...settings } = await choices(root, values, saved, config, interactive);
@@ -353,40 +372,92 @@ async function install(root, values, saved, config) {
       throw new Error('Bstack settings changed. Run install again.');
     }
     const changes = [...configChanges(currentConfig, outputFolder),
-      ...plannedChanges(root, current, bundle(settings.variant, settings.tools), settings)];
-    if (interactive && changes.length) console.log('\nApplying project setup...');
+      ...plannedChanges(root, current, bundle(settings.variant, settings.tools, { global, root }), settings, {
+        global, force: Boolean(values.force),
+      })];
+    if (interactive && changes.length) console.log(global ? '\nApplying global setup...' : '\nApplying project setup...');
     commit(root, lock, changes);
     const labels = platformLabels(settings.tools);
+    const targetArg = global ? ' --global' : (values.directory === undefined ? '' : ` --directory ${shellPath(root)}`);
     if (interactive) {
-      const directoryArg = values.directory === undefined ? '' : ` --directory ${shellPath(root)}`;
       showSummary({
         updated: changes.length > 0,
         project: root,
         variant: `${variantLabel(settings.variant)} / v${version}`,
         platforms: labels,
-        skillPaths: [...skillPaths(settings.tools)].join(', '),
+        skillPaths: [...skillPaths(settings.tools, global)].join(', '),
         catalog: `${payloadPath}/CATALOG.md`,
         settings: configPath,
         outputFolder,
         entryHints: entryHints(settings.tools),
-        verify: `status${directoryArg}`,
-        repeat: `install${directoryArg} --variant ${settings.variant} --tools ${settings.tools.join(',')} --output-folder ${shellPath(outputFolder)} --yes`,
+        verify: `status${targetArg}`,
+        repeat: `install${targetArg} --variant ${settings.variant} --tools ${settings.tools.join(',')} --output-folder ${shellPath(outputFolder)} --yes`,
       });
     } else {
-      console.log(`Bstack ${version} ${settings.variant} (${variants[settings.variant]} skills) — ${labels}`);
-      console.log(changes.length ? `Installed in ${root}. Start a new session in this project.` : `Already up to date in ${root}.`);
+      console.log(`Bstack ${version} ${settings.variant} (${variants[settings.variant]} skills)${global ? ' [global]' : ''} — ${labels}`);
+      console.log(changes.length ? `Installed in ${root}. Start a new session to reload skills.` : `Already up to date in ${root}.`);
       console.log(`Output folder: ${outputFolder}`);
     }
   });
 }
 
-function status(root, saved) {
+function pruneEmptyDirs(root, removedPaths) {
+  const dirs = new Set();
+  for (const rel of removedPaths) {
+    let dir = dirname(rel);
+    while (dir && dir !== '.' && dir !== sep) {
+      dirs.add(dir);
+      dir = dirname(dir);
+    }
+  }
+  const sorted = [...dirs].sort((a, b) => b.length - a.length);
+  for (const rel of sorted) {
+    const abs = join(root, rel);
+    try {
+      if (readdirSync(abs).length === 0) rmdirSync(abs);
+    } catch {
+      // Directory already absent or non-empty; leave untouched.
+    }
+  }
+}
+
+function uninstall(root, values, saved, global = false) {
   if (!saved.raw) throw new Error(`Bstack is not installed in ${root}.`);
-  console.log(`Bstack ${saved.version} ${saved.variant} (${variants[saved.variant]} skills) — ${saved.tools.join(', ')}`);
+  const force = Boolean(values.force);
+  withProjectLock(root, lock => {
+    const current = readState(root);
+    if (!sameFile(saved.raw, current.raw)) {
+      throw new Error('Bstack settings changed. Run uninstall again.');
+    }
+    const modified = [];
+    const changes = [];
+    for (const [path, expected] of Object.entries(current.files)) {
+      const old = readProjectFile(root, path);
+      if (!old) continue;
+      if (!force && digest(old) !== expected) {
+        modified.push(path);
+        continue;
+      }
+      changes.push({ path, old, next: undefined });
+    }
+    if (modified.length) {
+      throw new Error(`Modified managed files would be removed (use --force to override):\n${modified.join('\n')}`);
+    }
+    changes.push({ path: statePath, old: current.raw, next: undefined });
+    commit(root, lock, changes);
+    pruneEmptyDirs(root, changes.map(c => c.path));
+    console.log(`Uninstalled Bstack ${current.version} ${current.variant}${global ? ' [global]' : ''} from ${root} (${changes.length - 1} managed files removed).`);
+    console.log(`Preserved ${configPath} (if present) and your project artifacts.`);
+  });
+}
+
+function status(root, saved, global = false) {
+  if (!saved.raw) throw new Error(`Bstack is not installed in ${root}.`);
+  console.log(`Bstack ${saved.version} ${saved.variant} (${variants[saved.variant]} skills)${global ? ' [global]' : ''} — ${saved.tools.join(', ')}`);
   console.log(root);
   console.log(`Output folder: ${readConfig(root).outputFolder}`);
 
-  const expectedAgents = [...bundle(saved.variant, saved.tools)].filter(([path]) => nativeAgentPath.test(path));
+  const expectedAgents = [...bundle(saved.variant, saved.tools, { global, root })].filter(([path]) => nativeAgentPath.test(path));
   const missingAgents = [];
   const differentAgents = [];
   for (const [path, contents] of expectedAgents) {
@@ -412,6 +483,7 @@ async function main() {
   const { positionals, values } = parseArgs({ allowPositionals: true, options: {
     directory: { type: 'string', short: 'd' }, variant: { type: 'string' }, tools: { type: 'string' },
     'output-folder': { type: 'string' },
+    global: { type: 'boolean', short: 'g' }, force: { type: 'boolean', short: 'f' },
     yes: { type: 'boolean', short: 'y' }, 'list-tools': { type: 'boolean' },
     help: { type: 'boolean', short: 'h' }, version: { type: 'boolean', short: 'v' },
   } });
@@ -422,14 +494,23 @@ async function main() {
     return;
   }
   const [action = 'install'] = positionals;
-  if (positionals.length > 1 || !['install', 'status', 'config'].includes(action)) {
-    throw new Error('Use install, status, or config. See --help.');
+  if (positionals.length > 1 || !['install', 'status', 'config', 'uninstall'].includes(action)) {
+    throw new Error('Use install, status, config, or uninstall. See --help.');
+  }
+  if (values.global && values.directory !== undefined) {
+    throw new Error('Cannot combine --global and --directory.');
   }
   if (action !== 'install' && (values.variant !== undefined || values.tools !== undefined || values.yes)) {
     throw new Error('Use install to select a package or platforms.');
   }
-  if (action === 'status' && values['output-folder'] !== undefined) throw new Error('Use config to change the output folder.');
-  const root = realpathSync(resolve(values.directory ?? '.'));
+  if (values.force && action !== 'install' && action !== 'uninstall') {
+    throw new Error('Use --force with install or uninstall.');
+  }
+  if ((action === 'status' || action === 'uninstall') && values['output-folder'] !== undefined) {
+    throw new Error('Use config to change the output folder.');
+  }
+  const global = Boolean(values.global);
+  const root = realpathSync(resolve(global ? homedir() : (values.directory ?? '.')));
   if (!stat(root).isDirectory()) throw new Error(`Choose an existing project directory: ${root}`);
   if (action === 'config') {
     const value = values['output-folder'];
@@ -443,8 +524,9 @@ async function main() {
     return;
   }
   const saved = readState(root);
-  if (action === 'install') return install(root, values, saved, readConfig(root));
-  status(root, saved);
+  if (action === 'install') return install(root, values, saved, readConfig(root), global);
+  if (action === 'uninstall') return uninstall(root, values, saved, global);
+  status(root, saved, global);
 }
 
 try {

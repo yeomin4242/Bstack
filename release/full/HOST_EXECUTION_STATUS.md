@@ -1,5 +1,12 @@
 # Bstack 실제 호스트 실행 현황
 
+## 0.0.4
+
+| 호스트 | 변형 | 사례 | 관찰 결과 |
+|---|---|---|---|
+| Antigravity | Full | H32 | 실제 읽기 전용 서브에이전트 2개(`bstack-product-manager` 📋 John, `bstack-architect` 🏗️ Winston)를 병렬 호출해 3개 번호 후보안(`Option A/B/C`)에 대한 역할별 입장(`Support`/`Concern`/`Reject`)·선호안·리스크를 수집했습니다. 비동기 `PENDING`→`PARTIAL`→`COMPLETE` 전 구간에서 후보안 목록과 역할 상태표(참여·대기)를 유지했고 작업공간은 변경되지 않았습니다. |
+| Bstack CLI | Core 및 Full | H35 / `--global` | `verify_release.py`에서 5개 플랫폼 프로젝트 설치·상태 확인, 격리된 `HOME` 환경 `--global` 설치·상태 확인, `.codex/agents/*.toml` 6개 파싱, 설치 후 상대 링크 532개, 업스트림 프롬프트 중복·Jinja·미설치 명령 누수 0건을 통과했습니다. |
+
 ## 0.0.3
 
 | 호스트 | 변형 | 사례 | 관찰 결과 |

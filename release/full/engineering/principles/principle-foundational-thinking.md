@@ -1,14 +1,11 @@
 # Foundational Thinking
 
-**Trigger:** Before new stateful logic, multi-phase migration or concurrency design.
+Get the data shape right before writing logic. Define core types early, trace every access pattern, and choose structures that match the dominant paths. DRY the structure, not every line.
 
-## Apply
-Name types, data owners, shared state and scaffold/dependency order before implementation.
+Before sharing state between actors, ask what happens if another actor modifies it concurrently. If the answer is not "nothing", isolate.
 
-## Evidence
-When this principle changes a decision, record the actual choice, affected file/command and observed outcome. A principle does not replace a test or a product decision.
+Scaffold first. Whatever helps every later phase (CI, tests, shared types) goes first, after removing dead code. Keep commits small and single-purpose.
 
-## Anti-pattern
-Do not start with scattered conditionals and invent the data model afterward.
+---
 
-**Source lineage:** pstack `/poteto-mode` Principles index, pinned `35a90942a7f02e1ebbc2443643179815f2147954`. Adapted for Bstack; not a runtime dependency.
+**Upstream source:** [pstack `principle-foundational-thinking`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-foundational-thinking/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).

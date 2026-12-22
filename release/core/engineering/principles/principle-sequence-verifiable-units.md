@@ -1,14 +1,11 @@
-# Sequence Verifiable Units
+# Sequence work into verifiable units
 
-**Trigger:** Multi-step migration, batch changes, stacked PRs.
+Order work as small units that each end in a state you can check, and do not advance until the current one is green.
 
-## Apply
-Split work into small units, verify each, record a stable checkpoint before proceeding.
+In a sweep, migration, or run of similar edits, each unit is a bracket: known-good state, one change, run the check, proceed. Run the per-unit check even when a tool does the edits.
 
-## Evidence
-When this principle changes a decision, record the actual choice, affected file/command and observed outcome. A principle does not replace a test or a product decision.
+Deliver in the order that proves the work: the failing test first, then the fix. The subtraction before the reshape. The baseline before the treatment. Each commit lands on its own.
 
-## Anti-pattern
-Do not defer all tests to the last giant PR.
+---
 
-**Source lineage:** pstack `/poteto-mode` Principles index, pinned `35a90942a7f02e1ebbc2443643179815f2147954`. Adapted for Bstack; not a runtime dependency.
+**Upstream source:** [pstack `principle-sequence-verifiable-units`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-sequence-verifiable-units/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).

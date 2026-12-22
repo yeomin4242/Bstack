@@ -23,6 +23,20 @@ description: "Explain history or rationale behind existing code. Not for Inferri
 3. Contrast past requirements with current behavior and any mismatch.
 4. Return sources and remaining unknowns; don't auto-refactor.
 
+## Upstream pstack (`why`) prompt
+
+### Why
+
+Answer from the record, not the code: read the commits and PR discussions that introduced the target and each later change, and other sources if the trail is thin. Cite what the authors wrote, mark your own inferences as inferences, and say what the record does not answer.
+
+### Bstack host & boundary notes
+
+- Use Bstack host-neutral subagent delegation ([Host agent calls](../../engineering/references/delegation.md#host-agent-calls)) on the host's configured model.
+- Follow [optional-advanced.md](../../engineering/references/optional-advanced.md) when an advanced skill or host capability is unavailable; report capability gaps honestly.
+- Respect this Skill's exit contract and never edit Sofia's authoritative Requirements/Constraints.
+
+**Upstream source:** [pstack (`why`)](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/why/SKILL.md)
+
 ## Output and stop
 **Deliver:** Evidence-grounded Why explanation, no code changes.
 

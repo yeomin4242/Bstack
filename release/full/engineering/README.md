@@ -4,6 +4,6 @@ pstack-inspired single-owner Poteto model. Includes **23 workflow documents** (2
 
 Read `poteto-mode.md`, then `references/routing.md`, one `playbooks/<name>.md`, and triggered `principles/principle-*.md`. `worker.md` applies only to delegated workers.
 
-Pinned source: https://github.com/cursor/plugins/tree/35a90942a7f02e1ebbc2443643179815f2147954/pstack
+Pinned source: https://github.com/cursor/plugins/tree/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack
 
 A Markdown procedure is not a background scheduler, Git Forge permission or OS sandbox. Host capabilities and user authorization control actual execution.

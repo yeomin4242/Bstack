@@ -1,14 +1,14 @@
-# Test Behavior Not Implementation
+# Test Behavior, Not Implementation
 
-**Trigger:** Writing or reviewing tests.
+A test is a claim about what users of the code can observe through its interface: return values, errors, state they can read back, and effects on outside systems. Private helpers, internal call order, and intermediate data are implementation.
 
-## Apply
-Test user-observable semantics and public contracts, not incidental call order or private implementation.
+Judge each test against two imagined edits:
 
-## Evidence
-When this principle changes a decision, record the actual choice, affected file/command and observed outcome. A principle does not replace a test or a product decision.
+- **Break the behavior** (a wrong value, a skipped or doubled effect). If the test still passes, it proves nothing. The usual causes are a loose assertion, an expected value computed by the code under test, and an assertion on data the test built itself.
+- **Change the internals** and keep every observable result. If the test fails, it is pinned to the implementation.
 
-## Anti-pattern
-Avoid brittle mocks that pass while behavior is broken.
+Keep a test that catches the first edit and survives the second. Rewrite or delete the rest. Drive the code through its public interface with a concrete input, and derive the expected value from the requirement. What an external service receives is behavior. A call to an internal helper is not. Pair "this never happens" with a case where it does happen. Assert the error type that callers branch on, not the message.
 
-**Source lineage:** pstack `/poteto-mode` Principles index, pinned `35a90942a7f02e1ebbc2443643179815f2147954`. Adapted for Bstack; not a runtime dependency.
+---
+
+**Upstream source:** [pstack `principle-test-behavior-not-implementation`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-test-behavior-not-implementation/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).

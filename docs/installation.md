@@ -65,7 +65,7 @@ npx bstack-cli config --output-folder docs
 | `bstack-swarm` | 서로 독립적인 작업을 병렬로 처리합니다. |
 | `bstack-formal` | 중요한 불변 조건을 형식화하고 검증합니다. |
 | `bstack-reflect` | 실제 실행 결과를 바탕으로 Agent 작업 방식을 개선합니다. |
-| `bstack-party` | 관련 역할의 하위 에이전트에 의견을 요청하고 제품 선택지를 비교합니다. |
+| `bstack-party` | 참여 역할 후보군과 번호가 붙은 선택지 후보안(`Option A/B/C...`)을 명시하고, 관련 하위 에이전트(또는 폴백 워커/세션 모드)의 의견을 모아 후보안 비교 매트릭스로 정리합니다. |
 | `bstack-shard` | 큰 자료를 출처 참조가 남는 작업 단위로 나눕니다. |
 | `bstack-eval` | 측정 기준과 블라인드 과제로 Bstack Skill을 평가합니다. |
 | `bstack-customize` | 팀의 역할 설정, Skill 호출 조건, 템플릿을 조정합니다. |
@@ -85,7 +85,17 @@ npx bstack-cli status \
 
 `npx bstack-cli --list-tools`로 플랫폼 ID를 확인합니다. `antigravity`, `agy`, `antigravity-cli`는 같은 선택으로 처리합니다.
 
-`--directory`가 없으면 현재 폴더에 설치합니다. 설정을 바꾸려면 같은 프로젝트에서 `install`을 다시 실행합니다. `--tools`에 새로 지정한 목록이 이전 목록을 대체합니다. 생략한 옵션에는 기존 선택을 사용합니다.
+`--directory`가 없으면 현재 폴더에 설치합니다. 사용자 전역으로 설치·업데이트하거나 상태를 확인하려면 `--global`(`-g`)을 사용합니다(`--directory`와 함께 쓸 수 없음). 이미 수동 설치된 관리 경로를 덮어써 정리할 때만 `--force`를 붙입니다.
+
+```sh
+npx --yes bstack-cli install --global --variant full --tools codex,claude-code,antigravity,gemini --yes
+npx bstack-cli status --global
+npx bstack-cli uninstall --global
+```
+
+전역 설치는 `~/.bstack/plugin/`에 원본 번들을 두고 각 플랫폼의 전역 스킬·에이전트 경로(`~/.agents/skills/`, `~/.codex/agents/`, `~/.claude/skills/`, `~/.claude/agents/`, `~/.gemini/config/skills/`, `~/.gemini/agents/` 등)에 절대 경로 참조로 등록합니다. `uninstall`은 `.bstack/install.json`에 기록된 관리 파일만 제거하고 `.bstack/config.json`과 사용자가 작성한 산출물(`_bstack-output/` 등)은 보존합니다. 직접 수정된 관리 파일이 있으면 변경 전에 멈추며, 의도적으로 삭제할 때만 `--force`를 사용합니다.
+
+설정을 바꾸려면 같은 프로젝트(또는 `--global`)에서 `install`을 다시 실행합니다. `--tools`에 새로 지정한 목록이 이전 목록을 대체합니다. 생략한 옵션에는 기존 선택을 사용합니다.
 
 `status`는 설치 버전과 실행 중인 CLI 버전, 관리 파일, 선택한 플랫폼의 하위 에이전트 정의를 확인합니다. 누락되거나 수정된 파일은 경로와 함께 보고합니다. 버전이 다르면 설치판과 같은 버전의 CLI로 확인하거나 사용하려는 버전으로 다시 설치합니다. 호스트에서 실제로 불러오는지 확인하려면 신뢰한 프로젝트의 새 세션에서 스킬을 호출합니다.
 

@@ -1,14 +1,13 @@
-# Model The Domain
+# Model the Domain
 
-**Trigger:** Branchy domain logic, repeated shape assumptions or state transitions.
+Encode the domain in a data structure instead of scattering it across conditionals. The right structure makes invalid states unrepresentable and deletes branches.
 
-## Apply
-Use a typed model, table, reducer, state machine or bounded structure matching the real domain.
+Reach for a state machine instead of scattered booleans or phase checks, a typed model instead of loose parameters, a map, registry, or discriminated union instead of branching spread across files, a reducer instead of ad hoc mutations, and an index, queue, or normalized collection where the access pattern calls for it.
 
-## Evidence
-When this principle changes a decision, record the actual choice, affected file/command and observed outcome. A principle does not replace a test or a product decision.
+Do not force it. Keep boring code when the shape is clear, local, and unlikely to grow, and distrust an abstraction that adds indirection without removing branches or invalid states.
 
-## Anti-pattern
-Avoid scattered booleans representing one state.
+The sign that you skipped this: a feature that grows an if/else chain by one more branch, or a second boolean that must stay in sync with the first.
 
-**Source lineage:** pstack `/poteto-mode` Principles index, pinned `35a90942a7f02e1ebbc2443643179815f2147954`. Adapted for Bstack; not a runtime dependency.
+---
+
+**Upstream source:** [pstack `principle-model-the-domain`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-model-the-domain/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).

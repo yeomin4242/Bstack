@@ -1,10 +1,21 @@
-# Change impact and re-slicing
+# Replanning
 
-1. Identify the changed requirement, architecture or dependency and its owning source. Ask whether the change modifies **what is required** or only **how it is delivered**.
-2. If product intent changed, have the responsible product role document the decision; Sofia records it in the owning Ticket/memlog and re-derives Requirements preserving stable IDs where meaning persists.
-3. Trace impacted descendant Epics, unstarted Story entries, approved Plans, completed units and verification claims. Label uncertain impact explicitly rather than pretending all unaffected.
-4. Re-slice **unstarted** entries with unchanged stable IDs when possible, update `covers` and `after`, check dependency cycles and runnable success predicates. Document a dated Decision and why the old split is no longer suitable.
-5. Do not rewrite existing completed implementation history or backdate an approval. Propose new work to address a previously completed item's changed requirement.
-6. Handoff to Poteto only after the new Story Contract and risks are clear. If the underlying product decision remains unresolved, return to John/Sally/Winston and stop the affected build.
+Leave remaining tickets true and never rewrite already-built plans. No proposal file.
 
-Output: changed source ID, stable IDs preserved/replaced, stale plan list, affected paths, decisions awaiting confirmation and authorized next owner.
+1. **Map the blast radius.** Read the active ticket, its `.memlog.md`, breakdown, finished/in-progress children, and all linked companions (`prd*`, `ux*`/`DESIGN.md`/`EXPERIENCE.md`, `arch*`). When the change can ripple beyond one epic, inspect the parent initiative/program and sibling epics too; ask only what the tree cannot answer.
+2. **Triage impact and pick the path.** Summarize affected epics/stories, any `in-progress` build to pause (never edit its plan), any `done` code needing a follow-up story or rollback, and which companions are invalidated; the user decides scope:
+   - *Contained or settled change:* continue through Steps 3–6 in one pass.
+   - *Upstream companions need updating first:* list an ordered fresh-chat handoff with ready-to-paste briefs only for impacted specialists (**John** `bstack-product-manager` (`bstack-prd`) if product rules shifted, then **Sally** `bstack-ux-designer` (`bstack-ux`) if UX/screens shifted and/or **Winston** `bstack-architect` (`bstack-architecture`) if technical seams shifted; never edit companions directly). Stop until those land, then run one `REPLAN` pass through Steps 3–6 to adopt and re-slice.
+3. **Update requirements.** When the change alters what a touched container requires, run `spec.md` with the updated inputs: requirements re-render with IDs kept, naming stale entries whose `covers` cite a changed ID.
+4. **Re-slice.** Revise unstarted entries and tickets per Re-slicing in `slice.md` across each affected epic (adding follow-up stories where finished code is impacted). Update the initiative breakdown per Initiative into epics when an epic is added, split, or retired.
+5. **Drop.** Drop obsolete entries per Close, drop, move in `board.md`, clearing any `after` waiters on dropped items.
+6. **Record the reason.** Add a dated `Decision:` line in the Notes of each touched container, then report what changed, was dropped, needs specialist follow-up, and is ready.
+
+---
+
+## Bstack native notes
+
+- Apply Steps 1–6 directly across the Bstack ticket tree ([spec.md](spec.md), [slice.md](slice.md), [board.md](board.md), [handoff.md](handoff.md)).
+- Map specialist handoffs to Bstack skills: John (`bstack-prd`), Sally (`bstack-ux`), Winston (`bstack-architecture`). Never silently edit in-progress Build plans or already-completed ticket records.
+
+**Upstream source:** [BMAD-METHOD `bmad-agent-po/references/replan.md`](https://github.com/bmad-code-org/BMAD-METHOD/blob/466d3822ba28eeff215d08a52500b2aa4df06cf3/skills/method/bmad-agent-po/references/replan.md) (commit `466d3822ba28eeff215d08a52500b2aa4df06cf3`).

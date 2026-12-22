@@ -23,6 +23,22 @@ description: "Design types, signatures or module structure for a concrete engine
 3. Choose simplest coherent model and specify public types, signatures, boundaries and testable contract.
 4. For high-impact contested design offer Arena or Interrogate, but do not auto-implement if user asked for design only.
 
+## Upstream pstack (`architect`) prompt
+
+### Architect
+
+Before writing code, trace every system the change touches, then sketch two different shapes for it (types, signatures, module boundaries) and pick the one where each piece of state has one owner, each task has one way to do it, and callers need to know least. Redesign instead of patching if workarounds repeat.
+
+For a large or contested design, run the **arena** skill instead of sketching alone.
+
+### Bstack host & boundary notes
+
+- Use Bstack host-neutral subagent delegation ([Host agent calls](../../engineering/references/delegation.md#host-agent-calls)) on the host's configured model.
+- Follow [optional-advanced.md](../../engineering/references/optional-advanced.md) when an advanced skill or host capability is unavailable; report capability gaps honestly.
+- Respect this Skill's exit contract and never edit Sofia's authoritative Requirements/Constraints.
+
+**Upstream source:** [pstack (`architect`)](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/architect/SKILL.md)
+
 ## Output and stop
 **Deliver:** Code-level design and tradeoffs with source references.
 
