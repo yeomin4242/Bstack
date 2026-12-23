@@ -3,8 +3,8 @@
 BMAD V7의 다섯 기획·티켓 역할(Mary·John·Sally·Winston·Sofia)과 pstack `/poteto-mode`에서 가져온 개발 흐름을 결합한 플러그인입니다.
 
 - **Skill과 Agent는 각 호스트에서 실행합니다.** 별도 Bstack CLI로 프로젝트 설정을 초기화할 수 있습니다.
-- **Agent 역할 6개** (`agents/`), **Poteto 플레이북 23개**, **Engineering 원칙 24개**, **BMAD Ticket 절차 5개**, **Core 공통 지침 8개**.
-- 두 배포 변형 중 하나만 사용: **Core 30 Skill** 또는 **Full 38 Skill** (고급 8개 포함). 두 변형을 동시에 설치하지 않습니다.
+- **Agent 역할 7개** (`agents/`), **Poteto 플레이북 23개**, **Engineering 원칙 24개**, **BMAD Ticket 절차 5개**, **Core 공통 지침 8개**.
+- 두 배포 변형 중 하나만 사용: **Core 31 Skill** 또는 **Full 40 Skill** (고급 9개 포함). 두 변형을 동시에 설치하지 않습니다.
 
 ## 설치 — 호스트 자체 플러그인 기능 사용
 

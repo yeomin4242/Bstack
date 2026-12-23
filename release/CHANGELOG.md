@@ -1,5 +1,13 @@
 # Bstack 변경 기록
 
+## 0.0.5
+
+- Brownfield(기존 코드베이스) 의사결정 탐색 전담 페르소나 **Matt (`agents/matt.md`, Brownfield Navigator)**와 `mattpocock/skills`(`6634aff3416b6cd9cc6ac825ab68349096ff35eb`, MIT) 기반 스킬 2종을 추가했습니다.
+  - **`bstack-grill` (Core)**: 코드 팩트는 Read-only 서브에이전트(미지원 호스트는 현재 세션 짧은 조회)로 직접 확인하고, 유저에게는 의존성이 풀린 결정(Frontier)만 라운드 단위로 집요하게 물어 Design Tree를 수렴합니다. 제품 코드/테스트/`tickets.toml` 수정 금지, 3~4라운드 초과 시 `[ASSUMPTION]` 마감 또는 승격(Core/Full 분기) 탈출구, `artifact_type: decision-brief` 인계를 적용했습니다.
+  - **`bstack-wayfinder` (Full)**: 한 세션에 안 담기는 대형 Brownfield 안개를 로컬 `_bstack-output/wayfinder/<slug>/map.md`의 One-way door 결정 노드(`DEC-xx`, 3~10개)로 관리합니다. `baseline_revision` + `watched_paths` 기반 Drift 재확인, `depends_on` 연쇄 재검토, `needs_probe` Poteto 루프백, 완료 시 `status: handed-off` 인계(소규모 Poteto / 대규모 Winston·Sofia `sources:`)를 적용했습니다.
+- `references/routing.md` Owner 표에 Matt을 추가하고 `/bstack` 멀티 스테이지에서 `bstack-grill`·`bstack-wayfinder`를 Hard Human Gate(자가 답변 금지)로 지정했습니다. `bstack-party` 로스터에서는 Matt을 제외해 다자 토론(`Party`)과 1:1 수렴(`Grill`) 경계를 유지했습니다.
+- 배포 구성을 **Agent 7개 · Core 31 / Full 40**으로 갱신하고 `THIRD_PARTY_NOTICES.md`, `licenses/mattpocock-skills.txt`, `HOST_CHECKLIST.md`(H37–H38 부정 테스트) 및 CLI·플러그인 매니페스트를 `0.0.5`로 맞췄습니다. [Core ZIP](bstack-core-0.0.5.zip) · [Full ZIP](bstack-full-0.0.5.zip) · [npm 설치용 tarball](bstack-cli-0.0.5.tgz)
+
 ## 0.0.4
 
 - BMAD-METHOD(`466d3822ba28eeff215d08a52500b2aa4df06cf3`)와 pstack(`0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`)의 최신 업스트림 원문 프롬프트를 에이전트·플레이북·원칙·PO 워크플로·스킬에 직접 번들하고, 미설치 외부 스크립트 및 Cursor 전용 명령을 멀티 호스트 Bstack 지침으로 정리했습니다.

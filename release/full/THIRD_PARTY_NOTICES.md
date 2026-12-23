@@ -1,6 +1,6 @@
 # Third-party notices and provenance
 
-Bstack bundles and adapts upstream prompts and workflows from BMAD-METHOD and pstack with Bstack host bridges and safety boundaries. Bstack-authored work is licensed under the [Bstack MIT License](LICENSE). The upstream notices below accompany the distributions.
+Bstack bundles and adapts upstream prompts and workflows from BMAD-METHOD, pstack, and mattpocock/skills with Bstack host bridges and safety boundaries. Bstack-authored work is licensed under the [Bstack MIT License](LICENSE). The upstream notices below accompany the distributions.
 
 ## BMAD-METHOD
 
@@ -15,3 +15,10 @@ Bstack bundles and adapts upstream prompts and workflows from BMAD-METHOD and ps
 - License: MIT
 - Pinned revision: `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`
 - [Source at the pinned revision](https://github.com/cursor/plugins/tree/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack) · [Original license text](licenses/pstack.txt)
+
+## mattpocock/skills
+
+- Copyright © 2026 Matt Pocock
+- License: MIT
+- Pinned revision: `6634aff3416b6cd9cc6ac825ab68349096ff35eb`
+- [Source at the pinned revision](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb) · [Original license text](licenses/mattpocock-skills.txt)

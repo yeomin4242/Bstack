@@ -12,10 +12,10 @@ import { InstallCancelled, askPath, pick, showChoice, showIntro, showSummary } f
 
 const packageFile = new URL('../package.json', import.meta.url);
 const { version } = JSON.parse(readFileSync(packageFile));
-const variants = { core: 30, full: 38 };
+const variants = { core: 31, full: 40 };
 const variantDetails = {
-  core: 'Research, PRD, UX, architecture, tickets, build, QA and shipping.',
-  full: 'Adds Arena, Swarm, Formal, Reflect, Party, Shard, Eval and Customize.',
+  core: 'Brownfield grilling, research, PRD, UX, architecture, tickets, build, QA and shipping.',
+  full: 'Adds Wayfinder, Arena, Swarm, Formal, Reflect, Party, Shard, Eval and Customize.',
 };
 const sharedSkillsPath = '.agents/skills';
 const platforms = {
@@ -245,7 +245,9 @@ function bundle(variant, tools, options = {}) {
               : `Read ${payloadPath}/agents/${name}.md in the project root for your full BMAD persona, principles, and Bstack role rules.`,
             name === 'poteto'
               ? 'Follow engineering/worker.md and engineering/poteto-mode.md. Complete the assigned Plan step within writable paths and return verification evidence.'
-              : 'Complete the assigned scope and return the evidence to the calling session.\nFor a read-only Party brief, stay in character, evaluate every numbered Candidate Option (Support/Concern/Reject + trade-offs + preferred option or holdout), and make zero file writes or external actions.',
+              : name === 'matt'
+                ? 'Follow agents/matt.md for Brownfield decision grilling and Wayfinder decision mapping. Look up codebase facts read-only, never self-answer user decisions, and never edit product code or Sofia tickets.toml.'
+                : 'Complete the assigned scope and return the evidence to the calling session.\nFor a read-only Party brief, stay in character, evaluate every numbered Candidate Option (Support/Concern/Reject + trade-offs + preferred option or holdout), and make zero file writes or external actions.',
             '"""',
             '',
           ].join('\n'));

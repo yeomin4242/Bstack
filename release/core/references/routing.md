@@ -12,6 +12,7 @@
 | Work | Owner | Entry |
 |---|---|---|
 | Problem discovery, market/domain research, idea validation, Brief | Mary (`analyst`) | `bstack-research`, `bstack-brief`, etc. |
+| Brownfield/ambiguous decision grilling & multi-session Fog-of-War mapping | Matt (`matt`) | `bstack-grill`, `bstack-wayfinder` (Full) |
 | PRD/capabilities | John (`product-manager`) | `bstack-prd` |
 | UX and interactions | Sally (`ux-designer`) | `bstack-ux` |
 | Shared architecture / Epic architecture | Winston (`architect`) | `bstack-architecture` |
@@ -28,6 +29,7 @@
 5. Continue only to the next stage already covered by `/bstack` request, when the needed product decision and host permission exist. On missing approvals stop and report rather than silently inventing agreement.
 6. Route engineering plans to Poteto. A Plan-only request or a requested review checkpoint ends with the Plan file and its handoff. If the user explicitly requests “save a Plan and implement it now,” carry the same Plan into Build after resolving the required decisions. See [multi-phase-plan](../engineering/playbooks/multi-phase-plan.md).
 7. The current session in Poteto mode selects the Engineering playbook. For Build it gives `bstack-poteto` a scoped implementation brief, then reviews the change, checks acceptance, and updates the Plan.
+8. `bstack-grill` and `bstack-wayfinder` are hard human gates: never self-answer user decisions to advance into Plan or Build.
 
 ## Exit examples
 

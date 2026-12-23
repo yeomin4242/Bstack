@@ -1,6 +1,6 @@
-# Package variant — Full 38
+# Package variant — Full 40
 
-This ZIP exposes **thirty core Skills plus eight advanced public Skill entrypoints** (38 total). Both variants contain the same underlying Markdown Engineering Playbook references; advanced entrypoint availability and host tools determine what advanced workflows can actually run. The existence of a playbook alone never proves a multi-agent run, formal result or blinded evaluation.
+This ZIP exposes **thirty core Skills plus nine advanced public Skill entrypoints** (38 total). Both variants contain the same underlying Markdown Engineering Playbook references; advanced entrypoint availability and host tools determine what advanced workflows can actually run. The existence of a playbook alone never proves a multi-agent run, formal result or blinded evaluation.
 
 Choose **one variant** with plugin identity `bstack`, not Core and Full together. Advanced Skills may still return BLOCKED when the host lacks required independent workers, tools or user authorization. See [advanced policy](engineering/references/optional-advanced.md).
 

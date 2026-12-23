@@ -1,6 +1,6 @@
-# Package variant — Core 30
+# Package variant — Core 31
 
-This ZIP exposes **30 public core Skills**. The eight advanced public Skill entrypoints are only in Full 38. The shared 23 internal Poteto playbooks are documentation; their presence is not a grant to invoke missing advanced public Skills, promise a multi-agent panel, or claim formal proofs.
+This ZIP exposes **31 public core Skills**. The nine advanced public Skill entrypoints are only in Full 40. The shared 23 internal Poteto playbooks are documentation; their presence is not a grant to invoke missing advanced public Skills, promise a multi-agent panel, or claim formal proofs.
 
 Explicit requests for an unavailable advanced Skill stop with instructions to switch the plugin variant. Core Feature work may use ordinary technical comparison as part of its normal authorized procedure without claiming `bstack-arena` or `bstack-swarm`.
 

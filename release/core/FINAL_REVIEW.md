@@ -4,7 +4,7 @@
 
 기존 Bstack Safe 패키지의 Agent·Skill·Playbook·Principle·Ticket Markdown을 유지하면서, 별도의 설치·검증 실행 프로그램과 상태 관리 파일을 모두 제거했습니다. 호스트 자체의 Plugin/Skill 로딩 기능을 사용합니다.
 
-| 항목 | Core 30 | Full 38 |
+| 항목 | Core 31 | Full 40 |
 |---|---:|---:|
 | Skill 진입점 | 30 | 38 |
 | Agent 역할 정의 | 6 | 6 |

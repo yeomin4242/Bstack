@@ -8,7 +8,7 @@ Node.js 22 이상이 필요합니다. 설치할 프로젝트의 루트에서 실
 npx bstack-cli
 ```
 
-설치 화면이 열리면 방향키로 **Core 30** 또는 **Full 38**을 고르고 Enter를 누릅니다. 플랫폼 목록에서는 방향키로 이동하고 스페이스바로 여러 플랫폼을 선택한 뒤 Enter로 설치합니다. Google Antigravity의 `agy`를 쓰면 **Google Antigravity (agy)**를 선택합니다. 처음 설치할 때는 Core와 Codex가 기본이고, 다시 실행하면 저장된 선택을 보여줍니다. Esc로 설치를 취소할 수 있습니다.
+설치 화면이 열리면 방향키로 **Core 31** 또는 **Full 40**을 고르고 Enter를 누릅니다. 플랫폼 목록에서는 방향키로 이동하고 스페이스바로 여러 플랫폼을 선택한 뒤 Enter로 설치합니다. Google Antigravity의 `agy`를 쓰면 **Google Antigravity (agy)**를 선택합니다. 처음 설치할 때는 Core와 Codex가 기본이고, 다시 실행하면 저장된 선택을 보여줍니다. Esc로 설치를 취소할 수 있습니다.
 
 완료 화면에서 설치 위치, 산출물 경로, 전체 Skill 목록을 담은 `CATALOG.md`, 호스트별 첫 호출을 확인합니다. `Verify`와 `Reinstall`은 위에서 실행한 `npx` 명령 뒤에 붙이는 인수입니다.
 
@@ -43,13 +43,14 @@ npx bstack-cli config --output-folder docs
 
 새 PRD·Ticket·Plan에 적용됩니다. 기존 작업은 현재 경로의 파일을 이어서 사용하고, Ticket에 연결된 Plan은 해당 Ticket 옆에 작성합니다. 이 요청에 별도 저장 경로를 지정하면 그 경로를 사용합니다. 폴더는 첫 산출물을 작성할 때 생성됩니다.
 
-## Core 30과 Full 38 구성
+## Core 31과 Full 40 구성
 
-**Core 30**은 조사·기획부터 티켓, 구현, 검증, 배포까지 수행할 수 있습니다. 표에는 공개 호출 이름 30개를 기능별로 묶었습니다.
+**Core 31**은 Brownfield 의사결정 그릴링과 조사·기획부터 티켓, 구현, 검증, 배포까지 수행할 수 있습니다. 표에는 공개 호출 이름 31개를 기능별로 묶었습니다.
 
 | 기능 | Core Skill |
 |---|---|
 | 시작·프로젝트 설정 | `bstack`, `bstack-setup`, `bstack-project-context` |
+| Brownfield 의사결정 탐색 | `bstack-grill` |
 | 아이디어·조사·Brief | `bstack-brainstorm`, `bstack-forge-idea`, `bstack-discover`, `bstack-research`, `bstack-ingest`, `bstack-brief` |
 | 제품·설계 | `bstack-prd`, `bstack-ux`, `bstack-architecture` |
 | 티켓·회고 | `bstack-epics`, `bstack-stories`, `bstack-tickets`, `bstack-retro` |
@@ -57,10 +58,11 @@ npx bstack-cli config --output-folder docs
 | 리뷰·검증 | `bstack-review`, `bstack-code-review`, `bstack-interrogate`, `bstack-qa`, `bstack-verify`, `bstack-walkthrough` |
 | PR 점검·배포 | `bstack-babysit`, `bstack-ship` |
 
-**Full 38**에는 Core 30개와 다음 고급 Skill 8개가 들어 있습니다.
+**Full 40**에는 Core 31개와 다음 고급 Skill 9개가 들어 있습니다.
 
 | 추가 Skill | 할 수 있는 일 |
 |---|---|
+| `bstack-wayfinder` | 한 세션에 안 담기는 대형 Brownfield 안개를 로컬 결정 지도(`map.md`)로 쪼개 해소한 뒤 Poteto·Winston·Sofia로 인계합니다. |
 | `bstack-arena` | 격리된 후보 구현이나 설계를 비교합니다. |
 | `bstack-swarm` | 서로 독립적인 작업을 병렬로 처리합니다. |
 | `bstack-formal` | 중요한 불변 조건을 형식화하고 검증합니다. |
@@ -148,7 +150,7 @@ project/
 ├── .agents/
 │   ├── skills/bstack/SKILL.md         # Codex·Antigravity·Grok Build 데스크톱·Gemini CLI 공용
 │   └── agents/bstack-poteto.md        # Antigravity 구현 하위 에이전트
-├── .codex/agents/                    # Codex 역할 6개, bstack-poteto.toml 포함
+├── .codex/agents/                    # Codex 역할 7개, bstack-poteto.toml·bstack-matt.toml 포함
 ├── .claude/
 │   ├── skills/bstack/SKILL.md         # Claude Code용 Skill
 │   └── agents/bstack-poteto.md

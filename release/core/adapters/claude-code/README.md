@@ -1,6 +1,6 @@
 # Claude Code — Bstack 로컬 플러그인
 
-1. Core 30 또는 Full 38 중 **하나만** 선택해 `bstack/` 전체를 유지합니다. `.claude-plugin/plugin.json`, `skills/` 및 `agents/`는 플러그인 루트에 함께 있어야 합니다.
+1. Core 31 또는 Full 40 중 **하나만** 선택해 `bstack/` 전체를 유지합니다. `.claude-plugin/plugin.json`, `skills/` 및 `agents/`는 플러그인 루트에 함께 있어야 합니다.
 2. 실제 Claude Code CLI가 설치된 터미널에서 `claude plugin validate ./bstack`을 실행해 Manifest/컴포넌트 형식을 확인합니다. 그다음 `claude --plugin-dir ./bstack`으로 로컬 플러그인을 읽는 세션을 시작합니다.
 3. 실제 Skill 이름공간 호출을 시험합니다: `/bstack:bstack-prd`, `/bstack:bstack-build`, `/bstack:bstack-ship`, `/bstack:bstack`. 직접 Skill과 다단계 요청의 다른 종료 조건을 확인합니다.
 4. 에이전트 선택 목록에서 Poteto를 포함한 여섯 개 역할을 확인합니다. 플러그인에서는 `bstack:poteto`, 프로젝트 CLI 설치에서는 `bstack-poteto`가 에이전트 이름입니다.

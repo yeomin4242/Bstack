@@ -1,6 +1,6 @@
 # Bstack Skill catalog
 
-Choose one distribution: **Core 30** or **Full 38**. The Full variant includes advanced Skills. The two variants have the same plugin identity and must not be loaded simultaneously. The tier changes **public Skill entrypoints**; the internal Poteto playbook documents are shared and their presence does not grant an uninstalled advanced command.
+Choose one distribution: **Core 31** or **Full 40**. The Full variant includes advanced Skills. The two variants have the same plugin identity and must not be loaded simultaneously. The tier changes **public Skill entrypoints**; the internal Poteto playbook documents are shared and their presence does not grant an uninstalled advanced command.
 
 | Skill | Tier | Role Owner |
 |---|---|---|
@@ -13,6 +13,7 @@ Choose one distribution: **Core 30** or **Full 38**. The Full variant includes a
 | `bstack-research` | core | analyst |
 | `bstack-ingest` | core | analyst |
 | `bstack-brief` | core | analyst |
+| `bstack-grill` | core | matt |
 | `bstack-prd` | core | product-manager |
 | `bstack-ux` | core | ux-designer |
 | `bstack-architecture` | core | architect |
@@ -35,4 +36,4 @@ Choose one distribution: **Core 30** or **Full 38**. The Full variant includes a
 | `bstack-retro` | core | product-owner |
 | `bstack-correct` | core | poteto |
 
-고급 Skill 8개는 이 패키지에 포함되지 않습니다. 사용하려면 Core 30을 Full 38로 교체하세요.
+고급 Skill 9개는 이 패키지에 포함되지 않습니다. 사용하려면 Core 31을 Full 40로 교체하세요.

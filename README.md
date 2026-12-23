@@ -36,8 +36,8 @@ Use `bstack` to write an implementation Plan and `bstack-build` to carry it out.
 
 | Package | What's included |
 | --- | --- |
-| **Core** · 30 skills | Discovery, product requirements, UX, architecture, tickets, implementation, QA, code review, and pull request workflows. [Core skill list](https://github.com/yeomin4242/Bstack/blob/main/release/core/CATALOG.md) |
-| **Full** · 38 skills | Everything in Core plus Arena, Swarm, Formal, Reflect, Party, Shard, Eval, and Customize. [Full skill list](https://github.com/yeomin4242/Bstack/blob/main/release/full/CATALOG.md) |
+| **Core** · 31 skills | Brownfield grilling, discovery, product requirements, UX, architecture, tickets, implementation, QA, code review, and pull request workflows. [Core skill list](https://github.com/yeomin4242/Bstack/blob/main/release/core/CATALOG.md) |
+| **Full** · 40 skills | Everything in Core plus Wayfinder, Arena, Swarm, Formal, Reflect, Party, Shard, Eval, and Customize. [Full skill list](https://github.com/yeomin4242/Bstack/blob/main/release/full/CATALOG.md) |
 
 Some Full skills depend on capabilities provided by your coding tool, such as worker delegation or verification tools. [Release notes and ZIP downloads](https://github.com/yeomin4242/Bstack/blob/main/release/CHANGELOG.md) · [Host validation](https://github.com/yeomin4242/Bstack/blob/main/release/core/HOST_EXECUTION_STATUS.md)
 
@@ -74,6 +74,6 @@ The [installation guide (Korean)](https://github.com/yeomin4242/Bstack/blob/main
 
 ## Credits and license
 
-Bstack is an independent project that bundles and adapts planning and ticket prompts from BMAD-METHOD and engineering prompts from pstack. [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD/tree/466d3822ba28eeff215d08a52500b2aa4df06cf3) · [pstack](https://github.com/cursor/plugins/tree/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack)
+Bstack is an independent project that bundles and adapts planning and ticket prompts from BMAD-METHOD, engineering prompts from pstack, and Brownfield grilling/wayfinder prompts from mattpocock/skills. [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD/tree/466d3822ba28eeff215d08a52500b2aa4df06cf3) · [pstack](https://github.com/cursor/plugins/tree/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack) · [mattpocock/skills](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb)
 
 Bstack's own code and documentation are released under the [MIT License](https://github.com/yeomin4242/Bstack/blob/main/LICENSE). Upstream authors, source revisions, and license texts are listed in the [third-party notices](https://github.com/yeomin4242/Bstack/blob/main/THIRD_PARTY_NOTICES.md).

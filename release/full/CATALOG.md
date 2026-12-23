@@ -1,6 +1,6 @@
 # Bstack Skill catalog
 
-Choose one distribution: **Core 30** or **Full 38**. The Full variant includes advanced Skills. The two variants have the same plugin identity and must not be loaded simultaneously. The tier changes **public Skill entrypoints**; the internal Poteto playbook documents are shared and their presence does not grant an uninstalled advanced command.
+Choose one distribution: **Core 31** or **Full 40**. The Full variant includes advanced Skills. The two variants have the same plugin identity and must not be loaded simultaneously. The tier changes **public Skill entrypoints**; the internal Poteto playbook documents are shared and their presence does not grant an uninstalled advanced command.
 
 | Skill | Tier | Role Owner |
 |---|---|---|
@@ -13,6 +13,7 @@ Choose one distribution: **Core 30** or **Full 38**. The Full variant includes a
 | `bstack-research` | core | analyst |
 | `bstack-ingest` | core | analyst |
 | `bstack-brief` | core | analyst |
+| `bstack-grill` | core | matt |
 | `bstack-prd` | core | product-manager |
 | `bstack-ux` | core | ux-designer |
 | `bstack-architecture` | core | architect |
@@ -42,3 +43,4 @@ Choose one distribution: **Core 30** or **Full 38**. The Full variant includes a
 | `bstack-shard` | advanced | poteto |
 | `bstack-eval` | advanced | poteto |
 | `bstack-customize` | advanced | router |
+| `bstack-wayfinder` | advanced | matt |

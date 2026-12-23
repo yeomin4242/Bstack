@@ -2,13 +2,13 @@
 
 Bstack combines five **BMAD V7** planning and ticket roles with an engineering workflow adapted from pstack `/poteto-mode`. This plugin ZIP contains instructions and host manifests. Bstack also ships a separate project installer.
 
-Two alternate distributions are provided: **Core 30 Skills** and **Full 38 Skills** (the extra eight are advanced). Install only one variant under the `bstack` plugin name. Both variants contain six role profiles, 23 engineering playbooks, 24 principles, five BMAD Ticket workflows and eight shared reference guides.
+Two alternate distributions are provided: **Core 31 Skills** and **Full 40 Skills** (the extra nine are advanced). Install only one variant under the `bstack` plugin name. Both variants contain seven role profiles, 23 engineering playbooks, 24 principles, five BMAD Ticket workflows and eight shared reference guides.
 
 ## Host-native use
 
 Keep the entire `bstack/` directory together.
 
-- **Grok Build desktop (formerly Cursor)**: `.cursor-plugin/plugin.json`; import the whole folder as a local plugin. The package declares 30 or 38 skills and six agents, including Poteto.
+- **Grok Build desktop (formerly Cursor)**: `.cursor-plugin/plugin.json`; import the whole folder as a local plugin. The package declares 31 or 40 skills and seven agents, including Poteto.
 - **Claude Code**: `.claude-plugin/plugin.json`; for development `claude --plugin-dir ./bstack`. Claude Skills are namespaced, e.g. `/bstack:bstack-prd` or `/bstack:bstack-build`.
 - **Codex**: `.codex-plugin/plugin.json`; register the entire plugin in the supported plugin manager. The project CLI registers all six roles, including the `bstack-poteto` implementation subagent, in `.codex/agents/`.
 
@@ -24,7 +24,7 @@ Bstack is an independent project that adapts planning and ticket workflows from 
 
 Sofia uses [Initiative](templates/initiative.md), [Epic](templates/epic.md), and [Ticket Tree examples](templates/ticket-tree-examples.md) as **Markdown writing aids**, including `[[epic]]` / `[[entry]]` TOML examples. Poteto records work in a separate [Story Plan](templates/story-plan.md) with frontmatter `ticket`, `status`, `baseline_revision`; the optional [decision log example](templates/memlog-example.md) is a Bstack adaptation and does not overwrite native BMAD logs.
 
-A named individual Skill ends at its own exit. Explicit multi-stage requests use `/bstack` and reset each stage's role at handoff. A Plan-only request writes the Plan and stops. A later `bstack-build` request can implement that file, or one explicit `/bstack` request can save the Plan and continue into Build. Core 30 and Full 38 differ in public Skill entrypoints. See [routing](references/routing.md), [optional advanced](engineering/references/optional-advanced.md), and [Shipping](engineering/playbooks/shipping.md).
+A named individual Skill ends at its own exit. Explicit multi-stage requests use `/bstack` and reset each stage's role at handoff. A Plan-only request writes the Plan and stops. A later `bstack-build` request can implement that file, or one explicit `/bstack` request can save the Plan and continue into Build. Core 31 and Full 40 differ in public Skill entrypoints. See [routing](references/routing.md), [optional advanced](engineering/references/optional-advanced.md), and [Shipping](engineering/playbooks/shipping.md).
 
 ## Distribution and live validation
 
