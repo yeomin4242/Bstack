@@ -1,6 +1,6 @@
 ---
 name: bstack-how
-description: "Explain current code behavior and runtime path. Not for Changing code based on an explanatory question."
+description: "Explain how a specific code path or mechanism works (read-only Q&A). Not for interactive step-by-step code tours (bstack-walkthrough) or changing code."
 ---
 # bstack-how
 

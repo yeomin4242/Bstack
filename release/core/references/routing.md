@@ -32,6 +32,15 @@
 8. `bstack-grill` and `bstack-wayfinder` are hard human gates: never self-answer user decisions to advance into Plan or Build.
 9. For medium/large or cross-boundary changes on an existing codebase, prefer a Plan-only checkpoint (`/bstack`) before `bstack-build`. If the repo lacks `AGENTS.md` or a local app verification harness, mention a one-time `bstack-project-context` or `bstack-verify` pass in the handoff without blocking.
 
+## Phase boundaries & backward loopback
+
+- **Context hygiene at phase boundaries:**
+  - `Grill → Plan`: stay in the same session after user confirmation (**Continue**) so settled rationale carries directly into the Plan.
+  - `Plan → Build`: prefer a **fresh session** once the Plan is saved; the Plan file and its `baseline_revision` are the source of truth.
+  - `Wayfinder` nodes: **one HITL decision node per session**; load `map.md` fresh on each resume.
+  - `Build → Code Review`: use an **independent context** (subagent or fresh session) rather than self-approving in the build thread.
+- **Backward loopback from Build:** if implementation exposes a product/requirement conflict, stop and route to Sofia (`replan`); if it exposes unexpected legacy trade-off fog, pause without guessing, resolve the branch in `bstack-grill`, update the Plan, and resume `bstack-build`.
+
 ## Exit examples
 
 | User invocation | Expected exit |

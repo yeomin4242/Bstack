@@ -54,7 +54,7 @@ npx bstack-cli config --output-folder docs
 | 아이디어·조사·Brief | `bstack-brainstorm`, `bstack-forge-idea`, `bstack-discover`, `bstack-research`, `bstack-ingest`, `bstack-brief` |
 | 제품·설계 | `bstack-prd`, `bstack-ux`, `bstack-architecture` |
 | 티켓·회고 | `bstack-epics`, `bstack-stories`, `bstack-tickets`, `bstack-retro` |
-| 구현·기술 조사 | `bstack-build`, `bstack-how`, `bstack-why`, `bstack-architect`, `bstack-impact`, `bstack-correct` |
+| 구현·기술 조사 | `bstack-build`, `bstack-how`, `bstack-why`, `bstack-code-design`, `bstack-impact`, `bstack-correct` |
 | 리뷰·검증 | `bstack-review`, `bstack-code-review`, `bstack-interrogate`, `bstack-qa`, `bstack-verify`, `bstack-walkthrough` |
 | PR 점검·배포 | `bstack-babysit`, `bstack-ship` |
 

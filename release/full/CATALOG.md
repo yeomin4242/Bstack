@@ -23,7 +23,7 @@ Choose one distribution: **Core 31** or **Full 40**. The Full variant includes a
 | `bstack-build` | core | poteto |
 | `bstack-how` | core | poteto |
 | `bstack-why` | core | poteto |
-| `bstack-architect` | core | poteto |
+| `bstack-code-design` | core | poteto |
 | `bstack-impact` | core | poteto |
 | `bstack-review` | core | specialist |
 | `bstack-code-review` | core | specialist |
@@ -40,7 +40,7 @@ Choose one distribution: **Core 31** or **Full 40**. The Full variant includes a
 | `bstack-formal` | advanced | poteto |
 | `bstack-reflect` | advanced | poteto |
 | `bstack-party` | advanced | analyst |
-| `bstack-shard` | advanced | poteto |
+| `bstack-shard` | advanced | analyst |
 | `bstack-eval` | advanced | poteto |
 | `bstack-customize` | advanced | router |
 | `bstack-wayfinder` | advanced | matt |

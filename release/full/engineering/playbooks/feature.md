@@ -25,7 +25,7 @@ Code-coupled work (one feature, one migration) goes to a single owner with the c
 ## Bstack integration & boundaries
 
 - **Delegation & checkpoints:** Follow [Build delegation](../references/delegation.md#build-delegation) and [Build checkpoints](../references/delegation.md#build-checkpoints) using `bstack-poteto`. Inspect returned diffs and verify on the matching surface before accepting.
-- **Advanced skills & host neutrality:** Map `architect` → `bstack-architect`, `arena` → `bstack-arena`, `interrogate` → `bstack-interrogate`. Follow [optional-advanced.md](../references/optional-advanced.md) when an advanced skill or host tool is unavailable.
+- **Advanced skills & host neutrality:** Map `architect` → `bstack-code-design`, `arena` → `bstack-arena`, `interrogate` → `bstack-interrogate`. Follow [optional-advanced.md](../references/optional-advanced.md) when an advanced skill or host tool is unavailable.
 - **Boundaries:** Commit and open PRs only when authorized. Opening a PR does not start Babysit or Shipping. Never alter Sofia's authoritative Requirements/Constraints.
 
 **Upstream source:** [pstack `feature`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/poteto-mode/playbooks/feature.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).

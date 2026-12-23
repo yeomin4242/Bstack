@@ -1,5 +1,16 @@
 # Bstack 변경 기록
 
+## 0.0.8
+
+- **Bstack 3축 Flow 고도화 (정방향 인계 · 역방향 루프백 · 컨텍스트 위생 · 권한 게이트)**:
+  - `FINAL_WORKFLOW.md`, `workflows/bmad/handoff.md`, `references/routing.md`, `docs/workflows/planning*.md`에 **Matt (Brownfield 병렬 진입) → BMAD / Poteto** 인계 계약과 **구현 중 역방향 루프백**(요구사항 충돌 → Sofia `replan` / 레거시 트레이드오프 안개 → `bstack-grill`)을 반영했습니다.
+  - `references/routing.md`에 단계 경계 컨텍스트 위생 규칙(`Grill → Plan` 사용자 확정 후 Continue, `Plan → Build` 새 세션 권장, `Wayfinder` 1노드 = 1세션, `Build → Code Review` 독립 컨텍스트)을 추가했습니다.
+  - `skills/bstack/SKILL.md`에 `bstack-grill`/`bstack-wayfinder` Hard Human Gate 및 Core의 Wayfinder 안내를, `skills/bstack-build/SKILL.md`에 구현 중 루프백을, `engineering/playbooks/multi-phase-plan.md`에 `decision-brief`/`wayfinder-map` 단독 구현 승인 금지 가드를, `references/source-lock.md`에 `mattpocock/skills` 출처를 반영했습니다.
+- **스킬 이름·경계·오너 정합성 정리**:
+  - Poteto 코드 레벨 설계 스킬 `bstack-architect`를 **`bstack-code-design`**으로 리네임해 Winston 에이전트(`bstack-architect`) 및 스킬(`bstack-architecture`)과의 이름 충돌을 완전히 제거했습니다.
+  - `bstack-how` vs `bstack-walkthrough`, `bstack-correct` vs `bstack-reflect`의 트리거 설명을 선명하게 구분했습니다.
+  - `bstack-shard` 오너를 `poteto`에서 `analyst` (Mary)로 맞춰 문서/자료 처리 역할 일관성을 확보했습니다. [Core ZIP](bstack-core-0.0.8.zip) · [Full ZIP](bstack-full-0.0.8.zip) · [npm 설치용 tarball](bstack-cli-0.0.8.tgz)
+
 ## 0.0.7
 
 - **남아 있던 BMAD 업스트림 참조 잔재 전수 정리 (`0건` 달성)**:

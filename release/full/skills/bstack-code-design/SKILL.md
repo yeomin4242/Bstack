@@ -1,8 +1,8 @@
 ---
-name: bstack-architect
-description: "Design types, signatures or module structure for a concrete engineering change. Not for Project-wide Architecture Spine and product governance."
+name: bstack-code-design
+description: "Design code-level types, signatures, and module boundaries for a concrete engineering change (Poteto). Not for system-wide Architecture Spine or Epic ADRs (Winston bstack-architecture)."
 ---
-# bstack-architect
+# bstack-code-design
 
 **Tier:** core. **Owner:** `poteto`. **Mode:** `code-architecture`.
 

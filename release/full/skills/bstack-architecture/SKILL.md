@@ -24,7 +24,7 @@ description: "Define system-wide or refined-Epic architecture choices. Not for P
 2. Trace shared interfaces, data ownership, operational boundaries, security and failure modes.
 3. Compare plausible architectures and record accepted/rejected tradeoffs; avoid abstractions without a concrete need.
 4. Create Architecture Spine and ADR(s) with source references, deployment and verification implications.
-5. Return impacted Epic refinements to Sofia; leave local code shape to Poteto's `bstack-architect`.
+5. Return impacted Epic refinements to Sofia; leave local code shape to Poteto's `bstack-code-design`.
 
 ## Upstream BMAD-METHOD (`bmad-facilitate` + `template-arch-spine.md`) prompt
 

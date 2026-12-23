@@ -1,4 +1,4 @@
-# Handoff — BMAD planning/Ticket roles → Poteto
+# Handoff — Matt / BMAD planning & Ticket roles → Poteto
 
 ## Minimal accountable handoff
 
@@ -22,6 +22,16 @@ Example Ticket ref: `workspace/initiative-checkout/tickets/epic-cart/tickets/tic
 3. Poteto verifies the owning path and local ID before writing a Plan. If the Entry lives directly under an Initiative and its routing is unresolved, return its existing path and ID to Sofia and stop with no file writes. For a resolved Epic Entry, read Epic Requirements and the applicable Sources/Companions. Use the owning Ticket for standalone backlog work. For a small direct task without a Ticket, use bounded user intent and reproducible acceptance without creating planning files.
 4. Missing product decisions go to John/Sally/Winston and Sofia. Poteto may select engineering details but must not silently modify Sofia's derived Requirements.
 5. Distinguish `built`, `done`, `MERGED`, and Epic closure; none implies another.
+
+## Matt (Brownfield Decision) → BMAD / Poteto
+
+| Artifact | Origin | Receiving responsibility |
+|---|---|---|
+| `decision-brief` (chat or `_bstack-output/grill/<slug>.md`) | Matt (`bstack-grill`) | Decision input for `/bstack` Plan or small `bstack-build`; never treated as an execution Plan file itself. |
+| `wayfinder-map` (`_bstack-output/wayfinder/<slug>/map.md`, `status: handed-off`) | Matt (`bstack-wayfinder`, Full) | Small settled scope (1–2 stories) → Poteto Plan/Build; multi-story or shared-boundary scope → cited in `sources:` by Winston (`bstack-architecture`) or Sofia (`bstack-epics`, `bstack-stories`). |
+| `needs_probe` node | Matt (`bstack-wayfinder`) | Poteto runs `bstack-impact` or `prototype` and returns cited evidence to attach back to the decision node. |
+
+**Backward loopback from Build:** if `bstack-build` hits a product requirement conflict, stop and route to Sofia ([replan](replan.md)); if it hits unexpected legacy trade-off fog, pause without guessing, settle the branch in one `bstack-grill` pass, update the Plan, and resume `bstack-build`.
 
 ## Direct Skill versus multi-stage `/bstack`
 

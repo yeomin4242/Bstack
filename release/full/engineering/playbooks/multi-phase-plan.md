@@ -21,6 +21,6 @@
 
 ### Build handoff
 
-- Read the Plan at its actual path and [validate the Ticket handoff](../../workflows/bmad/handoff.md#end-to-end-contract-check-per-handoff) before writing code. Before the first edit, write and verify Git `HEAD` as `baseline_revision` (or `NO_VCS`). A status, a Party recommendation, or a Plan review request alone does not authorize code changes.
+- Read the Plan at its actual path and [validate the Ticket handoff](../../workflows/bmad/handoff.md#end-to-end-contract-check-per-handoff) before writing code. Before the first edit, write and verify Git `HEAD` as `baseline_revision` (or `NO_VCS`). A status, a Party recommendation, a Grill decision-brief, a Wayfinder map, or a Plan review request alone does not authorize code changes.
 
 **Upstream source:** [pstack `multi-phase-plan`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).

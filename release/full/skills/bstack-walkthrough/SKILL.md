@@ -1,6 +1,6 @@
 ---
 name: bstack-walkthrough
-description: "Explain completed work to a reviewer or stakeholder. Not for Claiming unexecuted demonstrations or completion without evidence."
+description: "Walk a reviewer or developer step-by-step through completed changes or an unfamiliar file/module. Not for single-question runtime tracing (bstack-how) or claiming unexecuted demos."
 ---
 # bstack-walkthrough
 

@@ -10,22 +10,26 @@ flowchart TD
     ROUTE --> STAGE["Run first requested stage"]
     DIRECT --> RESULT["Artifact / evidence / blocker"]
     STAGE --> OWNER{"Current Stage Owner"}
-    OWNER -->|Discovery / Product| PRODUCT["Mary / John / Sally / Winston"]
-    OWNER -->|Ticket| SOFIA["Sofia · Ticket Tree"]
-    OWNER -->|Engineering / PR| POTETO["Current session · Poteto mode"]
-    OWNER -->|Specialist review| REVIEW["Review / QA / Interrogate"]
+    OWNER -->|"Discovery / Product"| PRODUCT["Mary / John / Sally / Winston"]
+    OWNER -->|"Brownfield / Fog of War"| MATT["Matt · Grill / Wayfinder"]
+    OWNER -->|"Ticket"| SOFIA["Sofia · Ticket Tree"]
+    OWNER -->|"Engineering / PR"| POTETO["Current session · Poteto mode"]
+    OWNER -->|"Specialist review"| REVIEW["Review / QA / Interrogate"]
     PRODUCT --> RESULT
+    MATT --> RESULT
     SOFIA --> RESULT
     REVIEW --> RESULT
     POTETO --> PBR{"Poteto Playbook"}
-    PBR -->|Investigation| READONLY["Read-only report"]
-    PBR -->|Multi-phase Plan| PLAN["Execution plan only"]
-    PBR -->|Feature / Bug Fix| BUILD["Delegate scoped code to bstack-poteto → verify in Build session"]
-    PBR -->|Babysit| BABY["Check CI / reviews; no merge"]
-    PBR -->|Shipping| SHIP["Independent proof + current SHA + authorization"]
+    PBR -->|"Investigation"| READONLY["Read-only report"]
+    PBR -->|"Multi-phase Plan"| PLAN["Execution plan only"]
+    PBR -->|"Feature / Bug Fix"| BUILD["Delegate scoped code to bstack-poteto → verify in Build session"]
+    PBR -->|"Babysit"| BABY["Check CI / reviews; no merge"]
+    PBR -->|"Shipping"| SHIP["Independent proof + current SHA + authorization"]
     READONLY --> STOP
     PLAN --> STOP
     BUILD --> RESULT
+    BUILD -->|"Mid-build fog / conflict"| LOOPBACK["Pause · route to Matt (bstack-grill) or Sofia (replan)"]
+    LOOPBACK --> STOP
     BABY --> RESULT
     SHIP --> RESULT
     RESULT --> MORE{"Entered through /bstack AND next stage explicitly requested?"}
@@ -36,6 +40,7 @@ flowchart TD
 
 ## Persistent artifact boundary
 
+- Matt's `bstack-grill` produces a `decision-brief` (chat summary or `_bstack-output/grill/<slug>.md`, never an execution Plan), and `bstack-wayfinder` (Full) maintains `_bstack-output/wayfinder/<slug>/map.md` until `status: handed-off`; neither edits product code or Sofia's `tickets.toml`.
 - Sofia's [Initiative and Epic](templates/ticket-tree-examples.md) contain requirements and `tickets.toml` entries; Poteto's [Story Plan](templates/story-plan.md) keeps `ticket`, `status` and `baseline_revision` in Frontmatter. A planned `[[entry]]` need not have a Story file.
 - A thin Epic has `refined: false` and does not get finalized Requirements until it is actually refined.
 - The Build session marks the Plan `built` after verifying the change. Sofia records the authorized completion decision in the [Board’s designated record](workflows/bmad/board.md). PR merge and Epic closure have separate evidence.

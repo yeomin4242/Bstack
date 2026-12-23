@@ -1,6 +1,6 @@
 ---
 name: bstack-correct
-description: "Fix recurring Skill/process errors by changing shared structure. Not for Adding repeated warnings without a recurring failure."
+description: "Fix recurring agent mistakes by hardening the target repository's code, types, lints, or CI checks. Not for editing Bstack skill prompts (bstack-reflect) or adding repeated prose warnings."
 ---
 # bstack-correct
 

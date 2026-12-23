@@ -2,7 +2,7 @@
 
 [한국어](planning.ko.md) · [Usage guide](../usage.md)
 
-Start here when the requested behavior needs a product decision or several related changes. Bring an issue, notes, an agreed brief, or an existing ticket. A bounded bug with a reproducible check can go straight to [Build](build.md).
+Start here when the requested behavior needs a product decision or several related changes. Bring an issue, notes, an agreed brief, or an existing ticket. On an existing (Brownfield) codebase with ambiguous direction, clear the fog first with `bstack-grill` (single-session) or `bstack-wayfinder` (multi-session, Full) before writing a Plan or Epic. A bounded bug with a reproducible check can go straight to [Build](build.md).
 
 ```mermaid
 flowchart TD

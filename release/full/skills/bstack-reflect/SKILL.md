@@ -1,6 +1,6 @@
 ---
 name: bstack-reflect
-description: "Analyze decisions and improve agent workflow after observed results. Not for Self-congratulatory recap without evidence."
+description: "Review observed session outcomes to improve Bstack skill prompts and agent workflow instructions. Not for repo-level code/lint guardrails (bstack-correct) or ungrounded recaps."
 ---
 # bstack-reflect
 

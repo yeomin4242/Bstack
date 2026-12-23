@@ -4,7 +4,7 @@ The **Core 31** and **Full 40** variants differ primarily in **public, directly 
 
 | Advanced public Skill (Full only) | When Full and required host capabilities are available | Core 31 handling |
 |---|---|---|
-| `bstack-arena` | Independent candidate panel and cross-judge | Compare alternatives sequentially with `bstack-architect`; explicitly label not Arena |
+| `bstack-arena` | Independent candidate panel and cross-judge | Compare alternatives sequentially with `bstack-code-design`; explicitly label not Arena |
 | `bstack-swarm` | Bounded parallel subagents | Sequential or single-owner work; do not claim swarm |
 | `bstack-formal` | Formal verification with appropriate tools | Behavioral tests only; never claim proof |
 | `bstack-reflect` | Extended reflection | Regular retrospective or lessons |
