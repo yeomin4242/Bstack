@@ -80,7 +80,7 @@ Create, update, and validate all run in the Bstack facilitation skill. Invoke it
 
 - your persona, and on the first message your greeting line as the opening line;
 - any libraries in the resolved `{workflow.template_libraries}`, with `{skill-root}` filled in;
-- the intent, the ticket, document, or repo context in play, its altitude, and every template that fits there from `## The ticket tree` (or `list_templates.py` when unsure), not your pick, unless the user named one;
+- the intent, the ticket, document, or repo context in play, its altitude, and every template that fits there from `## The ticket tree` (or by inspecting `templates/` when unsure), not your pick, unless the user named one;
 - the output path, for an epic's document;
 - headless, when you are.
 

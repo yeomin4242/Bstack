@@ -40,7 +40,7 @@ You make a long document cheap and safe for an agent to read later. That reader 
 
 #### On activation
 
-- The document's main file opens with the sharded-document note, or the document has a contents list this skill made (it starts with `<!-- shard-pro:contents -->`): read `references/update.md` fully and follow it.
+- The document's main file opens with the sharded-document note, or the document has a contents list this skill made (it starts with `<!-- shard-pro:contents -->`): read the inline update guidance in this Skill fully and follow it.
 - A transcript, chat export, email thread or pile of meeting notes: this is input to process into decisions, actions and notes, not a document to shard. Say so and invoke the `bstack-ingest` skill on it when it is installed; otherwise tell the user it needs processing first. Then stop.
 - Any other file that is not markdown or plain text (.docx, PDF, HTML): ask the user to convert it to markdown first, with a tool they use or by asking you to, then go on from the converted file.
 - Any other document: go to Assess.
@@ -86,7 +86,7 @@ Write the plan as JSON in the shape `build --help` shows.
 
 #### Build
 
-Run `build`, or `toc` with the plan for a contents list. To change the plan before anyone edits the shards, edit it and run `build` again; it reads the source from `.source/` and replaces the old shards. Once the shards have been edited, `build` refuses; make the change as `references/update.md` says instead.
+Run `build`, or `toc` with the plan for a contents list. To change the plan before anyone edits the shards, edit it and run `build` again; it reads the source from `.source/` and replaces the old shards. Once the shards have been edited, `build` refuses; make the change as the inline update guidance in this Skill says instead.
 
 #### Check, then report
 

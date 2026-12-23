@@ -88,11 +88,11 @@ The epic is a folder in the ticket tree, named `epic-<slug>`; the retrospective 
 
 `status <folder>`'s `tickets` rows, in the order returned, are the ticket list — that order is the build order. Each row carries `id`, `ref`, `title`, `status`, and `state`. `pending_tickets` is the `ref`s of the unfinished rows, scoped to this epic alone.
 
-Then check the epic is actually finished before Phase 1. When `pending_tickets` is non-empty, interactively list those tickets and ask whether to retro an unfinished epic: if the user declines, stop and report — do not enter Phase 1; if they accept, record the tickets they accepted proceeding over in the document's Epic summary. Headless, proceed and record the same list in the Assumptions section — do not invent a confirmation. Either way the list sits in the document, and Phase 4's machine verdict is **rejected** when any ticket remained unfinished (see `references/acceptance-verdict.md`); a human may override interactively. Tickets still at `built` — finished by the build, not yet called done — are listed in Epic summary too. Then go to Phase 1.
+Then check the epic is actually finished before Phase 1. When `pending_tickets` is non-empty, interactively list those tickets and ask whether to retro an unfinished epic: if the user declines, stop and report — do not enter Phase 1; if they accept, record the tickets they accepted proceeding over in the document's Epic summary. Headless, proceed and record the same list in the Assumptions section — do not invent a confirmation. Either way the list sits in the document, and Phase 4's machine verdict is **rejected** when any ticket remained unfinished (see the inline acceptance verdict guidance in this Skill); a human may override interactively. Tickets still at `built` — finished by the build, not yet called done — are listed in Epic summary too. Then go to Phase 1.
 
 #### Working state and resumption
 
-The retrospective document is the working artifact, not only the final output. Once the epic is fixed, create it as a skeleton (`references/retro-document.md` names the sections) and write each phase's result into it as you finish — inventory, then findings with sources, then dispositions and verdict. Continuity is re-reading the file.
+The retrospective document is the working artifact, not only the final output. Once the epic is fixed, create it as a skeleton (the inline retro document guidance in this Skill names the sections) and write each phase's result into it as you finish — inventory, then findings with sources, then dispositions and verdict. Continuity is re-reading the file.
 
 The document is the retrospective file named above, a fixed name so a resumed run finds it. If it already exists, load it, reconcile its recorded state against the current evidence — the current evidence wins, since commits may have landed and questions may have been answered since — and resume at the first incomplete phase instead of redoing finished ones.
 
@@ -104,13 +104,13 @@ Before Phase 1, interactively invite the user's going-in concerns ("anything you
 
 ##### Phase 1 — Gather
 
-Enumerate what the epic actually produced and record what is missing. Read fully and follow `references/evidence-gathering.md` for the inventory checklist, the `git_evidence.py` pre-pass that derives each plan's diff range and commits, and the missing-evidence rule: each later analysis declares what it needs and records a narrowed scope when the evidence is absent, so a reader can always tell "checked and clean" from "never checked."
+Enumerate what the epic actually produced and record what is missing. Inventory every artifact, plan diff range, and commit directly via `git log` / `git diff` against each plan's `baseline_revision`, and the missing-evidence rule: each later analysis declares what it needs and records a narrowed scope when the evidence is absent, so a reader can always tell "checked and clean" from "never checked."
 
 ##### Phase 2 — Analyze
 
 Produce findings, each with a source reference, from three angles:
 
-- **Aggregate views** — the defects no single diff hunk shows: architecture delta, duplication map, god-class growth, pattern divergence, spec-to-implementation reconciliation. Read fully and follow `references/aggregate-views.md` for the catalog and how to derive each (deterministic scripts first).
+- **Aggregate views** — the defects no single diff hunk shows: architecture delta, duplication map, god-class growth, pattern divergence, spec-to-implementation reconciliation. Read fully and follow the inline aggregate views guidance in this Skill for the catalog and how to derive each (deterministic scripts first).
 - **Diff-scope review** — do not reimplement review. Invoke **`bstack-review`** on the epic's diff for the code lenses (adversarial, edge-case, verification-gap), weighting the boundaries between tickets, where no single session ever saw both sides. Fold its findings in. If `bstack-review` is unavailable, run those lenses inline over the diff on a narrowed scope and record the narrowing.
 - **Behavior check (when the epic changed runtime behavior)** — exercise the changed flows end to end and record what you observed. Passing tests do not substitute for running the system.
 
@@ -118,17 +118,17 @@ Consolidate: merge, dedupe, and provenance-link findings. Drop any finding you c
 
 ##### Phase 3 — Team Discussion (opt-in)
 
-Skip by default; never runs headless. When the user asks to "discuss it as a team," "run party mode," or similar, invoke the skill `bstack-party` seeded with the Phase 2 findings so the installed agents react to real evidence — the god class the diff really grew, the verification gap that is actually there, the wins the evidence confirms. Read fully and follow `references/team-discussion.md` for how to seed it and keep it grounded. If `bstack-party` is unavailable, run the discussion inline over the Phase 2 findings and record the narrowing. The rule: agents speak only to findings with sources.
+Skip by default; never runs headless. When the user asks to "discuss it as a team," "run party mode," or similar, invoke the skill `bstack-party` seeded with the Phase 2 findings so the installed agents react to real evidence — the god class the diff really grew, the verification gap that is actually there, the wins the evidence confirms. Read fully and follow the inline team discussion guidance in this Skill for how to seed it and keep it grounded. If `bstack-party` is unavailable, run the discussion inline over the Phase 2 findings and record the narrowing. The rule: agents speak only to findings with sources.
 
 ##### Phase 4 — Decide
 
 - **Action items** — compile fix-now findings and process lessons into specific, owned action items. Fixes and spec reconciliations are *proposed here*, not auto-applied; the human decides what to execute.
-- **Decision records** — apply the test in `references/acceptance-verdict.md` to each decision in the plans' `<frozen-after-approval>` blocks (`<intent-contract>` in a plan `bstack-build` wrote), Design Notes and Implementation Notes, propose the ones that pass, and write those the user approves.
-- **Acceptance verdict** — judge the final state against the epic file's Requirements, Invariants, OKR measurement coverage, and `Done when` (profile the criteria from the diff and plans if it has neither Requirements nor `Done when`): **accepted**, **accepted-with-open-items**, or **rejected** — one spelling, everywhere a machine reads it. Unfinished tickets in `pending_tickets` force the machine verdict to **rejected**. A human decision always overrides. An epic that fails its criteria with no human decision is recorded as *not accepted* — never as silently accepted. Read fully and follow `references/acceptance-verdict.md` for the rubric, the finding-routing dispositions, and the previous-retro follow-through record.
+- **Decision records** — apply the test in the inline acceptance verdict guidance in this Skill to each decision in the plans' `<frozen-after-approval>` blocks (`<intent-contract>` in a plan `bstack-build` wrote), Design Notes and Implementation Notes, propose the ones that pass, and write those the user approves.
+- **Acceptance verdict** — judge the final state against the epic file's Requirements, Invariants, OKR measurement coverage, and `Done when` (profile the criteria from the diff and plans if it has neither Requirements nor `Done when`): **accepted**, **accepted-with-open-items**, or **rejected** — one spelling, everywhere a machine reads it. Unfinished tickets in `pending_tickets` force the machine verdict to **rejected**. A human decision always overrides. An epic that fails its criteria with no human decision is recorded as *not accepted* — never as silently accepted. Read fully and follow the inline acceptance verdict guidance in this Skill for the rubric, the finding-routing dispositions, and the previous-retro follow-through record.
 
 ##### Phase 5 — Finalize
 
-Finalize the retrospective document and stop. Read fully and follow `references/retro-document.md` for the document's location, frontmatter, and sections, and the terminal instruction that ends the run. Besides the decision records the user approved, the document is the run's only write: no status change, no ticket status mutation, and no edit to the epic file, any plan, or any story file. Closing the epic is Sofia's (`bstack-product-owner` (`bstack-tickets`)), confirmed by the user.
+Finalize the retrospective document and stop. Read fully and follow the inline retro document guidance in this Skill for the document's location, frontmatter, and sections, and the terminal instruction that ends the run. Besides the decision records the user approved, the document is the run's only write: no status change, no ticket status mutation, and no edit to the epic file, any plan, or any story file. Closing the epic is Sofia's (`bstack-product-owner` (`bstack-tickets`)), confirmed by the user.
 
 ### Bstack host & boundary notes
 

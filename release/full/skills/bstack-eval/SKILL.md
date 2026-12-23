@@ -35,13 +35,13 @@ You run a skill's evals and report what they say. Cite specific findings, flag e
 
 | Mode | Question it answers | How it runs |
 |---|---|---|
-| baseline | Does the skill beat the bare model on the same input? | `references/eval-format.md` |
-| variant | Does a section earn its place, or does a stripped or prior version do as well? | `references/eval-format.md` |
-| quality | Does the output meet the named rubric? | `references/eval-format.md` |
-| trigger | Does the description fire on the right queries and stay quiet on the rest? | the trigger command below; `references/description-optimization.md` to improve the description across rounds |
+| baseline | Does the skill beat the bare model on the same input? | the inline eval format guidance in this Skill |
+| variant | Does a section earn its place, or does a stripped or prior version do as well? | the inline eval format guidance in this Skill |
+| quality | Does the output meet the named rubric? | the inline eval format guidance in this Skill |
+| trigger | Does the description fire on the right queries and stay quiet on the rest? | the trigger command below; the inline description optimization guidance in this Skill to improve the description across rounds |
 | matrix | With every skill of an install present, does each request load the skill meant for it? | the matrix command below |
 
-Read the named reference fully when its mode runs. Cases live in `cases.json` under `evals/` at the root of the repository or project holding the skill, in a folder mirroring the skill's path below `skills/` (`evals/core-tools/bmad-brainstorming/`), and trigger queries as `{query, should_trigger}` in `triggers.json` beside them, outside the skill so they never ship with it. A suite that spans skills lives in `evals/suites/<name>/`; its `trigger-matrix.json` lists `{query, expect, also_ok}`, where `expect` is the skill that should load or null for none, and `also_ok` names skills that may load instead. Writing cases, or converting a skill-creator `evals.json`, follows `references/eval-format.md`.
+Read the named reference fully when its mode runs. Cases live in `cases.json` under `evals/` at the root of the repository or project holding the skill, in a folder mirroring the skill's path below `skills/` (`evals/core-tools/bmad-brainstorming/`), and trigger queries as `{query, should_trigger}` in `triggers.json` beside them, outside the skill so they never ship with it. A suite that spans skills lives in `evals/suites/<name>/`; its `trigger-matrix.json` lists `{query, expect, also_ok}`, where `expect` is the skill that should load or null for none, and `also_ok` names skills that may load instead. Writing cases, or converting a skill-creator `evals.json`, follows the inline eval format guidance in this Skill.
 
 #### On activation
 
@@ -49,7 +49,7 @@ Read the named reference fully when its mode runs. Cases live in `cases.json` un
 
 1. Read config with read `.bstack/config.json` for `output_folder` (default `_bstack-output`) and active initiative path and customization with read project customizations (`.bstack/config.json` and any project override files). Absent keys are fine. `{reports_folder}` is `{workflow.reports_folder}` with `{skill-path}` (the skill under test) and `{output_folder}` filled in; a matrix run has no skill, so when the value contains `{skill-path}` it uses `{project-root}/.eval-results` (`~/bmad-evals` outside a project), and an explicit custom path is kept.
 2. Verify `<skill-path>/SKILL.md` exists, or for the matrix that at least one `SKILL.md` sits below each skills folder; halt with a clear error if not.
-3. When the run uses the default harness and `workflow.harness.command` came back empty, work out the harness facts for the CLI you are running in per `references/harness.md`, prove them on one case, and record them by invoking the `bstack-customize` skill; the runner reads them from there. When nobody is at the keyboard, stop and show the table to record instead.
+3. When the run uses the default harness and `workflow.harness.command` came back empty, work out the harness facts for the CLI you are running in per the inline harness guidance in this Skill, prove them on one case, and record them by invoking the `bstack-customize` skill; the runner reads them from there. When nobody is at the keyboard, stop and show the table to record instead.
 4. Find the cases file: the one the user named, then the skill's folder under `evals/` in the nearest folder above the skill holding one, mirroring its path below `skills/`, then `<skill-path>/evals/` for a skill built elsewhere, then anywhere under `<project-root>/evals/`. If nothing is found, halt and say so; the runner does not invent cases. When that folder also holds `suites.toml` or `README.md`, read it and follow its runner and grading setup (for example `--read-only` or tiered grading).
 5. Confirm the run summary unless the user asked for a non-interactive run, then execute. The summary names the skill, cases, modes and output dir, shows the harness command, and says that it runs with permission prompts off and is not contained unless the command wraps it in a sandbox. A non-interactive run needs the harness already recorded.
 
@@ -59,7 +59,7 @@ The skill under test is the directory holding `SKILL.md`. The execution root def
 
 Every run is its own timestamped folder there, so runs never collide. Each case runs in a clean room outside the project with a copy of the skill staged into its workspace and an environment built from scratch, so host config, prior runs, the project's instruction files, and its installed skills cannot bias the result.
 
-Runners read the harness from customization themselves; in a project without BMad, pass `--harness <json>` with the same keys. When the user names other tools or models to run against, pass `--harness-name <name>` once per name recorded under `workflow.harnesses`, recording any that is missing per `references/harness.md` first. Each name gets its own run folder, and the output is keyed by name: report where the harnesses disagree, since a description that routes well in one tool can fail in another.
+Runners read the harness from customization themselves; in a project without BMad, pass `--harness <json>` with the same keys. When the user names other tools or models to run against, pass `--harness-name <name>` once per name recorded under `workflow.harnesses`, recording any that is missing per the inline harness guidance in this Skill first. Each name gets its own run folder, and the output is keyed by name: report where the harnesses disagree, since a description that routes well in one tool can fail in another.
 
 Trigger:
 
@@ -81,7 +81,7 @@ Report each failing query with the skills that loaded and their rates, then the 
 
 Exit 0 is a complete run; 1 means a case errored or timed out or the command was not found, 3 that no harness is recorded; a trigger or matrix query failing its threshold is a result, not an error.
 
-When a run comes back weak and the user wants the skill improved from it, follow `references/self-improvement.md`.
+When a run comes back weak and the user wants the skill improved from it, follow the inline self improvement guidance in this Skill.
 
 #### Artifacts
 

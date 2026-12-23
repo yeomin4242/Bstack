@@ -42,9 +42,9 @@ When an installed skill's `customize.toml` or module manifest does not expose wh
 Determine the surface and load the matching reference before authoring. A change to a document, even one naming its skill or agent, goes to **Document template**.
 
 - **Per-skill override** (specific agent or workflow behavior) -> continue in Steps 2–6 below (``.bstack/`<skill>.toml` or `.user.toml`).
-- **Cross-skill rule** (same rule across multiple skills or matching a pattern) -> read `references/central-and-rules.md` and author ``.bstack/`rules.toml` or `rules.user.toml`.
-- **Central or module setting** (`[core]` or `[modules.<code>]`) -> read `references/central-and-rules.md` and author ``.bstack/`config.toml` or `config.user.toml` (never editing setup-owned `_bmad/config.toml`).
-- **Document template** (sections, prompts, rubric, or format of a facilitated document) -> read `references/document-templates.md`.
+- **Cross-skill rule** (same rule across multiple skills or matching a pattern) -> read the inline central and rules guidance in this Skill and author ``.bstack/`rules.toml` or `rules.user.toml`.
+- **Central or module setting** (`[core]` or `[modules.<code>]`) -> read the inline central and rules guidance in this Skill and author ``.bstack/`config.toml` or `config.user.toml` (never editing setup-owned `_bmad/config.toml`).
+- **Document template** (sections, prompts, rubric, or format of a facilitated document) -> read the inline document templates guidance in this Skill.
 - **Audit / explore** ("what can I customize?" or review active overrides) -> run Discovery below first.
 
 #### Step 2: Discovery
@@ -61,7 +61,7 @@ Read the target skill's `customize.toml` and any existing ``.bstack/`<skill>.tom
 
 - **Agent surface** (`[agent]`): persona focus, tone, principles, persistent facts loaded in every capability, menu shortcuts.
 - **Workflow surface** (`[workflow]`): output path, template choice, step hooks (`activation_steps_prepend`/`append`), completion hooks (`on_complete`), workflow-specific options.
-- **Several specific skills or cross-cutting rules:** prefer ``.bstack/`rules.toml` (or `.user.toml`) per `references/central-and-rules.md` instead of repeating identical overrides across files.
+- **Several specific skills or cross-cutting rules:** prefer ``.bstack/`rules.toml` (or `.user.toml`) per the inline central and rules guidance in this Skill instead of repeating identical overrides across files.
 - **Missing field in `customize.toml`:** state what is unexposed and offer `activation_steps_prepend`/`append` or `persistent_facts`, or suggest `bstack-customize` / `authoring-a-skill` to build a custom skill.
 
 #### Step 4: Compose sparse TOML

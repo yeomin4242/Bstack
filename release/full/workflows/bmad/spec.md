@@ -22,7 +22,7 @@ On a container, SPEC is the only writer of those derived lines; a change goes to
 
 It leaves the title, outcome, boundaries, and non-derived Notes (`Decision:`, `Parked:`, `Source conflict:`) untouched. A source id on a line must exist in `sources:`; neither list names the memlog, README files, or process records.
 
-Writes go through `{skill-root}/scripts/memlog.py`:
+Append entries directly to `.memlog.md` (one line per entry, append-only; no external script required):
 
 - append directly to `<ticket-folder>/.memlog.md` (format in `templates/memlog-example.md`) — once, at create.
 - append directly to `<ticket-folder>/.memlog.md` (format in `templates/memlog-example.md`) — one per line; batch them in one shell call per section.

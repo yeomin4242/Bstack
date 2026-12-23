@@ -36,7 +36,7 @@ Conversational always; the user approves every write.
 
 #### Resolution rules
 
-- Bare paths and `{skill-root}` (e.g. `references/best-practices.md`) resolve from this skill's installed directory.
+- Bare paths and `{skill-root}` (e.g. the inline best practices guidance in this Skill) resolve from this skill's installed directory.
 - `{project-root}` → the project root (containing `.bstack/` or `.git/`), walking up from the working directory (in a linked git worktree, fall back to walking up from the parent of `git rev-parse --path-format=absolute --git-common-dir`), or the working directory when standalone.
 - **Target** → the repository being described, defaulting to the working directory's repository. If it resolves to more than one working tree, or to one the user cannot commit in, ask before writing.
 
@@ -47,8 +47,8 @@ Conversational always; the user approves every write.
    - Any other failure: read `{skill-root}/customize.toml` directly and use defaults.
 
    Execute `{workflow.activation_steps_prepend}`; treat `{workflow.persistent_facts}` entries as standing context (`file:` = paths/globs to load, others verbatim).
-2. Config: if `{project-root}/_bmad` exists, read `.bstack/config.json` for `output_folder` (default `_bstack-output`) and active initiative path and read `{output_folder}` and `{repo_topology}` (`monorepo` or `polyrepo`, describing `{project-root}`). Standalone: skip; `{repo_topology}` is unset.
-3. **Load `references/best-practices.md` and `references/template.md` before anything else.** Every decision below is made against them.
+2. Config: if `.bstack/config.json` exists, read it for `output_folder` (default `_bstack-output`) and active initiative path and read `{output_folder}` and `{repo_topology}` (`monorepo` or `polyrepo`, describing `{project-root}`). Standalone: skip; `{repo_topology}` is unset.
+3. **Load the inline best practices guidance in this Skill and the inline template guidance in this Skill before anything else.** Every decision below is made against them.
 4. Detect intent and greet the user: **setup** (no instruction file in the target carries meaningful content — scaffolding alone, empty headings, a comment, a lone import line, is not meaningful; when unsure, adopt, since adopting a near-empty file costs one small ledger while setting up a meaningful one loses instructions), **adopt** (an instruction file has content but no managed block, whatever its state and whoever wrote it — the migration form of refresh; that file is the baseline and every instruction in it enters the ledger of step 1), **refresh** (a managed block exists), **record** (the user reports a mistake agents made), **audit** (re-verify and prune). A supplied intent that contradicts what detection finds — e.g. `setup` against a file with content — is surfaced and confirmed, never silently obeyed. Fold `{workflow.external_sources}` into the source list. Execute `{workflow.activation_steps_append}`.
 
 #### Setup, Adoption, and Refresh Steps

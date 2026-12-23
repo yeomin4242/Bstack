@@ -19,7 +19,9 @@
 
 | 하고 싶은 일 | 스킬 |
 | --- | --- |
-| 기존 코드가 어떻게 동작하는지 확인 | `bstack-how` |
+| 기존 코드 동작·히스토리·영향도 확인 | `bstack-how`, `bstack-why`, `bstack-impact` |
+| 기존 코드베이스(Brownfield)에서 모호한 방향·결정 확정 | `bstack-grill` (단일 세션), `bstack-wayfinder` (멀티 세션, Full) |
+| 레포 규칙·테스트 명령 1회 정리 (`AGENTS.md`) | `bstack-project-context` |
 | 아이디어 탐색 또는 메모로 제품 브리프 작성 | `bstack-brainstorm` 또는 `bstack-brief` |
 | 제품 요구사항 초안 작성·수정 | `bstack-prd` |
 | Epic 범위 확정 및 구현 단위로 분할 | `bstack-epics`로 범위를 정한 뒤 `bstack-stories` |
@@ -31,6 +33,19 @@
 | 티켓 현황 조회 또는 승인된 완료 결정 기록 | `bstack-tickets` |
 
 [Core 스킬 목록](../release/core/CATALOG.md) · [Full 스킬 목록](../release/full/CATALOG.md)
+
+## 기존 코드베이스(Brownfield)에서 시작하기
+
+기존 코드 전체를 미리 문서화할 필요 없이, 변경 규모에 맞춰 아래 순서로 진입합니다.
+
+1. **레포 규칙·검증 기반 확보 (레포당 1회, 선택):** `AGENTS.md`가 없거나 오래됐으면 `bstack-project-context`로 핵심 규칙·테스트 명령을 채택하고, 앱/CLI/API를 실제로 구동해 검증할 수단이 없으면 `bstack-verify`로 검증 절차를 만들어 둡니다.
+2. **구현 전에 안개 걷기:**
+   - 단일 세션에서 방향·트레이드오프 확정 → `bstack-grill` (Matt이 코드 팩트를 직접 조회하고 Frontier 라운드 질문으로 결정을 확정)
+   - 여러 세션에 걸친 대형 개편 → `bstack-wayfinder` (Full; `_bstack-output/wayfinder/<slug>/map.md`에 핵심 결정 지도를 관리하고 완료 시 Poteto·Winston·Sofia로 인계)
+3. **중규모 이상은 Plan으로 한 번 끊고 `bstack-build`:**
+   - 작고 명확한 버그/수정 → 바로 `bstack-build`
+   - 중규모 이상·경계 변경 → `/bstack`으로 Plan만 먼저 저장해 검토한 뒤 `bstack-build` 실행
+4. **반복 실수 구조화:** 같은 레포 함정을 두 번 밟으면 말로 고치지 말고 `bstack-correct`로 타입·린트·테스트에 반영합니다.
 
 ## Party 모드로 후보안 비교하기 (Full)
 

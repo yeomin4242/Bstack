@@ -19,7 +19,9 @@ Select the skill in your coding tool. A named skill returns the result of its ow
 
 | Request | Skill |
 | --- | --- |
-| Explain how existing code works | `bstack-how` |
+| Explain how existing code works or trace blast radius | `bstack-how`, `bstack-why`, or `bstack-impact` |
+| Settle ambiguous decisions on an existing (Brownfield) codebase | `bstack-grill` (single-session), `bstack-wayfinder` (multi-session, Full) |
+| Capture repo rules and test commands once | `bstack-project-context` |
 | Explore an idea or turn notes into a brief | `bstack-brainstorm` or `bstack-brief` |
 | Draft or update product requirements | `bstack-prd` |
 | Organize and refine Epics, then split a refined Epic | `bstack-epics`, then `bstack-stories` |
@@ -31,6 +33,19 @@ Select the skill in your coding tool. A named skill returns the result of its ow
 | Look up a ticket or record authorized completion | `bstack-tickets` |
 
 [Core skill list](../release/core/CATALOG.md) · [Full skill list](../release/full/CATALOG.md)
+
+## Working in an existing (Brownfield) codebase
+
+You do not need an upfront full-repo documentation pass before changing existing code. Follow this sequence based on scope:
+
+1. **Repo rules & verification (once per repo, optional):** Run `bstack-project-context` to adopt or create a lean `AGENTS.md` block, and `bstack-verify` when the repo has no scripted way to drive the real app/CLI/API.
+2. **Clear the fog before coding:**
+   - Single-session ambiguity → `bstack-grill` (Matt looks up codebase facts read-only and interviews you in frontier rounds until decisions settle).
+   - Multi-session large effort → `bstack-wayfinder` (Full; builds a local Decision Map at `_bstack-output/wayfinder/<slug>/map.md` and hands off when clear).
+3. **Plan first for medium/large changes, then build:**
+   - Small, clear bug or tweak → `bstack-build` directly.
+   - Medium/large or cross-boundary change → `/bstack` (Plan-only) first, review the saved Plan, then run `bstack-build` on that Plan.
+4. **Prevent repeated mistakes:** When an agent hits the same repo pitfall twice, run `bstack-correct` to encode the fix in types, lints, or tests instead of adding more prose.
 
 ## Compare options in Party mode (Full)
 

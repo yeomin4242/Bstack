@@ -34,7 +34,7 @@ description: "Lead a plan-based Build in Poteto mode. Resolve the Plan or ticket
 6. Create review-ready PR per selected playbook when authorized. Never auto-Babysit, Ship, or mark DONE.
 
 ## Output and stop
-**Deliver:** Verified change and PR URL if actually opened; otherwise truthful blocker.
+**Deliver:** Verified change and PR URL if actually opened; otherwise truthful blocker. If the repo has no `AGENTS.md` or no project-local verification harness, add a one-line non-blocking suggestion to run `bstack-project-context` or `bstack-verify` once.
 
 Stop at this named Skill's exit contract. If the message also requests another stage, report the next Skill and needed artifact **without executing it**; multi-stage coordination requires an explicitly scoped `/bstack` request. Do not fabricate approvals, tool actions, background tasks or independent evidence.
 

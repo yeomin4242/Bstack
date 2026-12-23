@@ -30,6 +30,7 @@
 6. Route engineering plans to Poteto. A Plan-only request or a requested review checkpoint ends with the Plan file and its handoff. If the user explicitly requests “save a Plan and implement it now,” carry the same Plan into Build after resolving the required decisions. See [multi-phase-plan](../engineering/playbooks/multi-phase-plan.md).
 7. The current session in Poteto mode selects the Engineering playbook. For Build it gives `bstack-poteto` a scoped implementation brief, then reviews the change, checks acceptance, and updates the Plan.
 8. `bstack-grill` and `bstack-wayfinder` are hard human gates: never self-answer user decisions to advance into Plan or Build.
+9. For medium/large or cross-boundary changes on an existing codebase, prefer a Plan-only checkpoint (`/bstack`) before `bstack-build`. If the repo lacks `AGENTS.md` or a local app verification harness, mention a one-time `bstack-project-context` or `bstack-verify` pass in the handoff without blocking.
 
 ## Exit examples
 

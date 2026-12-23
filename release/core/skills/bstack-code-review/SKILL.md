@@ -446,11 +446,11 @@ A claims check runs as Step 5 when the launch message names a claims file.
 
 ##### Step 4: Deletion Check
 
-If the diff removed or replaced meaningful code (ignore pure renames and whitespace): load `references/deletion-check.md` and follow it.
+If the diff removed or replaced meaningful code (ignore pure renames and whitespace): load the inline deletion check guidance in this Skill and follow it.
 
 ##### Step 5: Claims Check
 
-If the launch message provided a `claims_file` path and the file exists and is non-empty: load `references/claims-check.md` and follow it.
+If the launch message provided a `claims_file` path and the file exists and is non-empty: load the inline claims check guidance in this Skill and follow it.
 
 ##### Step 6: Present Findings
 
@@ -470,7 +470,7 @@ Return ONLY a valid JSON array of objects. Each edge-case finding contains exact
 }]
 ```
 
-No extra text, no explanations, no markdown wrapping. An empty array `[]` is valid when nothing is found. Deletion findings from Step 4 and claim findings from Step 5, if any, go in the same array with the extra fields defined in `references/deletion-check.md` and `references/claims-check.md`.
+No extra text, no explanations, no markdown wrapping. An empty array `[]` is valid when nothing is found. Deletion findings from Step 4 and claim findings from Step 5, if any, go in the same array with the extra fields defined in the inline deletion check guidance in this Skill and the inline claims check guidance in this Skill.
 
 
 #### HALT CONDITIONS

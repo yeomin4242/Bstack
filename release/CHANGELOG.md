@@ -1,5 +1,14 @@
 # Bstack 변경 기록
 
+## 0.0.7
+
+- **남아 있던 BMAD 업스트림 참조 잔재 전수 정리 (`0건` 달성)**:
+  - `agents/architect.md`, `agents/ux-designer.md`, `skills/bstack-brainstorm/SKILL.md`, `skills/bstack-retro/SKILL.md`, `workflows/bmad/spec.md`의 미존재 `.py` 스크립트(`list_templates.py`, `ideas.py`, `git_evidence.py`, `memlog.py`) 참조를 직접 파일/디렉터리/`git` 점검으로 정리했습니다.
+  - 9개 스킬(`bstack-brainstorm`, `bstack-code-review`, `bstack-customize`, `bstack-eval`, `bstack-project-context`, `bstack-research`, `bstack-retro`, `bstack-review`, `bstack-shard`)에 남아 있던 미존재 `references/*.md` 포인터 52건을 인라인 지침으로 정제해 에이전트가 없는 파일을 찾다 헤매는 문제를 제거했습니다.
+- **Brownfield 진입 가이드 및 자동 제안 보강**:
+  - `docs/usage.md` · `docs/usage.ko.md`에 Brownfield 진입 시나리오(`bstack-project-context` · `bstack-verify` 1회 세팅 → `bstack-grill` / `bstack-wayfinder` → 중규모 이상 Plan 선행 후 `bstack-build` → 반복 실수 시 `bstack-correct`)를 추가했습니다.
+  - `references/routing.md`와 `skills/bstack-build/SKILL.md`에 중규모 이상 변경 시 Plan-only 선행 권장, `AGENTS.md` 또는 로컬 검증 하네스 부재 시 `bstack-project-context` / `bstack-verify` 1회 실행 비차단 안내(1줄)를 반영했습니다. [Core ZIP](bstack-core-0.0.7.zip) · [Full ZIP](bstack-full-0.0.7.zip) · [npm 설치용 tarball](bstack-cli-0.0.7.tgz)
+
 ## 0.0.6
 
 - **호스트 중립성 및 미존재 스크립트·명령 누수 전수 정제** (Core·Full 양쪽 0 leaks 달성):

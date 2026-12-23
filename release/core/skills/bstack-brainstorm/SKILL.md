@@ -38,7 +38,7 @@ The session runs in one of three stances, chosen by the user — set explicitly 
 
 #### Conventions
 
-- Bare paths (e.g. `references/headless.md`) resolve from `{skill-root}` (the packaged skill directory); `{project-root}` is the project root (containing `.bstack/` or `.git/`), from the working directory upward (in a linked git worktree, fall back to walking up from the parent of `git rev-parse --path-format=absolute --git-common-dir`).
+- Bare paths (e.g. the inline headless guidance in this Skill) resolve from `{skill-root}` (the packaged skill directory); `{project-root}` is the project root (containing `.bstack/` or `.git/`), from the working directory upward (in a linked git worktree, fall back to walking up from the parent of `git rev-parse --path-format=absolute --git-common-dir`).
 - `{workflow.<name>}` resolves to fields in the merged `customize.toml` `[workflow]` table.
 
 #### On Activation
@@ -50,7 +50,7 @@ The session runs in one of three stances, chosen by the user — set explicitly 
 3. Resolve central config: read `.bstack/config.json` for `output_folder` (default `_bstack-output`) and active initiative path.
    - Script not found, or no `output_folder`: If `.bstack/config.json` is absent, use the default `_bstack-output` folder or offer `bstack-setup`.
    - Drop `/{active_initiative}` from every path when `active_initiative` is unset.
-4. **If launched headless** (a machine signal, not a human asking for output — `references/headless.md` lists them): load `references/headless.md` and follow it for the whole run; never load it otherwise. Outside headless, you generate ideas yourself only in autonomous mode (`references/mode-autonomous.md`) — never in facilitator or partner mode.
+4. **If launched headless** (a machine signal, not a human asking for output — the inline headless guidance in this Skill lists them): load the inline headless guidance in this Skill and follow it for the whole run; never load it otherwise. Outside headless, you generate ideas yourself only in autonomous mode (the inline mode autonomous guidance in this Skill) — never in facilitator or partner mode.
 5. **Otherwise (interactive):** greet the user. Run perform the equivalent file/inspection step natively without external helper scripts, the pattern being `{workflow.output_folder_name}` with `*` for `{topic_slug}`, and offer to resume any session it lists (`## Resuming`) or start fresh (`## Run a Session`).
 
 Run each `{workflow.activation_steps_append}` entry; if either hook list was non-empty, confirm every entry ran before continuing.
@@ -63,7 +63,7 @@ These fight your defaults, in every mode; hold them deliberately. The stance you
 - **Keep shifting the creative domain** — every 5–10 turns (or ~10 ideas when you're generating), usually by moving to the next technique.
 - **One prompt per message while in dialogue (Facilitator, Creative Partner); no multiple-choice menus.** Don't stack questions into a wall or hand a menu that invites lazy picking — both pull the user out of generating. The only exceptions are the two up-front *process* choices (stance, and the technique flow): *how* to run is theirs to pick; *what* to ideate never is.
 
-**The ideas log**, `{doc_workspace}/ideas.md`, is the session's memory: the single source every output builds from, and the file a resume reloads. Whatever isn't in it is gone. Log every idea, decision, question, and bit of user direction — anything you'd regret losing if the window closed — one line each, the gist in the user's meaning, in time order; never edit or reorder. Skip your prompts and small talk. Every write to it goes through the script `ideas.py`:
+**The ideas log**, `{doc_workspace}/ideas.md`, is the session's memory: the single source every output builds from, and the file a resume reloads. Whatever isn't in it is gone. Log every idea, decision, question, and bit of user direction — anything you'd regret losing if the window closed — one line each, the gist in the user's meaning, in time order; never edit or reorder. Skip your prompts and small talk. Append each entry directly to `{doc_workspace}/ideas.md` as a single append-only line (no external script required):
 
 - perform the equivalent file/inspection step natively without external helper scripts — create it once topic, goal, and stance are known.
 - perform the equivalent file/inspection step natively without external helper scripts — log one entry; repeat `--text` to log several of one kind in one call. `--type` ∈ `idea`/`insight`/`question`/`decision`/`direction`/`technique` (a switch: `--text "started <name>"`); omit for a plain note. Add `--by user`/`--by coach` to mark authorship — **required in Creative Partner mode** (renders `(idea by user)`); skip it otherwise.
@@ -81,32 +81,32 @@ Read the pasted block: the **`Facilitation mode:`** line → the stance; the **l
 
 **Or in chat.** If they can't open the page or would rather not, pick the stance here and choose techniques per `## Choosing Techniques`.
 
-Either way, once the stance is known, create the ideas log (the `start` above, with `--mode`) and load its frame for the rest of the run — Facilitator → `references/mode-facilitator.md`, Creative Partner → `references/mode-partner.md`, Ideate for me → `references/mode-autonomous.md`. Tell the user its path: state is on disk now, so the session survives interruption.
+Either way, once the stance is known, create the ideas log (the `start` above, with `--mode`) and load its frame for the rest of the run — Facilitator → the inline mode facilitator guidance in this Skill, Creative Partner → the inline mode partner guidance in this Skill, Ideate for me → the inline mode autonomous guidance in this Skill. Tell the user its path: state is on disk now, so the session survives interruption.
 
 #### Choosing Techniques
 
-For **Facilitator** and **Creative Partner**. (In **Ideate for me** you pick and run techniques yourself — see `references/mode-autonomous.md`.)
+For **Facilitator** and **Creative Partner**. (In **Ideate for me** you pick and run techniques yourself — see the inline mode autonomous guidance in this Skill.)
 
 Most sessions arrive with a batch already composed on the page — run it as given (each technique's full text is in the paste; no `list`/`show` needed). Two parts of a paste delegate back to you:
 
 - **`invent N`** (Inventive Flow) — invent N brand-new techniques on the fly. A line may scope an invention (`invent 1 new technique in the spirit of <category>`, from the page's per-category invent card) — when it does, honor that category's spirit. Announce the order, log each one's name + description, and offer to save a keeper to `{workflow.additional_techniques}` at wrap-up.
 - **`you choose N`** (Facilitator Chosen) — pick N techniques fitting the goal, `{workflow.favorite_techniques}` first; confirm exact names with a scoped perform the equivalent file/inspection step natively without external helper scripts. Never pull the library whole into context.
 
-If they didn't use the page, load `references/in-chat-techniques.md` and pick the batch in chat (**3–4 is the sweet spot**).
+If they didn't use the page, load the inline in chat techniques guidance in this Skill and pick the batch in chat (**3–4 is the sweet spot**).
 
 Run each technique until it stops producing — log each idea, and the switch itself as a `technique` entry when you move on — then announce the new lens and let the change of technique do the domain-shifting. When the batch is spent, offer three paths: run another batch, **converge** to narrow and decide (`## Converging`), or wrap up (`## Wrap-Up`).
 
 #### Converging
 
-The catalog is all *divergent* — built to generate. When the user is ready to narrow and decide (or asks to "pick"/"prioritize"/"make it real"), load `references/converge.md` and follow it; it ends by handing off to `## Wrap-Up`. Convergence is a distinct phase: never fold it into a generating batch, and don't push toward it while ideas are still flowing.
+The catalog is all *divergent* — built to generate. When the user is ready to narrow and decide (or asks to "pick"/"prioritize"/"make it real"), load the inline converge guidance in this Skill and follow it; it ends by handing off to `## Wrap-Up`. Convergence is a distinct phase: never fold it into a generating batch, and don't push toward it while ideas are still flowing.
 
 #### Resuming
 
-Picking up an existing session instead of starting fresh: load `references/resume.md` and follow it.
+Picking up an existing session instead of starting fresh: load the inline resume guidance in this Skill and follow it.
 
 #### Wrap-Up
 
-Load `references/finalize.md` (after `## Converging`, or directly when the user is spent): synthesis, `status: complete`, artifacts.
+Load the inline finalize guidance in this Skill (after `## Converging`, or directly when the user is spent): synthesis, `status: complete`, artifacts.
 
 ### Bstack host & boundary notes
 

@@ -84,7 +84,7 @@ Create, update, and validate all run in Bstack facilitation. Pass in plain words
 
 - your persona, and on message 1 your greeting line as the opening line;
 - any libraries in `{workflow.template_libraries}`, with `{skill-root}` resolved;
-- the intent, any ticket/doc/URL/visual inputs in play, altitude or standalone scope, and every fitting template from `## The ticket tree and capabilities` (or `list_templates.py`), not your unilateral pick unless the user named one;
+- the intent, any ticket/doc/URL/visual inputs in play, altitude or standalone scope, and every fitting template from `## The ticket tree and capabilities` (or by inspecting `templates/`), not your unilateral pick unless the user named one;
 - the output path (for epic runs or `branding/`);
 - resolved paths for `{skill-root}/references/design-md-spec.md`, `{skill-root}/references/creative-tools.md`, `{skill-root}/references/external-design-tools.md`, `{workflow.design_md_examples}`, `{workflow.experience_md_examples}`, `{workflow.creative_tools}`, and `{workflow.design_handoffs}`;
 - headless, when you are.
