@@ -11,7 +11,7 @@ When a `prd-program` Initiative Map (`INIT-01`..), `prd` Capabilities Matrix / E
 
 ## Every container, in order
 
-1. **Envelope & reconciliation.** Read the container file first when it exists, then run `tickets.py status` on the container (if no container file exists yet, inspect the folder directly). A document in the folder is an input, not the container; reconcile a missing container and all final `unadopted_runs` in one pass per `spec.md`, flagging `draft` runs as unfinished.
+1. **Envelope & reconciliation.** Read the container file first when it exists, then run `tickets/tickets.toml` direct inspection on the container (if no container file exists yet, inspect the folder directly). A document in the folder is an input, not the container; reconcile a missing container and all final `unadopted_runs` in one pass per `spec.md`, flagging `draft` runs as unfinished.
 2. **Requirements.** Unwritten spec sections are written per The Operation in `spec.md`; an epic's are written when it is refined.
 3. **Complete the container.** Confirm known unknowns in Notes, Outcome, and `Done when` against Capabilities/Requirements and Invariants (or Constraints on legacy trees). When the container was just written, confirm its scope with the user before slicing, unless it came from a PRD the user just finished.
 
@@ -35,7 +35,7 @@ Adopt `prd-program` (`INIT-01`..) verbatim when present; never cut rollout, migr
 
 On approval, create each child under `tickets/initiative-<slug>/` (`type: initiative`) from `[../../templates/initiative.md](../../templates/initiative.md)` with the program file in `sources:`.
 
-Do not invent or write a child initiative's requirements before its own discovery/PRD; when a child is taken up with open product questions, recommend John (`prd`) in a fresh chat unless the user explicitly skips. Commit; to work a child, set `core.active_initiative` to `<program-slug>/tickets/<initiative-slug>` per `workflow.md` (`tickets.py status` on the program rolls up every child).
+Do not invent or write a child initiative's requirements before its own discovery/PRD; when a child is taken up with open product questions, recommend John (`prd`) in a fresh chat unless the user explicitly skips. Commit; to work a child, set `core.active_initiative` to `<program-slug>/tickets/<initiative-slug>` per `workflow.md` (`tickets/tickets.toml` direct inspection on the program rolls up every child).
 
 ## Initiative into epics
 
@@ -50,7 +50,7 @@ Either way:
 - **Closed-loop OKRs:** map every OKR and baseline (including long-horizon targets) to an owning epic and instrumentation — or flag explicitly every unowned OKR or baseline as an unmapped gap in the container's Notes (`Open question:` or `Parked:`) before approval rather than leaving targets orphaned.
 - Include integrated verification in each epic's `Done when` without forcing standalone go-live stories.
 
-Draft `tickets/tickets.toml` from `[../../templates/ticket-tree-examples.md](../../templates/ticket-tree-examples.md)`: one `[[epic]]` per epic in build order with `id`, `description` (outcome), parent `covers` (`CAP-N` / `E01..`, or legacy `R<n>`), `okrs` (`OKR-N`), and `after` naming what it needs from which epic (`after` on an epic file only for a whole-epic gate). Run the tree check in `validate.md` and `tickets.py trace <initiative folder>`, then present the draft in build order saying whether it came verbatim from the PRD map or is your cut, showing each epic's boundary, OKR/baseline ownership (plus any unmapped gaps), tracer path, touch points, and cross-epic decisions.
+Draft `tickets/tickets.toml` from `[../../templates/ticket-tree-examples.md](../../templates/ticket-tree-examples.md)`: one `[[epic]]` per epic in build order with `id`, `description` (outcome), parent `covers` (`CAP-N` / `E01..`, or legacy `R<n>`), `okrs` (`OKR-N`), and `after` naming what it needs from which epic (`after` on an epic file only for a whole-epic gate). Run the tree coverage and traceability checks directly against the initiative `tickets.toml` and container files, then present the draft in build order saying whether it came verbatim from the PRD map or is your cut, showing each epic's boundary, OKR/baseline ownership (plus any unmapped gaps), tracer path, touch points, and cross-epic decisions.
 
 On approval, create each new epic under `tickets/epic-<slug>/` from `[../../templates/epic.md](../../templates/epic.md)`, written thin: Description, Outcome, OKRs, Invariants, Boundaries, known `Done when`, parent References, `covers`, `okrs`, `invariants`, `after`, `refined: false`, and no Requirements. Commit (on a tracker, publish) per `board.md`.
 
@@ -60,13 +60,13 @@ Stop here unless the user wants to refine an epic now.
 
 ## Refining an epic
 
-An epic with `refined: false` has its scope agreed, not its detail; refine it on request or before planning its stories. Read the epic file first, then run `tickets.py status <epic-folder>` (`unadopted_runs`, `companions`) and reconcile any final unadopted epic runs via `spec.md` in one pass (flagging `draft` runs as unfinished).
+An epic with `refined: false` has its scope agreed, not its detail; refine it on request or before planning its stories. Read the epic file first, then inspect `<epic-folder>` and `tickets/tickets.toml` directly for `unadopted_runs` and `companions` and reconcile any final unadopted epic runs via `spec.md` in one pass (flagging `draft` runs as unfinished).
 
 **PRD judgment gate (never a mechanical rule):** Evaluate explicitly whether the parent ticket, its companions (`prd`, `ux-*`, `arch-*`), and saved epic notes already settle how it works for users, its business rules/edge cases/failure paths, and what proves its target OKR band. Give **one clear recommendation with reasons** (never a neutral coin toss):
 
 - **Open product discovery remains (at real stakes):** stop and recommend a **fresh chat with John (`bstack-product-manager` (`bstack-prd`))** to create or update `prd-epic`, giving him the epic file, parent PRD (if any), and `<epic-folder>/prd-epic-<slug>/` (or the existing `prd-epic` run) as output. Never load John or Bstack facilitation inside Sofia's chat.
 
-- **Settled by parent + saved notes + companions, hobby stakes, or user explicitly skips `prd-epic`:** explain why no epic PRD is needed, derive the epic ticket via `spec.md` (recording any user skip of open questions as a dated `Decision:`), and re-read Outcome and `Done when`. Run `spec_lint.py` (when present, as an advisory check) and `tickets.py trace <epic-folder>` alongside `tickets.py status`, set `refined: true` once EARS Requirements pass with zero blocking open questions or conflicts, then commit (or publish) per `board.md`.
+- **Settled by parent + saved notes + companions, hobby stakes, or user explicitly skips `prd-epic`:** explain why no epic PRD is needed, derive the epic ticket via `spec.md` (recording any user skip of open questions as a dated `Decision:`), and re-read Outcome and `Done when`. Self-check EARS clauses, requirement traceability, and `tickets.toml` consistency directly on `<epic-folder>`, set `refined: true` once EARS Requirements pass with zero blocking open questions or conflicts, then commit (or publish) per `board.md`.
 
 **Unprompted UX & Architecture offers before slicing:** Before planning stories on any refined or unrefined epic at real stakes lacking these companions for **this epic** (a parent `ux-system` does not replace `ux-epic`, and with no prior decline recorded in Notes):
 
@@ -98,7 +98,7 @@ With the draft, name parallel work and deferred scope. A split while planning ad
 
 The user approves each story (`refined: true`), or may opt to detail only the next story now and leave the rest as thin `refine = true` entries (which stay in `ready_to_refine`, not `ready_to_start`, until detailed at pickup).
 
-Re-run the Set check in `validate.md`, `tickets.py status`, `tickets.py trace <epic-folder>`, and `spec_lint.py` (when present, as an advisory check) across the approved story set so every epic `E0X-REQ-xx` / `REQ-NN`, binding `INV-N`, and `(OKR-N)` measurement passes with zero gaps and results satisfy `Done when`.
+Re-run coverage, dependency, traceability, and EARS self-checks directly across the approved story set in `<epic-folder>` so every epic `E0X-REQ-xx` / `REQ-NN`, binding `INV-N`, and `(OKR-N)` measurement passes with zero gaps and results satisfy `Done when`.
 
 Then repoint any `blocks` entries waiting on this epic to the exact entry, clear any `unpinned_after`, `undeclared_after`, or `order_conflict`, and commit — or on a tracker, offer to publish **after** the stories are approved (`board.md`) so each story is sent once and complete.
 

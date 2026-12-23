@@ -2,12 +2,11 @@
 
 Read a ticket, and its remote state if published, before changing it. Commit changed files on the current branch when `output_folder` is in a git repo; never push.
 
-`tickets.py --help` on a command gives its arguments and output keys.
 
 ## Reading the tree
 
 - `find`'s `<ref>` is `<epic id>.<entry id>`, an entry id with its epic folder, a tracker id, a file name, or an unbroken title phrase; for looser words, pick from `status`, asking when several fit. Its `story_file` is null until pulled; `plan` is the plan's path, existing or not.
-- `tickets.py next [<folder>]` groups open tickets by next step; `tickets.py status [<folder>]` lists every ticket.
+- Inspect `tickets/tickets.toml` and local plans in `<folder>` directly to list every ticket and group open tickets by next step and unblocked `after` dependencies.
 - `<folder>` is an epic folder name, `backlog`, or the container, by default the active one, where `next` and `status` add a `backlog` key to show. On a program or parent initiative they list its child initiatives under `initiatives`.
 - With a tracker, sync first (Tracker sync) and pass `--synced` to `next`.
 
@@ -27,7 +26,7 @@ On the repo store, approval commits (Conventions in `workflow.md`) and `publicat
 
 Publish to a tracker through `write`:
 
-- Write the leaf's file first (`tickets.py pull` if none), then send the `title` and `body` that `tickets.py body [<folder>] <ref>` prints, or `tickets.py body <file>` for a container. The body leaves out the frontmatter, the `# <title>` line and the `## Description` heading, since the tracker shows the title and labels the description, and adds a `covers — <Requirements line>` line to References for each covered requirement. The file keeps its own form.
+- Write the leaf story file first (creating it from the `[[entry]]` if none exists), then publish its `title` and body (or the container body) to the tracker. The body leaves out the frontmatter, the `# <title>` line and the `## Description` heading, since the tracker shows the title and labels the description, and adds a `covers — <Requirements line>` line to References for each covered requirement. The file keeps its own form.
 - Create parents and prerequisites first, adding local prerequisites to the scope. An `after` naming a sibling's id or `<epic id>.<entry id>` is that entry's remote item; `epic-<slug>` is the epic's.
 - A type mapped to `""` is never sent; its children attach to the nearest published ancestor. Say so once.
 - Offer `setup` at first publish, or when the tracker lacks something the maps or `fields` name.
@@ -49,8 +48,8 @@ The plan is `<type>-<slug>-plan.md` beside where the leaf's file is or would be,
 
 The builds write `draft` through `built`, and `bstack-build` writes `blocked` when it halts; an orchestrator may set `done` through `mark`. Sofia sets `done`, `dropped`, or an assignee only when the user says so (a ticket done or dropped, or a person working it by hand).
 
-- **Repo store.** `tickets.py mark [<folder>] <ref> <status> [--assignee <who>] [--blocked <reason>]`, then commit. `mark` writes only the plan; the checks here are yours.
-- **Tracker.** `write` transitions the item to `[tickets.status].<state>`, with `<state>` as `tickets.py status` reports it, never a `status` word, and sets its assignee; then mirror. `mark` refuses a tracker store.
+- **Repo store.** Update the plan frontmatter `status` (and optional `assignee` / `blocked` fields) directly, verify all checks, and commit.
+- **Tracker.** `write` transitions the item to `[tickets.status].<state>`, with the ticket's canonical `<state>` (never a raw plan `status` word), sets its assignee, and mirrors the state back to `tickets.toml`. Never mutate a tracker-backed ticket only in the local plan.
 - **Waiting on a person or an answer** on the repo store: `mark` with the current status (`draft` when none) and `--blocked <reason>`; a `mark` without it clears the block.
 - **A container's** `status` is Sofia's to edit in its file: absent until its first ticket starts, then `in-progress`, then `done` or `dropped` on the user's confirmation; a published one transitions through `write`.
 
@@ -58,18 +57,18 @@ The builds write `draft` through `built`, and `bstack-build` writes `blocked` wh
 
 - Closing every child does not close the parent. For an epic with no `epic-<slug>-retrospective.md` in its folder, offer `bstack-retro` first. Run the closure check in `validate.md` against its requirements and `Done when`; the user confirms completion.
 - Drop only after a `Dropped:` line in the ticket's Notes, or its epic's when it has no file, says why; then set `dropped` per Status, or on a tracker an unpublished entry takes `tracker_status: dropped` through `mirror`. Never delete an entry from an approved `tickets.toml`. With the user, remove or repoint the dropped ticket in each dependent's `after` (`status` lists them under `blocks`). Cancelling a container cancels its descendants once the user confirms.
-- Move an entry with `tickets.py move`; it renumbers the entry, moves its file and plan, rewrites every `after` naming it, and reports what it rewrote. It lands last in the destination's `tickets.toml`; put it in build order by hand. Move its `covers` ids between the two epics with the user if the requirement moves. An epic moves as its whole folder with its `[[epic]]` table. Then run `tickets.py status` on the initiative and clear what it reports.
+- Move an entry by renumbering it in the destination `tickets.toml`, moving its leaf file and plan, rewriting every `after` reference naming it, and reporting every updated link. Place it in build order in the destination `tickets.toml`, move `covers` ids with the user if the requirement moved, and move an epic as its whole folder with its `[[epic]]` table. Re-check the initiative's `tickets.toml` for cycles or broken refs.
 - A done standalone ticket stays in `backlog/` beside its plan.
 
 ## Tracker sync
 
-After every `write`, and after the `query` before a board view, run `tickets.py mirror [<folder>]` with a JSON array on stdin, one object per ticket: `ref` (or its `tracker_id`) plus any of `tracker_id`, `remote`, `tracker_status`, `assignee`, `after`.
+After every tracker `write` or `query` before a board view, sync the observed `tracker_id`, `remote`, `tracker_status`, `assignee`, and `after` fields back into the local `tickets/tickets.toml` mirror.
 
 - `tracker_status` is the state mapped back through `[tickets.status]`: after `write`, the state sent; when two states share a tracker status the query cannot tell apart, the current one if it matches, else the earlier.
 - `after` holds tracker ids as strings; an empty string removes a key's line.
-- A tracker leaf missing from the tree, even one a known ticket's `after` names, comes back under `unmatched`: pipe the item's type, title, a one-sentence description, and its prerequisites as `after` (sibling ids as numbers) as JSON to `tickets.py add <parent folder>`, mirror again with the `ref` it prints, and put the item's body in the pulled file. Adopt an unmatched prerequisite before the items that wait on it.
+- A tracker leaf missing from the tree, even one a known ticket's `after` names, comes back under `unmatched`: add the item (`type`, `title`, one-sentence `description`, and `after` prerequisites) to the parent `tickets/tickets.toml`, mirror its tracker metadata, and write its body into the leaf file. Adopt an unmatched prerequisite before the items that wait on it.
 - Query published containers with their leaves; `mirror` reports them under `containers`, never `unmatched`; tell the user when one's tracker status differs from its file's, and close one only through the closure check.
-- A tracker body that differs from what `tickets.py body` prints for the ticket: show both and ask.
+- A tracker body that differs from the local ticket file body: show both and ask.
 - Move a ticket the tracker shows under another parent per Close, drop, move, then mirror again.
 - A failed store call: tell the user what blocks it, confirm the setup, and ask them to authenticate if that is the cause. An empty verb field you cannot infer: ask, and offer to record it per `store-setup.md`.
 

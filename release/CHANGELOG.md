@@ -1,5 +1,14 @@
 # Bstack 변경 기록
 
+## 0.0.6
+
+- **호스트 중립성 및 미존재 스크립트·명령 누수 전수 정제** (Core·Full 양쪽 0 leaks 달성):
+  - `bstack-verify`: Cursor 전용 `.cursor/skills/verify-<app>/` 하드코딩을 활성 호스트 스킬 루트(`<host-skills-dir>/verify-<app>/`)로, 미존재 `references/feature-map-example/`·`/maintain-verification-skill`을 본문 4개 H2 구조 및 `bstack-verify` 자체 유지보수 패스로 정리했습니다.
+  - `bstack-reflect` · `poteto-mode.md` · `authoring-a-skill.md` · `bstack-how` · `bstack-swarm`: Cursor 전용 경로·`subagent_type: "poteto-agent"`/`generalPurpose`·`environment: "cloud"`·`cloud_base_branch`를 호스트 중립 `delegation.md` 기반 위임 표현으로 통일했습니다.
+  - `bstack-formal` · `worktree-cleanup.md`: Bstack에 없는 `/statechart`·`/maintain-formal-verification-skill`·`scripts/worktree-audit.sh` 참조를 `bstack-formal` 자체 재검증 및 표준 `git worktree list --porcelain` 절차로 대체했습니다.
+  - BMAD 업스트림 스크립트 잔재 전수 제거: `agents/product-owner.md`, `workflows/bmad/{board,slice,spec}.md`, `bstack-{architecture,brief,discover,prd,ux,forge-idea,code-review,qa,retro}`에서 미설치 스크립트(`tickets.py`, `progress.py`, `spec_lint.py`, `resolve_*.py`) 참조를 모두 직접 파일·TOML·마커 점검 지침으로 정리했습니다.
+  - `references/host-adapters.md`에 `0.0.5` 기준 구성(`Skill 31/40개`, `bstack-matt` 포함 에이전트 7개)을 반영했습니다. [Core ZIP](bstack-core-0.0.6.zip) · [Full ZIP](bstack-full-0.0.6.zip) · [npm 설치용 tarball](bstack-cli-0.0.6.tgz)
+
 ## 0.0.5
 
 - Brownfield(기존 코드베이스) 의사결정 탐색 전담 페르소나 **Matt (`agents/matt.md`, Brownfield Navigator)**와 `mattpocock/skills`(`6634aff3416b6cd9cc6ac825ab68349096ff35eb`, MIT) 기반 스킬 2종을 추가했습니다.

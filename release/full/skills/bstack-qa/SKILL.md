@@ -34,7 +34,7 @@ description: "Add API or E2E automated tests for behavior already working. Not f
 
 #### Conventions
 
-- Run `tickets.py` as inspect `tickets/tickets.toml`, container markdown files, and `<type>-<slug>-plan.md` directly. A non-zero exit prints an error that names what is missing; show it and work without the tree.
+- Inspect `tickets/tickets.toml`, container markdown files, and `<type>-<slug>-plan.md` directly. If the ticket tree is missing or incomplete, report what is missing and work without the tree.
 
 #### On activation
 
@@ -56,14 +56,14 @@ _None._
 
 Find the feature to cover. Check in this order and stop at the first that identifies it:
 
-- **Request or recent conversation.** The triggering prompt and the conversation before it name the feature, flow, directory, or ticket; act on them, and do not start from a blank slate. A ticket is a ref such as `1.2`, a ticket file, or words the user offers as a ticket's title: run `tickets.py find <ref>`, passing a ticket file's folder before its file name.
-- **The ticket tree.** Run `tickets.py status`. On a non-zero exit, continue. Otherwise offer the `tickets` rows whose `state` is `review`, `<ref>` and `<title>` each, plus a choice of another target, and HALT for the user's pick. With none, or another target chosen, continue. For a picked ticket, run `tickets.py find <ref>`.
+- **Request or recent conversation.** The triggering prompt and the conversation before it name the feature, flow, directory, or ticket; act on them, and do not start from a blank slate. A ticket is a ref such as `1.2`, a ticket file, or words the user offers as a ticket's title: locate the matching `[[entry]]` or ticket file directly in `tickets/tickets.toml` and the owning folder.
+- **The ticket tree.** Inspect `tickets/tickets.toml` and container files directly. If no ticket tree exists, continue. Otherwise offer the ticket entries whose `state` is `review` (`<ref>` and `<title>` each), plus a choice of another target, and HALT for the user's pick. With none, or another target chosen, continue. For a picked ticket, read its owning entry and files directly.
 - **Current git state.** If HEAD is not on the default branch, confirm that the feature is what this branch changed against the default branch. HALT for the answer.
 - **Ask.** HALT and ask the user what to cover, offering to list the features with no end-to-end coverage, ordered by how much a regression would hurt.
 
 Then list the scenarios the tests must cover before touching the harness. For a ticket, read the epic file, and the story file when there is one, first and in full and trust them. Derive scenarios from their Requirements, Invariants & Boundaries, OKR measurement checks, and Verification (or legacy Acceptance Criteria and Given/When/Then criteria on older stories), find's `description`, `verify`, `covers`, `invariants`, and `okrs`, and the plan's I/O & Edge-Case Matrix when the plan exists.
 
-Open a companion only where the ticket points at it. Never write to a ticket file, and never run `tickets.py pull` or `tickets.py mark`. Outside the ticket tree, read the code behind the feature and list the user-visible scenarios: the main path and the failures a user can actually reach.
+Open a companion only where the ticket points at it. Never write to a ticket file, pull a new leaf file, or mutate ticket status. Outside the ticket tree, read the code behind the feature and list the user-visible scenarios: the main path and the failures a user can actually reach.
 
 Each scenario is one sentence a product person would recognize: who does what, and what they see, tagged with its verbatim traced ID (`REQ`, `INV`, `OKR`, or legacy `R<n>` / `FR`) when derived from a ticket. Mark the scenarios an existing test already covers. Present the list and HALT for the user's confirmation before writing tests.
 

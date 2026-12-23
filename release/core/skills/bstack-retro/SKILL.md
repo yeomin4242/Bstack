@@ -80,7 +80,7 @@ Activation is complete after all activation steps have run.
 | previous retro (optional) | `<folder name>-retrospective.md` in the previous epic's folder: run `status` with no folder for the `epics` order; the previous epic's folder is the sibling folder of that name | check whether last epic's actions landed |
 | session logs (optional) | conversation/session records for the epic's tickets | process lessons; record the gap when absent |
 
-The epic is a folder in the ticket tree, named `epic-<slug>`; the retrospective is `epic-<slug>-retrospective.md` in it — the folder's name plus `-retrospective.md`. Run `tickets.py` as inspect `tickets/tickets.toml`, container markdown files, and `<type>-<slug>-plan.md` directly; a non-zero exit prints an error — show it and stop. A ticket is finished when its `status` is `built` or its `state` is `done` or `dropped`; unfinished is everything else. An epic with no `tickets` rows has nothing to retro: leave it out of the offer, and when it is named, say so and stop. Resolve the reference:
+The epic is a folder in the ticket tree, named `epic-<slug>`; the retrospective is `epic-<slug>-retrospective.md` in it — the folder's name plus `-retrospective.md`. Inspect `tickets/tickets.toml`, container markdown files, and `<type>-<slug>-plan.md` directly; if the epic folder or `tickets.toml` is missing, report what is missing and stop. A ticket is finished when its `status` is `built` or its `state` is `done` or `dropped`; unfinished is everything else. An epic with no `tickets` rows has nothing to retro: leave it out of the offer, and when it is named, say so and stop. Resolve the reference:
 
 - **Folder given**: run `status <folder>`.
 - **Id or slug given** (including `-H <id|slug>`): run `status` with no folder and match the argument against `epics` by `id` or `slug`. No match: list the epics and ask which; headless, stop and report. The folder is the parent of `epic_file` from `find <ref>`, `ref` taken from the first `tickets` row whose `epic` is the slug. Then run `status <folder>`.
@@ -128,7 +128,7 @@ Skip by default; never runs headless. When the user asks to "discuss it as a tea
 
 ##### Phase 5 — Finalize
 
-Finalize the retrospective document and stop. Read fully and follow `references/retro-document.md` for the document's location, frontmatter, and sections, and the terminal instruction that ends the run. Besides the decision records the user approved, the document is the run's only write: no status change, no `tickets.py mark`, and no edit to the epic file, any plan, or any story file. Closing the epic is Sofia's (`bstack-product-owner` (`bstack-tickets`)), confirmed by the user.
+Finalize the retrospective document and stop. Read fully and follow `references/retro-document.md` for the document's location, frontmatter, and sections, and the terminal instruction that ends the run. Besides the decision records the user approved, the document is the run's only write: no status change, no ticket status mutation, and no edit to the epic file, any plan, or any story file. Closing the epic is Sofia's (`bstack-product-owner` (`bstack-tickets`)), confirmed by the user.
 
 ### Bstack host & boundary notes
 

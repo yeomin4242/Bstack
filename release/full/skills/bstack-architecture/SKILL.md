@@ -60,7 +60,7 @@ Read every supplied input in full before asking questions; delegate long backgro
 
 **Mode.** Start in `{workflow.mode}` when set, else the merged template's `mode`, else `freeform` — honoring user or caller requests unless `order: fixed` applies. Templates with `order: fixed` refuse `freeform`, run `step-by-step`, and keep facilitation order in `fast`; users change sticky defaults via `bstack-customize` (`mode`).
 
-Users may switch between allowed modes (`freeform`, `fast`, `step-by-step`) or ask to finish anytime mid-run. Shift into `fast` immediately on urgency cues ("keep it quick", "let's move fast", "just show me something"). When told to finish or wrap up, fill remaining open sections from what was already shared (tagging guesses `[ASSUMPTION: ...]` and listing unresolved gaps as open questions), check completeness via `progress.py`, and run `references/finalize.md` to produce the final document, companions, and artifacts — surfacing only the three lowest-confidence calls in chat per Finalize step 7 instead of walking every tag.
+Users may switch between allowed modes (`freeform`, `fast`, `step-by-step`) or ask to finish anytime mid-run. Shift into `fast` immediately on urgency cues ("keep it quick", "let's move fast", "just show me something"). When told to finish or wrap up, fill remaining open sections from what was already shared (tagging guesses `[ASSUMPTION: ...]` and listing unresolved gaps as open questions), verify zero `<!-- open -->` markers remain in `{doc}`, and run the Finalize steps below to produce the final document, companions, and artifacts — surfacing only the three lowest-confidence calls in chat per Finalize step 7 instead of walking every tag.
 
 - **Freeform:** hold the template's sections and `done when` criteria as a mental checklist and output shape, following the user's thread naturally with at most 2–3 focused questions per turn or concrete options to react to. Update `{doc}` and `companions:` quietly without per-section approval gates, briefly playing back major load-bearing decisions in 2–3 lines as they settle so the final document never surprises the user, and steer gently back only to remaining open gaps.
 - **Step-by-step:** work one section at a time in facilitation order; show dump content, close gaps to `done when`, confirm text, remove `<!-- open -->`, and advance. Settle out inapplicable sections silently in the document.
@@ -78,7 +78,7 @@ Group related questions cleanly, and close each section only when `done when` ho
 
 Before every message that asks the user something or closes a section in `step-by-step` (unless headless), run count open `<!-- open -->` section markers in `{doc}` directly and open with `Title · Opening` before section 1 or `Title · Section (X of Y)` afterward after any caller icon. Never compute counts from memory; when reader headings caused `missing`/`extra` mismatches, count the document's open markers directly.
 
-In `freeform` and `fast`, skip visible progress counters (`Section X of Y` or open-section counts) in chat and run `progress.py` silently before Finalize as an internal completeness gate. Check `companions` if reported; the moment `progress.py` emits `next_phase: "finalize"` — or, on `missing`/`extra` reader-heading fallback, once zero `<!-- open -->` markers remain in `{doc}` — load `references/finalize.md` and execute `required_sequence` in order.
+In `freeform` and `fast`, skip visible progress counters (`Section X of Y` or open-section counts) in chat and check `{doc}` silently before Finalize as an internal completeness gate. Check `companions` if present; once zero `<!-- open -->` markers remain in `{doc}`, execute the Finalize sequence below in order.
 
 #### Writing and visuals
 
@@ -98,7 +98,7 @@ When the caller's `voice_guide` (else `{workflow.voice_guide}`) is set (expandin
 
 #### Review, Finalize, and Close
 
-Load this reference when `progress.py` emits `next_phase: "finalize"`, or when Update/Validate reaches Review and Finalize. Keep conventions local: `{project-root}` holds `_bmad/`, `{skill-root}` is Bstack facilitation, `{run}` holds `{doc}` and companions, and `{scratch}` is the temp directory from `{doc}`'s absolute path hash.
+Run this Finalize sequence once zero `<!-- open -->` markers remain in `{doc}`, or when Update/Validate reaches Review and Finalize. Keep conventions local: `{project-root}` holds `.bstack/`, `{skill-root}` is Bstack facilitation, `{run}` holds `{doc}` and companions, and `{scratch}` is the temp directory from `{doc}`'s absolute path hash.
 
 ##### Depth tiers
 
