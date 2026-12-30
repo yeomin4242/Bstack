@@ -1,0 +1,235 @@
+{
+  "schema": 1,
+  "bstack_version": "0.1.0",
+  "description": "24-skill trigger accuracy and routing collision matrix for Bstack v0.1.0 (Core 18 + Full 6).",
+  "queries": [
+    {
+      "id": "T01",
+      "query": "Write a Plan-only implementation plan for approved ticket epic-auth/entry-2 and stop after saving it.",
+      "expect": "bstack",
+      "also_ok": []
+    },
+    {
+      "id": "T02",
+      "query": "Set up Bstack project context (AGENTS.md) and configure our custom team rules in .bstack/custom/.",
+      "expect": "bstack",
+      "also_ok": []
+    },
+    {
+      "id": "T03",
+      "query": "I want to store only diffs of state and merge concurrent edits without losing data — teach me the exact expert terminology and rewrite my description.",
+      "expect": "bstack-reframe",
+      "also_ok": []
+    },
+    {
+      "id": "T04",
+      "query": "내가 대충 설명한 요구사항을 정확한 CS/도메인 전문 용어로 번역해서 프롬프트를 다시 써줘.",
+      "expect": "bstack-reframe",
+      "also_ok": []
+    },
+    {
+      "id": "T05",
+      "query": "Brainstorm unconventional onboarding angles for our developer CLI — push past the obvious first 20 ideas.",
+      "expect": "bstack-brainstorm",
+      "also_ok": []
+    },
+    {
+      "id": "T06",
+      "query": "Pressure-test and attack the weakest assumptions in this early product idea before I write a brief.",
+      "expect": "bstack-brainstorm",
+      "also_ok": []
+    },
+    {
+      "id": "T07",
+      "query": "Investigate why discounts are calculated in three places across our codebase and pricing policy PDF with revision citations.",
+      "expect": "bstack-research",
+      "also_ok": ["bstack-explore"]
+    },
+    {
+      "id": "T08",
+      "query": "Distill these three customer interview transcripts and long Slack threads into one concise source-referenced decision note.",
+      "expect": "bstack-research",
+      "also_ok": []
+    },
+    {
+      "id": "T09",
+      "query": "Run a PRFAQ gauntlet (Press Release, Customer FAQ, Internal FAQ, Verdict) to stress-test whether this product should exist.",
+      "expect": "bstack-brief",
+      "also_ok": []
+    },
+    {
+      "id": "T10",
+      "query": "Turn our discovery notes into a concise Product Brief before we decide on a PRD.",
+      "expect": "bstack-brief",
+      "also_ok": []
+    },
+    {
+      "id": "T11",
+      "query": "Draft an Initiative PRD with a Capabilities Matrix (CAP-N) mapping capabilities to candidate epics and OKRs.",
+      "expect": "bstack-prd",
+      "also_ok": []
+    },
+    {
+      "id": "T12",
+      "query": "Here are 3 UI screenshots I like and 1 I hate — distill DESIGN.md tokens, anti-slop rules, and EXPERIENCE.md empty/loading/error states.",
+      "expect": "bstack-ux",
+      "also_ok": []
+    },
+    {
+      "id": "T13",
+      "query": "Define the system-wide Architecture Spine and ADR for splitting our billing worker from the monolith with a rollback plan.",
+      "expect": "bstack-architecture",
+      "also_ok": []
+    },
+    {
+      "id": "T14",
+      "query": "Interview me in frontier rounds to settle the ambiguous Brownfield decisions in our legacy checkout flow without editing code.",
+      "expect": "bstack-grill",
+      "also_ok": []
+    },
+    {
+      "id": "T15",
+      "query": "This multi-session monolith migration is full of fog — chart a local Wayfinder Decision Map (map.md) of one-way-door decisions.",
+      "expect": "bstack-grill",
+      "also_ok": []
+    },
+    {
+      "id": "T16",
+      "query": "Refine Epic 2 with EARS requirements and slice it into buildable Stories with non-overlapping parallel groups.",
+      "expect": "bstack-tickets",
+      "also_ok": []
+    },
+    {
+      "id": "T17",
+      "query": "Check ticket board status, reconcile deferred-work.md, and run an evidence-backed retrospective before closing Epic 1.",
+      "expect": "bstack-tickets",
+      "also_ok": []
+    },
+    {
+      "id": "T18",
+      "query": "Trace how the OAuth token refresh retry loop currently works in this repo (read-only).",
+      "expect": "bstack-explore",
+      "also_ok": []
+    },
+    {
+      "id": "T19",
+      "query": "Check git history for why this retry cap was set to 3 and map the blast radius if we change its return signature.",
+      "expect": "bstack-explore",
+      "also_ok": ["bstack-research"]
+    },
+    {
+      "id": "T20",
+      "query": "Walk me step-by-step through the changed modules in this branch so I can review them cleanly.",
+      "expect": "bstack-explore",
+      "also_ok": []
+    },
+    {
+      "id": "T21",
+      "query": "Design the TypeScript types, function signatures, and module boundaries for our new rate-limiter middleware before coding.",
+      "expect": "bstack-code-design",
+      "also_ok": []
+    },
+    {
+      "id": "T22",
+      "query": "Implement the saved Story Plan at _bstack-output/initiative-auth/tickets/epic-login/story-1-plan.md and record AC proof in *-result.md.",
+      "expect": "bstack-build",
+      "also_ok": []
+    },
+    {
+      "id": "T23",
+      "query": "Add deterministic black-box E2E and API regression tests for the checkout flow without altering production code (TEST-only).",
+      "expect": "bstack-build",
+      "also_ok": ["bstack-verify"]
+    },
+    {
+      "id": "T24",
+      "query": "Simplify my working diff to remove dead helpers without changing external behavior or weakening tests.",
+      "expect": "bstack-build",
+      "also_ok": []
+    },
+    {
+      "id": "T25",
+      "query": "Review PR #42 at medium effort using a temporary worktree, trace N+2 callers/callees, and show findings before posting anything.",
+      "expect": "bstack-code-review",
+      "also_ok": []
+    },
+    {
+      "id": "T26",
+      "query": "Review our draft PRD and Architecture doc for contradictions and missing invariants without silently editing them.",
+      "expect": "bstack-code-review",
+      "also_ok": []
+    },
+    {
+      "id": "T27",
+      "query": "Build a repeatable verification harness to exercise our live CLI and HTTP API endpoints end-to-end.",
+      "expect": "bstack-verify",
+      "also_ok": []
+    },
+    {
+      "id": "T28",
+      "query": "Check CI failures and review comments on open PR #88 and triage bot findings without merging.",
+      "expect": "bstack-babysit",
+      "also_ok": []
+    },
+    {
+      "id": "T29",
+      "query": "I authorize merging PR #88 once independent verification, checks, and exact head SHA are confirmed.",
+      "expect": "bstack-ship",
+      "also_ok": []
+    },
+    {
+      "id": "T30",
+      "query": "Agents keep forgetting to await our transaction helper — encode a lint/type guardrail in the repo so CI blocks it automatically.",
+      "expect": "bstack-correct",
+      "also_ok": []
+    },
+    {
+      "id": "T31",
+      "query": "Reflect on the friction we saw in this session and propose targeted improvements to our Bstack skill instructions.",
+      "expect": "bstack-correct",
+      "also_ok": []
+    },
+    {
+      "id": "T32",
+      "query": "Run a multi-persona roundtable comparing Option A (event bus) vs Option B (direct RPC) across PM, Architect, UX, and PO lenses.",
+      "expect": "bstack-party",
+      "also_ok": []
+    },
+    {
+      "id": "T33",
+      "query": "Attack this lock-free queue patch with reproducible falsifying probes to prove whether a race can corrupt state.",
+      "expect": "bstack-interrogate",
+      "also_ok": []
+    },
+    {
+      "id": "T34",
+      "query": "Run two isolated competing cache implementations head-to-head in an Arena and compare measured behavior.",
+      "expect": "bstack-arena",
+      "also_ok": []
+    },
+    {
+      "id": "T35",
+      "query": "Fan out independent parallel workers across 4 isolated modules to audit error handling and aggregate the findings.",
+      "expect": "bstack-swarm",
+      "also_ok": []
+    },
+    {
+      "id": "T36",
+      "query": "Model-check our distributed leader-election invariants with TLA+ and check for shortest counterexample traces.",
+      "expect": "bstack-formal",
+      "also_ok": []
+    },
+    {
+      "id": "T37",
+      "query": "Benchmark our revised skill description against the previous version blind and calibrate the grader with human PASS/MID/FAIL labels.",
+      "expect": "bstack-eval",
+      "also_ok": []
+    },
+    {
+      "id": "T38",
+      "query": "What is the current date and time in UTC?",
+      "expect": null,
+      "also_ok": []
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   linkSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync,
@@ -12,10 +13,10 @@ import { InstallCancelled, askPath, pick, showChoice, showIntro, showSummary } f
 
 const packageFile = new URL('../package.json', import.meta.url);
 const { version } = JSON.parse(readFileSync(packageFile));
-const variants = { core: 31, full: 40 };
+const variants = { core: 18, full: 24 };
 const variantDetails = {
-  core: 'Brownfield grilling, research, PRD, UX, architecture, tickets, build, QA and shipping.',
-  full: 'Adds Wayfinder, Arena, Swarm, Formal, Reflect, Party, Shard, Eval and Customize.',
+  core: 'Reframe, research/distill, planning, Brownfield grill/wayfinder, Sofia tickets, explore, build/TEST, v7.3 review, babysit, ship and correct.',
+  full: 'Adds Party, Interrogate, Arena, Swarm, Formal verification and v7.3 human-calibrated Eval.',
 };
 const sharedSkillsPath = '.agents/skills';
 const platforms = {
@@ -142,16 +143,105 @@ function outputFolderValue(value) {
   return value.trim();
 }
 
-function readConfig(root) {
+function resolveWorktreeMainRoot(root) {
+  const gitMarker = stat(join(root, '.git'));
+  if (!gitMarker || !gitMarker.isFile()) return undefined;
+  const content = readFileSync(join(root, '.git'), 'utf8').trim();
+  const match = content.match(/^gitdir:\s*(.+)$/m);
+  if (!match) return undefined;
+  const gitDir = resolve(root, match[1].trim());
+  const commonFile = stat(join(gitDir, 'commondir'));
+  if (!commonFile || !commonFile.isFile()) return undefined;
+  const commonRel = readFileSync(join(gitDir, 'commondir'), 'utf8').trim();
+  const commonGitDir = resolve(gitDir, commonRel);
+  const mainRoot = dirname(commonGitDir);
+  if (mainRoot === root) return undefined;
+  const mainInfo = stat(mainRoot);
+  return mainInfo?.isDirectory() ? realpathSync(mainRoot) : undefined;
+}
+
+function resolveGitWorkspacePointer(root) {
+  try {
+    const raw = execFileSync('git', ['config', '--get', 'bstack.workspace'], {
+      cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    if (!raw) return undefined;
+    const candidate = resolve(root, raw);
+    const info = stat(candidate);
+    if (!info?.isDirectory()) return undefined;
+    const resolved = realpathSync(candidate);
+    return resolved === root ? undefined : resolved;
+  } catch {
+    return undefined;
+  }
+}
+
+function resolveAncestorConfigRoot(root, skipRoots = new Set()) {
+  const home = realpathSync(homedir());
+  let dir = dirname(root);
+  while (dir && dir !== dirname(dir)) {
+    const normalized = stat(dir)?.isDirectory() ? realpathSync(dir) : undefined;
+    if (!normalized || normalized === home) break;
+    if (!skipRoots.has(normalized) && readProjectFile(normalized, configPath)) {
+      return normalized;
+    }
+    dir = dirname(normalized);
+  }
+  return undefined;
+}
+
+function listCustomOverrides(root) {
+  const customDir = join(root, '.bstack/custom');
+  const info = stat(customDir);
+  if (!info?.isDirectory()) return [];
+  const entries = readdirSync(customDir, { recursive: true, withFileTypes: true });
+  return entries
+    .filter(e => e.isFile() && !e.name.startsWith('.'))
+    .map(e => relative(customDir, join(e.parentPath, e.name)).split(sep).join('/'))
+    .sort();
+}
+
+function readConfig(root, options = {}) {
+  const { allowWorktreeInherit = true } = options;
   const raw = readProjectFile(root, configPath);
-  const data = raw ? JSON.parse(raw) : {};
-  if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error(`Invalid object in ${configPath}.`);
-  const outputFolder = Object.hasOwn(data, 'output_folder') ? outputFolderValue(data.output_folder) : defaultOutputFolder;
-  return { raw, data, outputFolder };
+  if (raw) {
+    const data = JSON.parse(raw);
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error(`Invalid object in ${configPath}.`);
+    const outputFolder = Object.hasOwn(data, 'output_folder') ? outputFolderValue(data.output_folder) : defaultOutputFolder;
+    return { raw, data, outputFolder, inheritedFrom: undefined, inheritKind: undefined };
+  }
+  if (allowWorktreeInherit) {
+    const checked = new Set([root]);
+    const mainRoot = resolveWorktreeMainRoot(root);
+    if (mainRoot) {
+      checked.add(mainRoot);
+      const inherited = readConfig(mainRoot, { allowWorktreeInherit: false });
+      if (inherited.raw) {
+        return { raw: undefined, data: {}, outputFolder: inherited.outputFolder, inheritedFrom: mainRoot, inheritKind: 'worktree' };
+      }
+    }
+    const workspaceRoot = resolveGitWorkspacePointer(root);
+    if (workspaceRoot && !checked.has(workspaceRoot)) {
+      checked.add(workspaceRoot);
+      const inherited = readConfig(workspaceRoot, { allowWorktreeInherit: false });
+      if (inherited.raw) {
+        return { raw: undefined, data: {}, outputFolder: inherited.outputFolder, inheritedFrom: workspaceRoot, inheritKind: 'workspace' };
+      }
+    }
+    const ancestorRoot = resolveAncestorConfigRoot(root, checked);
+    if (ancestorRoot) {
+      const inherited = readConfig(ancestorRoot, { allowWorktreeInherit: false });
+      if (inherited.raw) {
+        return { raw: undefined, data: {}, outputFolder: inherited.outputFolder, inheritedFrom: ancestorRoot, inheritKind: 'ancestor' };
+      }
+    }
+  }
+  return { raw: undefined, data: {}, outputFolder: defaultOutputFolder, inheritedFrom: undefined, inheritKind: undefined };
 }
 
 function configChanges(config, outputFolder) {
-  if (config.data.output_folder === outputFolder) return [];
+  if (config.raw && config.data.output_folder === outputFolder) return [];
+  if (!config.raw && config.inheritedFrom && config.outputFolder === outputFolder) return [];
   return [{ path: configPath, old: config.raw, next: json({ ...config.data, output_folder: outputFolder }) }];
 }
 
@@ -244,9 +334,9 @@ function bundle(variant, tools, options = {}) {
               ? `Use the project-local ${payloadPath}/agents/${name}.md if present. Otherwise read your global role profile at ${absPayloadPrefix}agents/${name}.md.`
               : `Read ${payloadPath}/agents/${name}.md in the project root for your full BMAD persona, principles, and Bstack role rules.`,
             name === 'poteto'
-              ? 'Follow engineering/worker.md and engineering/poteto-mode.md. Complete the assigned Plan step within writable paths and return verification evidence.'
+              ? 'For Build steps, follow engineering/worker.md and engineering/poteto-mode.md within writable paths and return verification evidence. For a read-only Party brief (Writable: none), evaluate every numbered Candidate Option (Support/Concern/Reject) through implementation reality, the 24 engineering principles, and verification risk with zero file writes.'
               : name === 'matt'
-                ? 'Follow agents/matt.md for Brownfield decision grilling and Wayfinder decision mapping. Look up codebase facts read-only, never self-answer user decisions, and never edit product code or Sofia tickets.toml.'
+                ? 'Follow agents/matt.md for Brownfield decision grilling, Wayfinder decision mapping, and Brownfield Party debates. Look up codebase facts read-only, never self-answer user decisions, and never edit product code or Sofia tickets.toml. For a read-only Party brief, evaluate every numbered Candidate Option (Support/Concern/Reject + legacy/one-way-door risks) with zero file writes.'
                 : 'Complete the assigned scope and return the evidence to the calling session.\nFor a read-only Party brief, stay in character, evaluate every numbered Candidate Option (Support/Concern/Reject + trade-offs + preferred option or holdout), and make zero file writes or external actions.',
             '"""',
             '',
@@ -379,6 +469,8 @@ async function install(root, values, saved, config, global = false) {
       })];
     if (interactive && changes.length) console.log(global ? '\nApplying global setup...' : '\nApplying project setup...');
     commit(root, lock, changes);
+    const removedPaths = changes.filter(c => !c.next).map(c => c.path);
+    if (removedPaths.length) pruneEmptyDirs(root, removedPaths);
     const labels = platformLabels(settings.tools);
     const targetArg = global ? ' --global' : (values.directory === undefined ? '' : ` --directory ${shellPath(root)}`);
     if (interactive) {
@@ -457,7 +549,8 @@ function status(root, saved, global = false) {
   if (!saved.raw) throw new Error(`Bstack is not installed in ${root}.`);
   console.log(`Bstack ${saved.version} ${saved.variant} (${variants[saved.variant]} skills)${global ? ' [global]' : ''} — ${saved.tools.join(', ')}`);
   console.log(root);
-  console.log(`Output folder: ${readConfig(root).outputFolder}`);
+  const cfg = readConfig(root, { allowWorktreeInherit: !global });
+  console.log(`Output folder: ${cfg.outputFolder}${cfg.inheritedFrom ? ` (inherited from ${cfg.inheritedFrom})` : ''}`);
 
   const expectedAgents = [...bundle(saved.variant, saved.tools, { global, root })].filter(([path]) => nativeAgentPath.test(path));
   const missingAgents = [];
@@ -479,6 +572,11 @@ function status(root, saved, global = false) {
   if (problems.length) throw new Error(problems.join('\n'));
 
   console.log(`${Object.keys(saved.files).length} managed files verified, including ${expectedAgents.length} native agent definitions.`);
+  const localCustom = listCustomOverrides(root);
+  const inheritedCustom = cfg.inheritedFrom ? listCustomOverrides(cfg.inheritedFrom) : [];
+  if (localCustom.length || inheritedCustom.length) {
+    console.log(`Custom overrides: ${localCustom.length} local${inheritedCustom.length ? `, ${inheritedCustom.length} inherited from ${cfg.inheritedFrom}` : ''} (.bstack/custom/, preserved across updates).`);
+  }
 }
 
 async function main() {
@@ -517,16 +615,17 @@ async function main() {
   if (action === 'config') {
     const value = values['output-folder'];
     if (value === undefined) {
-      console.log(`Output folder: ${readConfig(root).outputFolder}`);
+      const cfg = readConfig(root, { allowWorktreeInherit: !global });
+      console.log(`Output folder: ${cfg.outputFolder}${cfg.inheritedFrom ? ` (inherited from ${cfg.inheritedFrom})` : ''}`);
     } else {
       const output = outputFolderValue(value);
-      withProjectLock(root, lock => commit(root, lock, configChanges(readConfig(root), output)));
+      withProjectLock(root, lock => commit(root, lock, configChanges(readConfig(root, { allowWorktreeInherit: false }), output)));
       console.log(`Output folder: ${output}`);
     }
     return;
   }
   const saved = readState(root);
-  if (action === 'install') return install(root, values, saved, readConfig(root), global);
+  if (action === 'install') return install(root, values, saved, readConfig(root, { allowWorktreeInherit: !global }), global);
   if (action === 'uninstall') return uninstall(root, values, saved, global);
   status(root, saved, global);
 }
