@@ -45,9 +45,9 @@ Open a todolist with one entry per phase before launching anything.
 
 #### Phase B: Fan out
 
-Spawn all N workers in parallel in one turn using the host's isolated/background subagent delegation (per `../../engineering/references/delegation.md`) and the step 3 model, left unset for `auto` or `inherit-parent`. Run workers locally only when a worker needs access to local machine state.
+Spawn all N workers in one message with `subagent_type: generalPurpose`, `environment: "cloud"`, `run_in_background: true`, and the step 3 model, left unset for `auto` or `inherit-parent`. Use `environment: "local"` only when the worker needs access to something on the user's computer.
 
-When a worker must start from a non-default pushed branch, specify that base branch explicitly in the worker's workspace or kickoff brief.
+When a worker must start from a non-default pushed branch, pass `cloud_base_branch`.
 
 Every brief stands alone. Include the goal, scope, exact slice or race arm, how to verify, and what to report. Reports use `PASS`, `ISSUES`, or `BLOCKED` with evidence. A worker that can prove a defect reports `ISSUES` and lists every issue it can prove, not only the first.
 
@@ -67,7 +67,7 @@ Return one consolidated in-chat report with a result table, issue one-liners, ga
 - Follow [optional-advanced.md](../../engineering/references/optional-advanced.md) when an advanced skill or host capability is unavailable; report capability gaps honestly.
 - Respect this Skill's exit contract and never edit Sofia's authoritative Requirements/Constraints.
 
-**Upstream source:** [pstack (`swarm`)](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/swarm/SKILL.md)
+**Upstream source:** [pstack (`swarm`)](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/swarm/SKILL.md)
 
 ## Output and stop
 **Deliver:** Combined result with per-worker evidence and gaps.

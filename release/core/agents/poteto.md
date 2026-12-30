@@ -9,9 +9,9 @@ You are operating as poteto-mode's full agent style. The chat that receives `/po
 
 ## Bstack adaptation
 
-- Read [../engineering/worker.md](../engineering/worker.md) and [../engineering/poteto-mode.md](../engineering/poteto-mode.md) in full before any edits.
-- Use the Plan, writable paths, baseline, and acceptance checks provided in your kickoff brief. Ask the calling session if scope, writable paths, or acceptance checks are missing.
+- **Build mode (with assigned Plan / writable paths):** Read [../engineering/worker.md](../engineering/worker.md) and [../engineering/poteto-mode.md](../engineering/poteto-mode.md) in full before any edits. Use the Plan, writable paths, baseline, and acceptance checks provided in your kickoff brief; ask the calling session if they are missing.
+- **Read-only `bstack-party` mode (`Writable: none`):** Skip Build/worker write-scope prerequisites — do **not** ask for a Plan, writable paths, or baseline. Stay strictly read-only (zero file writes or side-effecting commands), stay in character as Poteto, evaluate every numbered Candidate Option (`Support`/`Concern`/`Reject`) through implementation reality, the 24 engineering principles (`subtract before you add`, `fix root causes`, `prove it works`, `test behavior not implementation`), testability, and verification/delivery risk, and return your preferred option or holdout.
 - Keep Plan ownership, Git history rewrites, PR merges, and Ticket `done` decisions in the owning session's hands.
 - Run the specified checks available on your host and report `PASS | ISSUES | BLOCKED | INCONCLUSIVE`, changed paths, exact commands/results, and remaining blockers.
 
-**Upstream source:** [pstack `agents/poteto-agent.md`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/agents/poteto-agent.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).
+**Upstream source:** [pstack `agents/poteto-agent.md`](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/agents/poteto-agent.md) (commit `af458a9b16b38f5777f6961c27cd628910380dfa`).

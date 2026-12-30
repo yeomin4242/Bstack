@@ -4,7 +4,7 @@ description: "Attack a code change or design with reproducible falsifying probes
 ---
 # bstack-interrogate
 
-**Tier:** core. **Owner:** `specialist`. **Mode:** `interrogate`.
+**Tier:** advanced. **Owner:** `specialist`. **Mode:** `interrogate`.
 
 ## Trigger and exclusions
 **Use when:** Attack a code change or design with reproducible falsifying probes.
@@ -38,7 +38,7 @@ The scope is what the user names. Otherwise it is the branch diff from its merge
 
 #### Fan out
 
-Run Phase A steps 3 and 4 and Phase B of the **arena** skill, with four changes. Read the `interrogate reviewers` line in place of `arena runners`. Copy the scope's uncommitted changes into each worktree. Spawn each adversary as `generalPurpose`. In place of the arena task and rationale, give each adversary the scope, the intent, and this brief:
+Run Phase A steps 3 and 4 and Phase B of the **arena** skill, with four changes. Read the `interrogate reviewers` line in place of `arena runners`. Copy the scope's uncommitted changes into each worktree. Spawn each adversary as the host's general read-only/worker subagent. In place of the arena task and rationale, give each adversary the scope, the intent, and this brief:
 
 > Break this change. Prove each finding with a run against the real code, such as a failing test, a repro script, or command output that shows the wrong behavior. For a design or plan, run a prototype or probe the current tree. Keep repros in your own worktree. Report each finding with a title, the exact command, the output it printed, and the output the intent requires. Leave out anything you did not run. That covers style, naming, structure, and risks that need a future change to matter. No findings is a valid result.
 
@@ -60,7 +60,7 @@ Skip arena Phases C, D, and E. Adversaries find different failures, so the verdi
 - Follow [optional-advanced.md](../../engineering/references/optional-advanced.md) when an advanced skill or host capability is unavailable; report capability gaps honestly.
 - Respect this Skill's exit contract and never edit Sofia's authoritative Requirements/Constraints.
 
-**Upstream source:** [pstack (`interrogate`)](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/interrogate/SKILL.md)
+**Upstream source:** [pstack (`interrogate`)](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/interrogate/SKILL.md)
 
 ## Output and stop
 **Deliver:** Only verified/reproducible findings plus dropped claims and limitations.

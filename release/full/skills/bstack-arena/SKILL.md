@@ -37,7 +37,7 @@ Every candidate gets the same prompt, so the prompt is the contract.
 
 1. State the artifact each candidate is producing.
 2. Derive the rubric, 3-6 concrete gradeable criteria for what success looks like on *this* task. It is the picker's tool in Phase D. Candidates only see the task.
-3. Pick the runners from the `arena runners` line in host model configuration, by default a diverse second-family model (when available), the host's standard coding/verification model, and a diverse third-family model (when available). An `auto` or `inherit-parent` entry is the parent model, so omit `model` and spawn `generalPurpose`. If the Task tool rejects a slug, use the nearest valid slug of the same family or drop the seat, keep at least two runners, and say so. Families go by prefix, and the longest match wins: `claude-fable-*`, `claude-*`, and `gemini-*`, after dropping a leading `cursor-`. Any other slug's family is its text before the first hyphen. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per the Subagents section of the **poteto-mode** skill.
+3. Pick the runners from the `arena runners` line in host model configuration, by default a diverse second-family model (when available), the host's standard coding/verification model, and a diverse third-family model (when available). An `auto` or `inherit-parent` entry is the parent model, so omit `model` and spawn the host's general read-only/worker subagent. If the Task tool rejects a slug, use the nearest valid slug of the same family or drop the seat, keep at least two runners, and say so. Families go by prefix, and the longest match wins: `claude-fable-*`, `claude-*`, and `gemini-*`, after dropping a leading `cursor-`. Any other slug's family is its text before the first hyphen. Spawn more for multiple design directions, and repeat one model when the work is generation-bound, not judgment-sensitive. Pick each subagent's reasoning level per the Subagents section of the **poteto-mode** skill.
 4. Give each candidate its own output location (a git worktree where possible, otherwise `/tmp/arena-<slug>/candidate-<n>/`), per the **separate-before-serializing-shared-state** principle skill.
 
 #### Phase B: Fan out
@@ -76,7 +76,7 @@ One synthesized artifact, with a short synthesis note alongside naming the base 
 - Follow [optional-advanced.md](../../engineering/references/optional-advanced.md) when an advanced skill or host capability is unavailable; report capability gaps honestly.
 - Respect this Skill's exit contract and never edit Sofia's authoritative Requirements/Constraints.
 
-**Upstream source:** [pstack (`arena`)](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/arena/SKILL.md)
+**Upstream source:** [pstack (`arena`)](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/arena/SKILL.md)
 
 ## Output and stop
 **Deliver:** Compared candidates, criterion scores, final verified artifact or capability gap.

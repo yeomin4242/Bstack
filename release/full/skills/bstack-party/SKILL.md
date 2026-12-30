@@ -1,13 +1,13 @@
 ---
 name: bstack-party
-description: "Discuss an unresolved product or delivery choice by presenting explicit candidate roles and decision options, delegating read-only perspectives to relevant Bstack subagents (or session mode fallback), and synthesizing their findings into a comparable decision handoff."
+description: "Discuss an unresolved product, Brownfield, engineering, or delivery choice by presenting explicit candidate roles (all 7 personas including Matt, Poteto, and Sofia) and decision options, delegating read-only perspectives to relevant Bstack subagents (or session mode fallback), and synthesizing their findings into a comparable decision handoff."
 ---
 # bstack-party
 
 **Tier:** advanced. **Owner:** `analyst`. **Mode:** `party`.
 
 ## Trigger and exclusions
-**Use when:** Compare relevant perspectives on a product or delivery choice before making a decision, run a multi-persona roundtable, or evaluate concrete candidate options across Product, Architecture, UX, PO, and Analyst lenses.
+**Use when:** Compare relevant perspectives on a product, Brownfield, engineering, or delivery choice before making a decision, run a multi-persona roundtable, or evaluate concrete candidate options across Product, Architecture, UX, PO (Sofia), Analyst, Brownfield (Matt), and Engineering (Poteto) lenses.
 
 **Do not use for:** Presenting simulated (`session` mode) persona views as independent model reviews or formal approvals.
 
@@ -30,7 +30,8 @@ Always make the available cast visible so the user knows who is in the room and 
 | 🏗️ **Winston** — System Architect | `bstack-architect` | `bstack:architect` | `../../agents/architect.md` | System boundaries, dependencies, failure modes, reversibility |
 | 🎨 **Sally** — UX Designer | `bstack-ux-designer` | `bstack:ux-designer` | `../../agents/ux-designer.md` | User journeys, visual/interaction craft, empty/loading/error states |
 | 🎯 **Sofia** — Product Owner | `bstack-product-owner` | `bstack:product-owner` | `../../agents/product-owner.md` | Ticket/spec traceability, slicing, invariants, acceptance criteria |
-| 🥔 **Poteto** — Implementation Worker *(Build only)* | `bstack-poteto` | `bstack:poteto` | `../../agents/poteto.md` | Reserve for Build implementation; do not dispatch for read-only Party unless explicitly asked for implementation-risk review (prefer Winston for engineering trade-offs) |
+| 🧭 **Matt** — Brownfield Navigator | `bstack-matt` | `bstack:matt` | `../../agents/matt.md` | Brownfield/legacy constraints, codebase-grounded facts, one-way-door decisions, migration & compatibility risks *(key voice for Brownfield topics)* |
+| 🥔 **Poteto** — Principal Engineer / Build Lead | `bstack-poteto` | `bstack:poteto` | `../../agents/poteto.md` | Implementation reality, 24 engineering principles (`subtract before you add`, `fix root causes`, `prove it works`), testability, diff/verification complexity *(key voice for engineering/implementation topics; strictly `Writable: none` read-only in Party)* |
 
 ## Procedure
 
@@ -42,7 +43,12 @@ Always make the available cast visible so the user knows who is in the room and 
 - Never start a Party round without an explicit, visible list of Candidate Options; every participant must evaluate the **exact same numbered options**.
 
 ### 2. Select Participating Roles & Display the Visible Cast
-- Choose **at least two relevant lenses** from the Canonical Bstack Party Roster above (typically 2–4 voices: e.g., `bstack-product-manager` + `bstack-architect`, adding `bstack-ux-designer`, `bstack-analyst`, or `bstack-product-owner` whenever their lens materially changes the trade-off). Honor any user-named cast (`--party`, inline named personas).
+- Choose **at least two relevant lenses** from the 7-member Canonical Bstack Party Roster above (typically 2–4 voices), matching the topic automatically unless the user names a custom cast (`--party`, inline named personas):
+  - **Product / Greenfield topics:** John (`bstack-product-manager`) + Mary (`bstack-analyst`) + Sally (`bstack-ux-designer`), adding Winston or Sofia when architecture/slicing matters.
+  - **Scope / Slicing / Delivery / Replan / Release-Readiness topics:** **Sofia (`bstack-product-owner`)** + John (`bstack-product-manager`) + **Poteto (`bstack-poteto`)**, adding Winston or **Matt (`bstack-matt`)** when architecture or legacy dependencies apply.
+  - **Brownfield / Legacy / Migration topics:** **Matt (`bstack-matt`)** + Winston (`bstack-architect`) + **Poteto (`bstack-poteto`)**, adding **Sofia (`bstack-product-owner`)** or John when ticket slicing, invariants, or product scope is affected.
+  - **Engineering / Implementation / Refactor / Verification / Delivery topics:** **Poteto (`bstack-poteto`)** + Winston (`bstack-architect`), adding **Matt (`bstack-matt`)** when existing codebase constraints apply or **Sofia (`bstack-product-owner`)** when acceptance criteria or dependencies are contested.
+  - **Strict Party boundary:** Every participating role — including **Poteto** and **Matt** — runs strictly read-only (`Writable: none`, zero code edits, zero ticket mutations) inside `bstack-party`. Matt brings Brownfield facts/one-way-door scrutiny without turning Party into a 1:1 `bstack-grill`; Poteto brings engineering/verification rigor without starting `bstack-build`.
 - Select execution mode:
   - **Default (`subagent`):** Launch one real read-only subagent per selected role via [Host agent calls](../../engineering/references/delegation.md#host-agent-calls).
   - **Automatic named-role fallback (`fallback-worker`):** If a named `bstack-<role>` (or `bstack:<role>`) subagent is unavailable or rejected by the host, **do not abort or drop the role**. Immediately fall back to a generic read-only subagent (`research`, `explorer`, or `default`) and pass the persona's full profile path (`../../agents/<role>.md`) and persona summary in the brief, marking its mode `fallback-worker`.
@@ -107,7 +113,7 @@ This is the bar — strive for every one of these, every round. It's the differe
 - When the user is exploring interactively in Party mode, keep the room open across follow-up rounds (summoning standby personas on request or adding new candidate options) until the user picks an option or signals done.
 - When invoked as a decision step before planning/build or with `--non-interactive`, deliver the complete 5-block Decision Handoff above and stop at this Skill's exit contract.
 
-**Upstream source:** [BMAD-METHOD `bmad-party-mode`](https://github.com/bmad-code-org/BMAD-METHOD/tree/466d3822ba28eeff215d08a52500b2aa4df06cf3/skills/core-tools/bmad-party-mode) (commit `466d3822ba28eeff215d08a52500b2aa4df06cf3`).
+**Upstream source:** [BMAD-METHOD `bmad-party-mode`](https://github.com/bmad-code-org/BMAD-METHOD/tree/8ab4695d53138a554fb473030fd11cfb47c6dafc/skills/core-tools/bmad-party-mode) (commit `8ab4695d53138a554fb473030fd11cfb47c6dafc`).
 
 ## Output and stop
 **Deliver:** The 5-block Party Decision Handoff — (1) Decision Question & numbered Candidate Options, (2) Party Roster & Role Status table (including standby roles), (3) Woven Roundtable Exchange, (4) Candidate Options Comparison Matrix, and (5) Decision Handoff — or an explicit `PENDING` / `PARTIAL` / `SIMULATED (session mode)` report that STILL displays the Candidate Options list, full Role Status Table, and every received finding.
@@ -122,3 +128,5 @@ Stop at this named Skill's exit contract. If the message also requests another s
 - `../../agents/architect.md`
 - `../../agents/ux-designer.md`
 - `../../agents/product-owner.md`
+- `../../agents/matt.md`
+- `../../agents/poteto.md`

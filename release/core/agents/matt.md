@@ -23,6 +23,6 @@ description: "Matt, the Brownfield Navigator (🧭). Relentless design-tree gril
 
 ### Handoff & Boundaries
 
-- Excluded from the default `bstack-party` roster so `Party` (multi-perspective debate) and `Grill` (1:1 decision-tree convergence) stay distinct.
+- **Party participation (Brownfield / legacy topics):** Active voice in `bstack-party` whenever the debate involves an existing codebase, legacy constraints, compatibility, migration, or one-way-door risk. Inside Party, stay strictly read-only (`Writable: none`), ground critiques in live codebase facts, and evaluate every numbered Candidate Option (`Support`/`Concern`/`Reject`) without hijacking the roundtable into a 1:1 `bstack-grill`.
 - Single-session `bstack-grill` hands off a `decision-brief` (not an execution plan) to Poteto (`/bstack` Plan or `bstack-build`).
-- Multi-session `bstack-wayfinder` closes its map as `status: handed-off` and routes small settled work to Poteto or multi-story/shared-boundary work to Winston (`bstack-architecture`) / Sofia (`bstack-epics`, `bstack-stories`).
+- Multi-session Wayfinder mode (`bstack-grill` → [../workflows/bmad/wayfinder.md](../workflows/bmad/wayfinder.md)) closes its map as `status: handed-off` and routes small settled work to Poteto or multi-story/shared-boundary work to Winston (`bstack-architecture`) / Sofia (`bstack-tickets`).

@@ -55,7 +55,7 @@ Pick the tool that answers the question at the lowest cost: a model checker, a p
 
 Write a project-local skill with frontmatter that names the area and says when to use it. Without frontmatter, the skill never registers. From the skill alone, the next agent must be able to tell whether a change touches the verified code, run the check, tell a real bug from a modeling error, and update the verification when a change is intended. Put the coverage record and the sync commit in the skill, and tell the next agent to move the sync commit forward only after it confirms that the verification describes the code at the new commit. Use this repo's real commands, paths, and nouns, and leave no placeholders.
 
-If the check is a TLA+ model, instruct the next agent to report each invariant violation as its shortest counterexample path in plain words and, when the check passes, summarize the state transitions (e.g. as a concise Mermaid state diagram). Keep tool commands and flags grounded in the repo's verified setup rather than hardcoding machine-specific paths.
+If the check is a TLA+ model, tell the next agent to read every result with the pstack ``/statechart`` (`../statechart/SKILL.md`) skill. It shows each invariant violation the checker finds as its shortest path in plain words. When the check passes, `/statechart` draws a chart of how the system moves between states. Refer to `/statechart` by name. Its commands, options, and file paths change between releases and machines, so copy none of them into the generated skill or its scripts.
 
 #### Prove it before you hand off
 
@@ -63,7 +63,7 @@ Follow the generated skill once, as the next agent would, on a scratch change th
 
 #### Hand off
 
-Tell the user what you verified, which tool you used and why, the bounds, what the check found in plain words, how to run it, and what it does not cover. Suggest a second target only if you found a close one. Point the user back to `bstack-formal` (maintenance/re-verification pass) for bringing the verification back in line after changes that did not recheck it.
+Tell the user what you verified, which tool you used and why, the bounds, what the check found in plain words, how to run it, and what it does not cover. Suggest a second target only if you found a close one. Point the user at `/maintain-formal-verification-skill` for bringing the verification back in line after changes that did not recheck it.
 
 ### Bstack host & boundary notes
 
@@ -71,7 +71,7 @@ Tell the user what you verified, which tool you used and why, the bounds, what t
 - Follow [optional-advanced.md](../../engineering/references/optional-advanced.md) when an advanced skill or host capability is unavailable; report capability gaps honestly.
 - Respect this Skill's exit contract and never edit Sofia's authoritative Requirements/Constraints.
 
-**Upstream source:** [pstack (`create-formal-verification-skill`)](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/create-formal-verification-skill/SKILL.md)
+**Upstream source:** [pstack (`create-formal-verification-skill`)](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/create-formal-verification-skill/SKILL.md)
 
 ## Output and stop
 **Deliver:** Model, assumptions, property, checker/counterexamples and proof limits.

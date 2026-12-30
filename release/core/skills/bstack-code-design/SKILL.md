@@ -19,7 +19,7 @@ description: "Design code-level types, signatures, and module boundaries for a c
 
 ## Procedure
 1. Activate Poteto with code-level scope and read current API/usage.
-2. Sketch at least two meaningful shapes when not trivial, naming state ownership, invalid states, failure handling and migration impact.
+2. Sketch at least two meaningful shapes when not trivial, naming state ownership, invalid states, failure handling and migration impact. When refining existing module seams or scanning a codebase for shallow-to-deep consolidation candidates, load [deep-modules.md](../../references/deep-modules.md) on demand.
 3. Choose simplest coherent model and specify public types, signatures, boundaries and testable contract.
 4. For high-impact contested design offer Arena or Interrogate, but do not auto-implement if user asked for design only.
 
@@ -37,7 +37,7 @@ For a large or contested design, run the **arena** skill instead of sketching al
 - Follow [optional-advanced.md](../../engineering/references/optional-advanced.md) when an advanced skill or host capability is unavailable; report capability gaps honestly.
 - Respect this Skill's exit contract and never edit Sofia's authoritative Requirements/Constraints.
 
-**Upstream source:** [pstack (`architect`)](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/architect/SKILL.md)
+**Upstream source:** [pstack (`architect`)](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/architect/SKILL.md)
 
 ## Output and stop
 **Deliver:** Code-level design and tradeoffs with source references.
@@ -45,5 +45,6 @@ For a large or contested design, run the **arena** skill instead of sketching al
 Stop at this named Skill's exit contract. If the message also requests another stage, report the next Skill and needed artifact **without executing it**; multi-stage coordination requires an explicitly scoped `/bstack` request. Do not fabricate approvals, tool actions, background tasks or independent evidence.
 
 ## Relevant Bstack sources (load selectively)
+- `../../references/deep-modules.md`
 - `../../engineering/principles/principle-model-the-domain.md`
 - `../../engineering/references/routing.md`
