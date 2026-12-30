@@ -1,5 +1,28 @@
 # Bstack 변경 기록
 
+## 0.1.0
+
+- **Slim All-in-One 리아키텍처 (Core 31 / Full 40 → Core 18 / Full 24, 스킬 40% 감축 · 기능 손실 0%)**:
+  - BMAD v7의 **진입점 / 공유 엔진 / 온디맨드 템플릿 분리** 원칙을 Bstack에 전면 적용했습니다.
+  - 5개 기획 스킬에 중복 복붙되던 `bmad-facilitate` + `finalize.md` 본문을 공유 엔진 `workflows/bmad/facilitate.md` 1벌로 분리하고, `bstack-brief`·`bstack-prd`·`bstack-ux`·`bstack-architecture`는 얇은 역할/템플릿 진입점으로 정리했습니다.
+  - 세분화되어 있던 스킬들을 역할·모드 단위로 통합했습니다 (`bstack`에 `setup`/`context`/`customize`, `bstack-tickets`에 Sofia `spec`/`slice`/`board`/`replan`/`retro`, `bstack-explore`에 `how`/`why`/`impact`/`walkthrough`, `bstack-grill`에 `wayfinder` 멀티세션 모드, `bstack-brainstorm`에 `forge-idea`, `bstack-research`에 `distill`/`shard`, `bstack-build`에 `TEST`-only(`qa` 흡수), `bstack-code-review`에 문서 리뷰, `bstack-correct`에 `reflect`). 구 스킬 대응표는 `UPGRADE_FROM_LEGACY.md`에 수록했습니다.
+- **BMAD `v7.3.0` (`8ab4695d`) & `pstack` (`af458a9b`) 최신 업스트림 전면 반영**:
+  - **`bstack-reframe` (신규 Core 스킬)**: `pstack/reframe` 기반 1턴 단발 도구 — 모호한 일상어 설명을 정확한 전문 용어(8~12개, 링크 검증), 인접 분야 패턴, 빠진 고려사항, 재작성된 문제 정의로 즉시 번역합니다.
+  - **`bstack-code-review` v7.3 전면 교체**: finding quota 폐기(`No findings.` + `Checked:` 파일/의존성 회계), `low`/`medium`(기본)/`high` effort, **N+2 양방향 의존성 그래프 추적**, **2-pass 블라인드 리뷰**, **임시 Git worktree PR 체크아웃 및 증분 재검증**, 독립 `review_model` 지정(명시적 폴백)을 `workflows/bmad/code-review-protocols.md`와 함께 이식했습니다.
+  - **`bstack-build` 고도화 (Poteto + Amelia v7.3 규율 결합)**: `templates/build-result.md` (`*-result.md`) 기반 AC별 검증 증거 표와 미실행 항목 **`NOT VERIFIED`** 명시, 무관 버그 스코프 격리, 버그 재현 심(seam) 검증, `TEST`-only(E2E/API, 2회 무재시도 flake 게이트 + 3-way 분류), `simplify` 모드, 내장 리뷰 effort(`none`/`low`/`medium`/`high`)를 추가했습니다.
+  - **`bstack-research` v7.3 업그레이드**: `bmad-deep-recon` v7.3(코드+Git revision+로컬 문서/데이터셋+웹 멀티소스 인용)과 퇴역 `ingest`를 대체하는 `bmad-distill`을 반영했습니다.
+  - **`bstack-eval` v7.3 업그레이드**: 사람 예시 채점(`PASS`/`MID`/`FAIL`) 기반 그레이더 교정, 멀티턴·fresh-session 검사, 역순 블라인드 A/B 비교를 반영했습니다.
+- **CLI 업그레이드 자동 정리, Worktree/Poly-Repo 상속 & `.bstack/custom/` 오버라이드**:
+  - `cli/bstack.mjs` `install`에서 퇴역 관리 스킬 제거 후 빈 스킬 디렉터리를 자동 정리(`pruneEmptyDirs`)하도록 보강해 `0.0.8 (40 skills) → 0.1.0 (24 skills)` 무중단 업데이트를 지원합니다.
+  - Linked Git worktree(`gitdir`/`commondir`), poly-repo 워크스페이스 포인터(`git config bstack.workspace <path>`), 상위 워크스페이스 폴더 순으로 `.bstack/config.json` 및 `.bstack/custom/`을 자동 상속합니다.
+  - 업그레이드 안전한 프로젝트 로컬 오버라이드 스택([references/customization.md](full/references/customization.md): `.bstack/custom/rules.md`, `<skill>.md`, `*.local.md`, `knowledge/*.md`, `REVIEW.md`)을 도입하고, `install`/`uninstall` 시 보존하며 `status`에서 활성 오버라이드 수를 표시합니다.
+- **`deferred-work.md` 순환 루프, 병렬 Worktree·무인 `auto` 복구 계약 & 개발용 `evals/` 스위트**:
+  - [templates/deferred-work.md](full/templates/deferred-work.md)를 추가해 `bstack-build`/`bstack-code-review`가 범위 밖 부채를 기록하고, 다음 Plan/Build 초입에서 경로 매칭 항목을 자동 surfacing하며, `bstack-tickets` Epic 마감 시 일괄 정산(`resolved`/`promoted`/`dropped`)하도록 루프를 닫았습니다.
+  - [references/parallel-auto.md](full/references/parallel-auto.md)에 파일 비겹침(`touched_paths`/`parallel_group`, 2~4 worktree 상한), 무인 체크포인트(`plan_checkpoint`/`done_checkpoint`), intent gap 시 `.patch` 보존 롤백, 5-key 오케스트레이터 JSON 요약을 정의했습니다.
+  - `bstack-brief`에 `template-prfaq.md` (PRFAQ 건틀릿), `bstack-ux`에 `template-ux-system.md` (Anti-Slop `DESIGN.md`/`EXPERIENCE.md` + 6-State Matrix) 및 온디맨드 [references/design-md-spec.md](full/references/design-md-spec.md)(`DESIGN.md` YAML 토큰 스펙 + 외부 디자인 툴 브리지), `bstack-code-design`에 온디맨드 [references/deep-modules.md](full/references/deep-modules.md)(Deep Modules 어휘 + 얕은 모듈 개선 스캔)을 추가하고, `bstack-build` 내장 리뷰와 단독 `bstack-code-review`의 중복 실행 방지 경계를 명시했습니다.
+  - `bstack-party` 로스터를 **7개 페르소나 전체**로 확장해 범위·분할·재계획/출시 기준 안건에 **Sofia (`bstack-product-owner`)**, Brownfield/레거시 안건에 **Matt (`bstack-matt`)**, 개발·구현·리팩토링·검증 안건에 **Poteto (`bstack-poteto`, `Writable: none` 읽기 전용)**가 주제에 맞춰 자동 참여하도록 개선하고, `GLOSSARY.md` 공유 어휘 연결 및 24 Principles 1줄 조향 가이드를 추가했습니다.
+  - 개발 저장소 전용 `evals/` 스위트(`evals/trigger-matrix.json` 24스킬 전수 38쿼리 + `evals/invariants/cases.json` 핵심 불변식 8케이스)를 추가하고 `verify_release.py`에서 24스킬 커버리지·업그레이드 정리·worktree/poly-repo 상속·`.bstack/custom/` 보존을 자동 검증합니다. [검증 리포트](VALIDATION_0.1.0.md) · [체크섬](CHECKSUMS_0.1.0.txt) · [Core ZIP](bstack-core-0.1.0.zip) · [Full ZIP](bstack-full-0.1.0.zip) · [npm 설치용 tarball](bstack-cli-0.1.0.tgz)
+
 ## 0.0.8
 
 - **Bstack 3축 Flow 고도화 (정방향 인계 · 역방향 루프백 · 컨텍스트 위생 · 권한 게이트)**:

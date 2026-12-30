@@ -1,15 +1,16 @@
-# Bstack 0.0.1 남은 실사용 검증
+# Bstack 0.1.0 남은 실사용(라이브 호스트) 검증
+
+자동 패키지·CLI·링크·업그레이드·worktree/poly-repo·`.bstack/custom/`·`evals/` 검증은 모두 통과했습니다([VALIDATION_0.1.0.md](VALIDATION_0.1.0.md)). 아래 항목은 실제 모델·외부 Forge 세션에서 추가로 확인하면 좋은 라이브 실행 항목입니다.
 
 | 항목 | 상태 | 필요한 증거 |
 |---|---|---|
-| Cursor Core/Full | NOT RUN | CLI가 생성한 프로젝트 경로를 Cursor에서 실제로 로드하고 Skill 수 및 H26–H29 확인 |
-| Claude Code Core/Full | 일부 확인 | 프로젝트 설치 후 Skill 30/38개와 Agent 5개 로드를 확인했습니다. 모델 호출은 시간 제한을 넘겼으며 H26–H29가 남았습니다. |
-| Gemini CLI 모델 응답 | BLOCKED | CLI의 Skill 검색, 로컬 활성화, 하위 Agent 정의 로드는 확인했습니다. 인증 오류로 모델이 Skill을 호출하는 흐름을 확인하지 못했습니다. |
-| Codex GitHub·Linear 연동 | NOT RUN | 해당 서비스에서 동일한 Board·Shipping 경계와 권한 확인. 로컬 Gitea의 T07·T10과 H9·H21·H30은 PASS |
-| Gitea의 정확한 base 고정 | BLOCKED | 정확한 base가 승인 조건인 요청은 쓰기 시점 조건을 지원하는 Forge 작업이 필요합니다. S06에서는 미병합과 제출 0건을 검증했습니다. |
-| Codex 데스크톱 UI | BLOCKED | 도구가 데스크톱 UI 자동 접근을 제한했습니다. 앱 내장 CLI의 같은 버전 갱신과 Skill 호출은 PASS |
-| Core 고급 Skill 제한 및 Full 능력 검증 | NOT RUN | Core의 H14·H22, Full의 지원 기능별 실제 실행과 H15. 파일럿에서는 Skill 목록 확인까지 완료 |
-| Bstack PR 생성·Babysit·Worker | NOT RUN | 각 Skill을 명시적 권한이 있는 시험 환경에서 호출하고 실제 결과 확인 |
-| 공개 Marketplace | 범위 밖 | 이번 검증의 설치 경로는 로컬 Marketplace |
+| Codex Core 18 / Full 24 라이브 재검증 | NOT RUN (`0.1.0`) | `0.1.0` 슬림 스킬(18/24개, Agent 7개) 로드 후 `bstack-reframe`, `bstack-explore`, `bstack-build` (`*-result.md` / `NOT VERIFIED`), `bstack-party` 7인 로스터(Poteto 읽기 전용 포함) 실제 모델 호출 확인 |
+| Cursor / Grok Build Core 18 / Full 24 | NOT RUN | CLI가 설치한 프로젝트 경로를 Cursor에서 로드해 18/24 스킬 및 H26–H29 확인 |
+| Claude Code Core 18 / Full 24 | 일부 확인 | CLI 설치 및 `.claude/skills`/`agents` 구조는 자동 검증 통과; 실제 모델 호출 기반 H26–H29 및 `bstack-party` 서브에이전트 호출 확인 남음 |
+| Gemini CLI 모델 응답 | BLOCKED (이전 확인) | CLI 설치 및 에이전트 정의는 자동 검증 통과; 인증된 환경에서 실제 모델의 Skill 호출 흐름 확인 남음 |
+| Antigravity `0.1.0` 7인 Party 라이브 확인 | NOT RUN (`0.1.0`) | `0.0.4`에서 John/Winston 병렬 Party는 PASS; `0.1.0`에서 Sofia·Matt·Poteto(읽기 전용) 주제별 자동 참여 라이브 확인 |
+| GitHub · Linear 라이브 연동 | NOT RUN | 실제 GitHub/Linear 환경에서 Board·Shipping 경계와 권한 게이트 확인 (로컬 Gitea T07·T10, H9·H21·H30은 `0.0.1`에서 PASS) |
+| `evals/` 라이브 모델 실행 | NOT RUN | `evals/trigger-matrix.json`(38쿼리) 및 `evals/invariants/cases.json`(8케이스) 정합성 검사는 PASS; 실제 LLM 대상 트리거 정확도 벤치마크는 선택 실행 |
+| 공개 Marketplace 등록 | 범위 밖 | 현재 배포 경로는 npm(`bstack-cli`), GitHub Release ZIP, 로컬 설치 |
 
-호스트별 필수 증거와 현재 판정은 [검증 보고서](FINAL_VALIDATION.md)에 있습니다.
+상세 자동 검증 기록은 [VALIDATION_0.1.0.md](VALIDATION_0.1.0.md), 초기 파일럿 기록은 [FINAL_VALIDATION.md](FINAL_VALIDATION.md), 호스트 실행 현황은 [HOST_EXECUTION_STATUS.md](full/HOST_EXECUTION_STATUS.md)를 참조하세요.
