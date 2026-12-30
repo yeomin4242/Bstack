@@ -36,8 +36,8 @@ npx bstack-cli
 
 | 패키지 | 구성 |
 | --- | --- |
-| **Core** · 스킬 31개 | Brownfield 그릴링, 조사, 제품 요구사항, UX, 아키텍처, 티켓, 구현, QA, 리뷰, PR 점검·병합. [Core 스킬 목록](https://github.com/yeomin4242/Bstack/blob/main/release/core/CATALOG.md) |
-| **Full** · 스킬 40개 | Core 전체에 Wayfinder, Arena, Swarm, Formal, Reflect, Party, Shard, Eval, Customize 추가. [Full 스킬 목록](https://github.com/yeomin4242/Bstack/blob/main/release/full/CATALOG.md) |
+| **Core** · 스킬 18개 | Reframe(전문 용어 재정의), 브레인스토밍/Forge, Deep Recon/Distill 조사, Brief·PRD·UX·Architecture, Brownfield 그릴링/Wayfinder, Sofia 통합 티켓·회고, 코드 탐색(`how`/`why`/`impact`/`walkthrough`), 코드 설계, Poteto 구현/`TEST`/simplify, BMAD v7.3 코드·문서 리뷰, 검증, Babysit, Ship, 가드레일 경화. [Core 스킬 목록](https://github.com/yeomin4242/Bstack/blob/main/release/core/CATALOG.md) |
+| **Full** · 스킬 24개 | Core 전체에 Party, Interrogate, Arena, Swarm, Formal 검증, BMAD v7.3 Human-calibrated Eval 추가. [Full 스킬 목록](https://github.com/yeomin4242/Bstack/blob/main/release/full/CATALOG.md) |
 
 Full의 일부 스킬은 작업을 다른 에이전트에 위임하거나 검증 도구를 실행할 수 있어야 합니다. [변경 기록 및 ZIP 다운로드](https://github.com/yeomin4242/Bstack/blob/main/release/CHANGELOG.md) · [도구별 검증 결과](https://github.com/yeomin4242/Bstack/blob/main/release/core/HOST_EXECUTION_STATUS.md)
 
@@ -68,12 +68,12 @@ npx bstack-cli config --output-folder docs
 npx bstack-cli status
 ```
 
-설정은 `.bstack/config.json`에 저장됩니다. 기존 산출물은 원래 위치에서 이어서 쓰고, 티켓에 연결된 계획은 해당 티켓 옆에 저장합니다.
+설정은 `.bstack/config.json`에 저장됩니다(linked Git worktree에 로컬 설정이 없으면 메인 체크아웃의 `.bstack/config.json`을 자동 상속합니다). 기존 산출물은 원래 위치에서 이어서 쓰고, 티켓에 연결된 계획과 결과 파일(`*-result.md`)은 해당 티켓 옆에 저장합니다.
 
 자동 설치, 설치 후 폴더 구조, ZIP 설치 방법은 [설치 안내](https://github.com/yeomin4242/Bstack/blob/main/docs/installation.md)에서 확인할 수 있습니다.
 
 ## 출처와 라이선스
 
-Bstack은 BMAD-METHOD의 기획·티켓 프롬프트, pstack의 엔지니어링 프롬프트, mattpocock/skills의 Brownfield 그릴링·웨이파인더 프롬프트를 번들·연결해 만든 독립 프로젝트입니다. [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD/tree/466d3822ba28eeff215d08a52500b2aa4df06cf3) · [pstack](https://github.com/cursor/plugins/tree/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack) · [mattpocock/skills](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb)
+Bstack은 BMAD-METHOD(`v7.3.0`)의 기획·티켓·리뷰 프롬프트, pstack의 엔지니어링·Reframe 프롬프트, mattpocock/skills의 Brownfield 그릴링·웨이파인더 프롬프트를 번들·연결해 만든 독립 프로젝트입니다. [BMAD-METHOD (`v7.3.0`)](https://github.com/bmad-code-org/BMAD-METHOD/tree/8ab4695d53138a554fb473030fd11cfb47c6dafc) · [pstack](https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack) · [mattpocock/skills](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb)
 
 Bstack에서 작성한 코드와 문서는 [MIT 라이선스](https://github.com/yeomin4242/Bstack/blob/main/LICENSE)로 공개합니다. 원본 프로젝트의 저작권자, 참조 커밋, 라이선스 전문은 [제3자 고지](https://github.com/yeomin4242/Bstack/blob/main/THIRD_PARTY_NOTICES.md)에 있습니다.

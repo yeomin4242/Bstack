@@ -1,5 +1,13 @@
 # Bstack 실제 호스트 실행 현황
 
+## 0.1.0
+
+| 호스트 | 변형 | 사례 | 관찰 결과 |
+|---|---|---|---|
+| Bstack CLI | Core 18 및 Full 24 | 5개 플랫폼 설치 · `0.0.8 → 0.1.0` 업그레이드 · Worktree/Poly-Repo · `--global` · `uninstall` | `verify_release.py`에서 Codex·Claude Code·Cursor·Antigravity·Gemini CLI 프로젝트 설치, `0.0.8` 40스킬 → `0.1.0` 24스킬 퇴역 파일/빈 디렉터리 자동 정리(`pruneEmptyDirs`), linked Git worktree 및 `git config bstack.workspace` 상속, `.bstack/custom/` 보존 및 `status` 표시, `--global`/`uninstall`, 설치 후 상대 링크 542개, 프롬프트 누수·실행 파일 0건을 모두 통과했습니다. |
+| Bstack Evals | Full 24 | Trigger Matrix & Invariants | 개발용 `evals/trigger-matrix.json`(38쿼리, 24/24 스킬 전수 커버 + `null` 부정 케이스)과 `evals/invariants/cases.json`(핵심 불변식 8케이스) 정합성 검증을 통과했습니다. |
+| 라이브 모델/Forge 실행 | Core 18 및 Full 24 | 실제 모델 호출 (Cursor · Claude Code · Gemini CLI · GitHub/Linear) | `0.1.0` 기준 자동 패키징·CLI·링크 검증은 완료되었으며, 각 호스트별 라이브 모델 E2E 재실행 항목은 `release/OPEN_ISSUES.md`에 기록되어 있습니다. |
+
 ## 0.0.4
 
 | 호스트 | 변형 | 사례 | 관찰 결과 |

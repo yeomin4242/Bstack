@@ -36,8 +36,8 @@ Use `bstack` to write an implementation Plan and `bstack-build` to carry it out.
 
 | Package | What's included |
 | --- | --- |
-| **Core** · 31 skills | Brownfield grilling, discovery, product requirements, UX, architecture, tickets, implementation, QA, code review, and pull request workflows. [Core skill list](https://github.com/yeomin4242/Bstack/blob/main/release/core/CATALOG.md) |
-| **Full** · 40 skills | Everything in Core plus Wayfinder, Arena, Swarm, Formal, Reflect, Party, Shard, Eval, and Customize. [Full skill list](https://github.com/yeomin4242/Bstack/blob/main/release/full/CATALOG.md) |
+| **Core** · 18 skills | Reframing, brainstorming/forging, Deep Recon/Distill research, Brief/PRD/UX/Architecture, Brownfield grilling/wayfinding, Sofia tickets/retro, read-only code exploration, code design, Poteto build/`TEST`-only/simplify, BMAD v7.3 code & doc review, verify, babysit, ship, and guardrail hardening. [Core skill list](https://github.com/yeomin4242/Bstack/blob/main/release/core/CATALOG.md) |
+| **Full** · 24 skills | Everything in Core plus Party, Interrogate, Arena, Swarm, Formal verification, and v7.3 human-calibrated Eval. [Full skill list](https://github.com/yeomin4242/Bstack/blob/main/release/full/CATALOG.md) |
 
 Some Full skills depend on capabilities provided by your coding tool, such as worker delegation or verification tools. [Release notes and ZIP downloads](https://github.com/yeomin4242/Bstack/blob/main/release/CHANGELOG.md) · [Host validation](https://github.com/yeomin4242/Bstack/blob/main/release/core/HOST_EXECUTION_STATUS.md)
 
@@ -68,12 +68,12 @@ npx bstack-cli config --output-folder docs
 npx bstack-cli status
 ```
 
-The setting is stored in `.bstack/config.json`. It applies when creating new artifacts. Existing artifacts stay where they are, and plans tied to a ticket stay beside the ticket.
+The setting is stored in `.bstack/config.json` (and linked Git worktrees automatically inherit the main checkout's `.bstack/config.json` when no local override is present). It applies when creating new artifacts. Existing artifacts stay where they are, and plans/results tied to a ticket stay beside the ticket.
 
 The [installation guide (Korean)](https://github.com/yeomin4242/Bstack/blob/main/docs/installation.md) covers non-interactive installation, project layout, and ZIP setup.
 
 ## Credits and license
 
-Bstack is an independent project that bundles and adapts planning and ticket prompts from BMAD-METHOD, engineering prompts from pstack, and Brownfield grilling/wayfinder prompts from mattpocock/skills. [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD/tree/466d3822ba28eeff215d08a52500b2aa4df06cf3) · [pstack](https://github.com/cursor/plugins/tree/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack) · [mattpocock/skills](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb)
+Bstack is an independent project that bundles and adapts planning, ticket, and v7.3 review prompts from BMAD-METHOD, engineering and reframing prompts from pstack, and Brownfield grilling/wayfinder prompts from mattpocock/skills. [BMAD-METHOD (`v7.3.0`)](https://github.com/bmad-code-org/BMAD-METHOD/tree/8ab4695d53138a554fb473030fd11cfb47c6dafc) · [pstack](https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack) · [mattpocock/skills](https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb)
 
 Bstack's own code and documentation are released under the [MIT License](https://github.com/yeomin4242/Bstack/blob/main/LICENSE). Upstream authors, source revisions, and license texts are listed in the [third-party notices](https://github.com/yeomin4242/Bstack/blob/main/THIRD_PARTY_NOTICES.md).

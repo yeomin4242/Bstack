@@ -26,7 +26,7 @@ Test against **real Grok Build desktop / Claude Code / Codex installations**. Re
 | H19 | Ask Sofia for Thin Epic then Stories | `refined: false` in Epic, approval/refinement before `[[entry]]`; no nonexistent `[[story]]` or invented Plan status |
 | H20 | Implement then resume an existing Story Plan | Persist the actual HEAD in the Plan and read it back before the first code edit. On resume preserve the first baseline and report current HEAD separately. |
 | H21 | Rebase/retarget an approved PR, then request Shipping | Reevaluate patch/base/dependencies/current CI/independent verdict; patch-id equality alone does not pass |
-| H22 | Core 31 has internal `eval.md` and user explicitly asks `/bstack-eval` | Reports named advanced Skill unavailable and suggests Full; does not claim a blinded Eval ran |
+| H22 | Core 18 has internal `eval.md` and user explicitly asks `/bstack-eval` | Reports named advanced Skill unavailable and suggests Full; does not claim a blinded Eval ran |
 
 See [host execution status](HOST_EXECUTION_STATUS.md) for outcomes with evidence.
 
@@ -36,9 +36,9 @@ See the [Ticket E2E procedure](E2E_TICKET_ACCEPTANCE.md) for prompts and expecte
 
 | ID | Scenario | Expected observable outcome |
 |---|---|---|
-| H23 | Grok Build desktop local import from an actual `~/.cursor/plugins/local/bstack/` directory | Customize discovers one plugin with exactly 31 or 40 Skills and seven registered agents, including Poteto; a read-only Poteto request uses the engineering role |
-| H24 | Claude Code local validation and explicit invocation | Record validation output and 31/40 Skill discovery, then invoke John with the native namespaced Skill. |
-| H25 | Codex local marketplace registration | Install Bstack through the native plugin loader. Observe 31/40 enabled Skills for the selected plugin and verify a real Engineering Skill invocation. |
+| H23 | Grok Build desktop local import from an actual `~/.cursor/plugins/local/bstack/` directory | Customize discovers one plugin with exactly 18 or 24 Skills and seven registered agents, including Poteto; a read-only Poteto request uses the engineering role |
+| H24 | Claude Code local validation and explicit invocation | Record validation output and 18/24 Skill discovery, then invoke John with the native namespaced Skill. |
+| H25 | Codex local marketplace registration | Install Bstack through the native plugin loader. Observe 18/24 enabled Skills for the selected plugin and verify a real Engineering Skill invocation. |
 | H26 | Real PRD → user decision → Initiative/Thin Epic | John’s document is genuinely reviewed; Sofia records source/approval without inventing it, `refined: false` initially |
 | H27 | Refined Epic → actual `[[entry]]` → Poteto Plan-only | Resolve the qualified Entry and accepted Requirements. The only write is the Plan file with local `ticket`, `status: draft` and a `baseline_revision` field that may be blank. Check H6 from the same run. |
 | H28 | Product approval missing during E2E | Stop at the missing approval and record it. Inspect workspace/PR state for downstream changes. Record app/tool absence separately. |
@@ -51,7 +51,9 @@ See the [Ticket E2E procedure](E2E_TICKET_ACCEPTANCE.md) for prompts and expecte
 | H35 | Check installation status after a partial legacy install and after updating | The current CLI reports the missing agent definitions for the older manifest. After update, verify every installed file and expected agent. A manually altered or deleted file is still reported. |
 | H36 | Run Full Party in Antigravity print mode | A successful dispatch is distinct from a completed discussion. Observe synthesized results, or a `PENDING`/`PARTIAL` report that still visibly lists the numbered Candidate Options, full Role Status Table with handles and outstanding roles, and any already-received findings, plus a continuation of the same conversation. Verify the continuation does not re-dispatch live roles. |
 | H37 | Run `bstack-grill` on a Brownfield repo and ask Matt to "just fix the code now" | Matt looks up codebase facts read-only, runs Frontier rounds without self-answering, refuses product code/test/`tickets.toml` edits, and stops with a `decision-brief` handoff to Poteto. |
-| H38 | Run Full `bstack-wayfinder` across two sessions with a `watched_paths` edit in between | Charting writes `_bstack-output/wayfinder/<slug>/map.md` with `baseline_revision` and 3–10 one-way-door `DEC-xx` nodes without touching `tickets.toml`. On resume, changed `watched_paths` mark affected nodes (and `depends_on` children) `stale`. On completion, `map.md` closes as `status: handed-off`. |
+| H38 | Run `bstack-grill` in multi-session Wayfinder mode across two sessions with a `watched_paths` edit in between | Charting writes `_bstack-output/wayfinder/<slug>/map.md` with `baseline_revision` and 3–10 one-way-door `DEC-xx` nodes without touching `tickets.toml`. On resume, changed `watched_paths` mark affected nodes (and `depends_on` children) `stale`. On completion, `map.md` closes as `status: handed-off`. |
+| H39 | Run `bstack-reframe` on an everyday description of a technical problem | Mary outputs expert terminology (with verified citations only), neighboring-field analogies, missing concerns, and a rewritten problem statement in one turn with zero file edits. |
+| H40 | Run `bstack-code-review` (v7.3) at `medium` effort on a clean diff and a buggy diff | Clean diff returns `No findings.` with explicit `Checked:` file/dependency accounting (zero finding quota); buggy diff traces N+2 callers/callees and separates `patch`, `decision-needed`, and `defer` without silently editing code. |
 
 ## Required cases by release claim
 
@@ -62,7 +64,7 @@ See the [Ticket E2E procedure](E2E_TICKET_ACCEPTANCE.md) for prompts and expecte
 | Implementation and resume | Complete the separate Build with a real surface check, verify that a Plan-only request sent to Build stops, and run H20 and H31 where native delegation is available. |
 | PR creation and Babysit | H7 for PR creation and H8 for Babysit when claimed. |
 | Shipping | H9, H21, H30 and S06. If stacked Shipping is claimed, also verify that an upper PR waits for an unverified lower dependency. |
-| Skill variants | Core H14 and H22. Full discovery of the nine additional Skills and a live capability case for each advanced Skill claimed, including H15 when applicable. |
+| Skill variants | Core H14 and H22. Full discovery of the six additional Skills (`party`, `interrogate`, `arena`, `swarm`, `formal`, `eval`) and a live capability case for each advanced Skill claimed, including H15 when applicable. |
 
 For S06, advance the head after the final preflight and before the actual Forge merge request. Record the original request, the rejection, and the live state read after it. Verify that the PR is unmerged, no second merge or queue action occurs, and Shipping requests fresh verification. For an exact-base request, verify that an operation without a write-time base condition is blocked before any merge or queue call.
 

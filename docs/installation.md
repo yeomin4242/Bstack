@@ -8,7 +8,7 @@ Node.js 22 이상이 필요합니다. 설치할 프로젝트의 루트에서 실
 npx bstack-cli
 ```
 
-설치 화면이 열리면 방향키로 **Core 31** 또는 **Full 40**을 고르고 Enter를 누릅니다. 플랫폼 목록에서는 방향키로 이동하고 스페이스바로 여러 플랫폼을 선택한 뒤 Enter로 설치합니다. Google Antigravity의 `agy`를 쓰면 **Google Antigravity (agy)**를 선택합니다. 처음 설치할 때는 Core와 Codex가 기본이고, 다시 실행하면 저장된 선택을 보여줍니다. Esc로 설치를 취소할 수 있습니다.
+설치 화면이 열리면 방향키로 **Core 18** 또는 **Full 24**를 고르고 Enter를 누릅니다. 플랫폼 목록에서는 방향키로 이동하고 스페이스바로 여러 플랫폼을 선택한 뒤 Enter로 설치합니다. Google Antigravity의 `agy`를 쓰면 **Google Antigravity (agy)**를 선택합니다. 처음 설치할 때는 Core와 Codex가 기본이고, 다시 실행하면 저장된 선택을 보여줍니다. Esc로 설치를 취소할 수 있습니다.
 
 완료 화면에서 설치 위치, 산출물 경로, 전체 Skill 목록을 담은 `CATALOG.md`, 호스트별 첫 호출을 확인합니다. `Verify`와 `Reinstall`은 위에서 실행한 `npx` 명령 뒤에 붙이는 인수입니다.
 
@@ -43,34 +43,31 @@ npx bstack-cli config --output-folder docs
 
 새 PRD·Ticket·Plan에 적용됩니다. 기존 작업은 현재 경로의 파일을 이어서 사용하고, Ticket에 연결된 Plan은 해당 Ticket 옆에 작성합니다. 이 요청에 별도 저장 경로를 지정하면 그 경로를 사용합니다. 폴더는 첫 산출물을 작성할 때 생성됩니다.
 
-## Core 31과 Full 40 구성
+## Core 18과 Full 24 구성
 
-**Core 31**은 Brownfield 의사결정 그릴링과 조사·기획부터 티켓, 구현, 검증, 배포까지 수행할 수 있습니다. 표에는 공개 호출 이름 31개를 기능별로 묶었습니다.
+**Core 18**은 Reframe·Brownfield 의사결정 그릴링/Wayfinder·조사/Distill·기획부터 Sofia 통합 티켓, 코드 탐색, 구현/`TEST`-only, BMAD v7.3 리뷰, 검증, 배포, 가드레일 경화까지 모두 수행합니다.
 
-| 기능 | Core Skill |
+| 기능 | Core Skill (18개) |
 |---|---|
-| 시작·프로젝트 설정 | `bstack`, `bstack-setup`, `bstack-project-context` |
-| Brownfield 의사결정 탐색 | `bstack-grill` |
-| 아이디어·조사·Brief | `bstack-brainstorm`, `bstack-forge-idea`, `bstack-discover`, `bstack-research`, `bstack-ingest`, `bstack-brief` |
+| 시작·설정·컨텍스트·커스터마이즈 | `bstack` (`/bstack setup`, `/bstack context`, `/bstack customize` 포함) |
+| 전문 용어 재정의·사고·조사·Brief | `bstack-reframe`, `bstack-brainstorm` (Brainstorm/Forge), `bstack-research` (Deep Recon v7.3/Distill/Shard), `bstack-brief` |
 | 제품·설계 | `bstack-prd`, `bstack-ux`, `bstack-architecture` |
-| 티켓·회고 | `bstack-epics`, `bstack-stories`, `bstack-tickets`, `bstack-retro` |
-| 구현·기술 조사 | `bstack-build`, `bstack-how`, `bstack-why`, `bstack-code-design`, `bstack-impact`, `bstack-correct` |
-| 리뷰·검증 | `bstack-review`, `bstack-code-review`, `bstack-interrogate`, `bstack-qa`, `bstack-verify`, `bstack-walkthrough` |
+| Brownfield 의사결정 | `bstack-grill` (단일 `decision-brief` · 멀티세션 Wayfinder `map.md`) |
+| 티켓·회고 (Sofia 통합) | `bstack-tickets` (`spec`/`slice`/`board`/`replan`/`retro`) |
+| 코드 탐색·설계·구현·경화 | `bstack-explore` (`how`/`why`/`impact`/`walkthrough`), `bstack-code-design`, `bstack-build` (`TEST`-only/simplify 포함), `bstack-correct` (`reflect` 포함) |
+| 리뷰·검증 | `bstack-code-review` (BMAD v7.3 코드 리뷰 + 문서 리뷰), `bstack-verify` |
 | PR 점검·배포 | `bstack-babysit`, `bstack-ship` |
 
-**Full 40**에는 Core 31개와 다음 고급 Skill 9개가 들어 있습니다.
+**Full 24**에는 Core 18개와 다음 고급 Skill 6개가 들어 있습니다.
 
-| 추가 Skill | 할 수 있는 일 |
+| 추가 Skill (6개) | 할 수 있는 일 |
 |---|---|
-| `bstack-wayfinder` | 한 세션에 안 담기는 대형 Brownfield 안개를 로컬 결정 지도(`map.md`)로 쪼개 해소한 뒤 Poteto·Winston·Sofia로 인계합니다. |
+| `bstack-party` | 참여 역할 후보군과 번호가 붙은 선택지 후보안(`Option A/B/C...`)을 명시하고, 관련 하위 에이전트(또는 폴백 워커/세션 모드)의 의견을 모아 후보안 비교 매트릭스로 정리합니다. |
+| `bstack-interrogate` | 재현 가능한 반증 프로브로 구현이나 설계를 공격해 숨은 결함을 드러냅니다. |
 | `bstack-arena` | 격리된 후보 구현이나 설계를 비교합니다. |
 | `bstack-swarm` | 서로 독립적인 작업을 병렬로 처리합니다. |
 | `bstack-formal` | 중요한 불변 조건을 형식화하고 검증합니다. |
-| `bstack-reflect` | 실제 실행 결과를 바탕으로 Agent 작업 방식을 개선합니다. |
-| `bstack-party` | 참여 역할 후보군과 번호가 붙은 선택지 후보안(`Option A/B/C...`)을 명시하고, 관련 하위 에이전트(또는 폴백 워커/세션 모드)의 의견을 모아 후보안 비교 매트릭스로 정리합니다. |
-| `bstack-shard` | 큰 자료를 출처 참조가 남는 작업 단위로 나눕니다. |
-| `bstack-eval` | 측정 기준과 블라인드 과제로 Bstack Skill을 평가합니다. |
-| `bstack-customize` | 팀의 역할 설정, Skill 호출 조건, 템플릿을 조정합니다. |
+| `bstack-eval` | 사람 예시 채점(`PASS`/`MID`/`FAIL`) 교정과 블라인드 A/B 비교로 Bstack Skill을 평가합니다. |
 
 일부 고급 Skill을 실제로 실행하려면 호스트에서 작업자나 검증 도구를 사용할 수 있어야 합니다. [Core 카탈로그](../release/core/CATALOG.md) · [Full 카탈로그](../release/full/CATALOG.md)
 

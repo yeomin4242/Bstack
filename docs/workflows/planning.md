@@ -2,7 +2,7 @@
 
 [한국어](planning.ko.md) · [Usage guide](../usage.md)
 
-Start here when the requested behavior needs a product decision or several related changes. Bring an issue, notes, an agreed brief, or an existing ticket. On an existing (Brownfield) codebase with ambiguous direction, clear the fog first with `bstack-grill` (single-session) or `bstack-wayfinder` (multi-session, Full) before writing a Plan or Epic. A bounded bug with a reproducible check can go straight to [Build](build.md).
+Start here when the requested behavior needs a product decision or several related changes. Bring an issue, notes, an agreed brief, or an existing ticket. On an existing (Brownfield) codebase with ambiguous direction, use `bstack-reframe` (when domain terminology is vague) and clear the fog with `bstack-grill` (single-session `decision-brief`, or multi-session Wayfinder `map.md`) before writing a Plan or Epic. A bounded bug with a reproducible check can go straight to [Build](build.md).
 
 ```mermaid
 flowchart TD
@@ -11,15 +11,15 @@ flowchart TD
     Start([Feature idea or existing work]) --> Existing{Approved ticket available?}
     Existing -->|Yes| Plan["bstack · Request a plan only"]
     Existing -->|No| Settled{Requirements agreed?}
-    Settled -->|Yes| Epic["bstack-epics · Draft the Epic"]
+    Settled -->|Yes| Epic["bstack-tickets · Draft the Epic"]
     Settled -->|No| PRD["bstack-prd · Draft requirements"]
     PRD --> Product{PRD approved?}
     Product -->|No| Decision([Wait for the product decision])
     Product -->|Yes| Epic
     Epic --> Scope{Epic scope agreed?}
     Scope -->|No| Decision
-    Scope -->|Yes| Refine["bstack-epics · Refine the Epic"]
-    Refine --> Stories["bstack-stories · Draft entries"]
+    Scope -->|Yes| Refine["bstack-tickets · Refine the Epic"]
+    Refine --> Stories["bstack-tickets · Slice entries"]
     Stories --> Story{Entry approved?}
     Story -->|No| Decision
     Story -->|Yes| Plan
@@ -29,7 +29,7 @@ flowchart TD
 ## Example requests
 
 1. **Agree on the behavior.** Select `bstack-prd`. “Draft a short PRD for renaming a saved bookmark. Keep the URL unchanged and make the new title persist after reload. Leave search and folders outside the scope. Save it as `prd-bookmarks.md`.” Read the result and resolve the decisions before approving it.
-2. **Prepare a ticket.** Give `bstack-epics` the approved source. Ask for a thin Epic with its outcome, boundaries, and acceptance check. Confirm the scope and ask to refine it, then use `bstack-stories` to produce entries in that Epic. Approve the entry you want to build. Its `verify` should describe an executable check.
+2. **Prepare a ticket.** Give `bstack-tickets` (Sofia) the approved source. Ask for a thin Epic with its outcome, boundaries, and acceptance check. Confirm the scope and ask to refine it, then slice entries in that Epic. Approve the entry you want to build. Its `verify` should describe an executable check.
 3. **Save the plan.** Select `bstack`. “Write only the implementation plan for `_bstack-output/initiative-bookmarks/tickets/epic-bookmark-titles/tickets/tickets.toml#1`. Stop after saving the plan.”
 
 ## Hand off to Build
