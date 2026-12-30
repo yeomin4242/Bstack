@@ -10,4 +10,4 @@ Do not start the next fix before the premise is written down and tested.
 
 ---
 
-**Upstream source:** [pstack `principle-attack-the-premise`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-attack-the-premise/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).
+**Upstream source:** [pstack `principle-attack-the-premise`](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-attack-the-premise/SKILL.md) (commit `af458a9b16b38f5777f6961c27cd628910380dfa`).

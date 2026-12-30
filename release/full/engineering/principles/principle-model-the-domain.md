@@ -10,4 +10,4 @@ The sign that you skipped this: a feature that grows an if/else chain by one mor
 
 ---
 
-**Upstream source:** [pstack `principle-model-the-domain`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-model-the-domain/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).
+**Upstream source:** [pstack `principle-model-the-domain`](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-model-the-domain/SKILL.md) (commit `af458a9b16b38f5777f6961c27cd628910380dfa`).

@@ -15,4 +15,4 @@ Stack follow-ups by base branch. Open PRs ready, through the run's PR tool with 
 - **Authority/mode:** `external-write`. Run available Bstack review / unslop checks; never claim unexecuted checks ran.
 - **Exit boundary:** Return the created PR URL (or draft PR description when Forge tooling is unavailable). Opening a PR does not authorize Babysit or Shipping.
 
-**Upstream source:** [pstack `opening-a-pr`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/poteto-mode/playbooks/opening-a-pr.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).
+**Upstream source:** [pstack `opening-a-pr`](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/poteto-mode/playbooks/opening-a-pr.md) (commit `af458a9b16b38f5777f6961c27cd628910380dfa`).

@@ -8,4 +8,4 @@ Scaffold first. Whatever helps every later phase (CI, tests, shared types) goes 
 
 ---
 
-**Upstream source:** [pstack `principle-foundational-thinking`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/principle-foundational-thinking/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).
+**Upstream source:** [pstack `principle-foundational-thinking`](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-foundational-thinking/SKILL.md) (commit `af458a9b16b38f5777f6961c27cd628910380dfa`).

@@ -1,6 +1,8 @@
 # Requirements
 
-Turns any intent input (PRD, BRD, charter, brief, UX, transcript, `intent.md`, or notes) into a concise container ticket (`program-<slug>.md`, `initiative-<slug>.md`, `epic-<slug>.md`) with verbatim IDs, `Capabilities` or EARS `Requirements`, EARS `Invariants`, `OKRs`, `Assumption:`, and `Open question:` lines plus backlinked companions. Sofia stays off Bstack facilitation and never invents product or UX discovery decisions.
+Turns any intent input (PRD, BRD, charter, brief, UX, transcript, `intent.md`, or notes) into a concise container ticket (`program-<slug>.md`, `initiative-<slug>.md`, `epic-<slug>.md`) with verbatim IDs, `Capabilities` or EARS `Requirements`, EARS `Invariants`, `OKRs`, `Assumption:`, and `Open question:` lines plus backlinked companions. Sofia stays off Bstack facilitation (`workflows/bmad/facilitate.md`) and never invents product or UX discovery decisions.
+
+_None._
 
 ## Workspace
 
@@ -22,7 +24,7 @@ On a container, SPEC is the only writer of those derived lines; a change goes to
 
 It leaves the title, outcome, boundaries, and non-derived Notes (`Decision:`, `Parked:`, `Source conflict:`) untouched. A source id on a line must exist in `sources:`; neither list names the memlog, README files, or process records.
 
-Append entries directly to `.memlog.md` (one line per entry, append-only; no external script required):
+Writes go through `{skill-root}/scripts/memlog.py`:
 
 - append directly to `<ticket-folder>/.memlog.md` (format in `templates/memlog-example.md`) — once, at create.
 - append directly to `<ticket-folder>/.memlog.md` (format in `templates/memlog-example.md`) — one per line; batch them in one shell call per section.
@@ -30,7 +32,7 @@ Append entries directly to `.memlog.md` (one line per entry, append-only; no ext
 
 ## The Operation
 
-Inspect the container file and `tickets/tickets.toml` first when a container file exists; when no container file exists yet, inspect the folder directly for existing run directories. Read the input, any linked `sources:`/`companions:`, and every final entry in `unadopted_runs` in **one pass**. Flag `status: draft` runs as unfinished work-in-progress rather than adopting them into `companions:` unless the user asks, and do not sweep brainstorm, research, or walkthrough folders into `companions:`.
+Run direct `tickets/tickets.toml` and ticket markdown inspection on the container first when a container file exists; when no container file exists yet, inspect the folder directly for existing run directories. Read the input, any linked `sources:`/`companions:`, and every final entry in `unadopted_runs` in **one pass**. Flag `status: draft` runs as unfinished work-in-progress rather than adopting them into `companions:` unless the user asks, and do not sweep brainstorm, research, or walkthrough folders into `companions:`.
 
 When adopting a `prd-epic` whose `Changes to the parent` is not `None`, update the parent container ticket in the same pass (or name syncing the parent as the immediate next step).
 
@@ -72,7 +74,7 @@ Load-bearing content needing more than one line (tables, diagrams, mockups, deep
 
 ## Spec Law
 
-1. **Each Requirements line states an atomic EARS `shall` clause (active voice, named subject, <= 25 words, zero vague qualifiers).**
+1. **Each Requirements line states an atomic EARS `shall` clause (active voice, named subject, zero vague qualifiers).**
 2. **Requirements say WHAT, not HOW.** Implementation goes in a companion.
 3. **Invariants bind every child in EARS Ubiquitous or Unwanted syntax.**
 
@@ -92,7 +94,7 @@ Before presenting any create or update, run two passes.
 
 Record each pass's verdict to `.memlog.md` (`append --type event`); mention a pass to the user only when it changed something they approved.
 
-Run self-check open container/story EARS clauses directly (when present) as an advisory check on open containers: fix genuine EARS or clarity gaps while keeping intentional user-approved wording intact.
+Check open containers for atomic EARS wording and pragmatic ASD-STE100 clarity before presenting, keeping intentional user-approved wording intact.
 
 ## When lines change
 
@@ -106,6 +108,8 @@ In one or two sentences, report the container path, requirement count, adopted o
 
 When ready, offer to slice (or re-slice stale children) per `slice.md`. On the repo store, user approval commits via `write` (`board.md`); with a tracker, it remains local in the tree until published.
 
+_None._
+
 ---
 
 ## Validation checks
@@ -114,11 +118,11 @@ When ready, offer to slice (or re-slice stale children) per `slice.md`. On the r
 
 ### Ticket
 
-- References and `context:` paths open (verify zero missing `context:` paths); no unfilled placeholders; assumptions marked.
+- References and `context:` paths open (direct `tickets/tickets.toml` and ticket markdown inspection reports zero `missing_context`); no unfilled placeholders; assumptions marked.
 - Nothing contradicts its epic file, its companions, the architecture, or a recorded decision.
 
 - A Refined Story points back to the epic ticket when an epic exists (never duplicating parent spec prose; standalone `backlog/` stories and bugs invent no epic ids), uses flat atomic EARS clauses and compact I/O verification, cites verbatim IDs (`E0X-REQ-xx`, `REQ-NN`, `INV-N`, `(OKR-N)`, or legacy `R<n>`), and links UX/contract files (unless declined).
-- Each unrefined entry has a 1–2 sentence outcome `description`, `unknown` when one is known, and a `verify` a non-builder can run. Bugs, `refine = true` entries, and leaves with no entry need full criteria before execution; run a direct EARS advisory self-check on EARS-aligned open files (legacy `R<n>` / GWT tickets stay valid).
+- Each unrefined entry has a 1–2 sentence outcome `description`, `unknown` when one is known, and a `verify` a non-builder can run; bugs, `refine = true` entries, and leaves with no entry need full criteria before execution (legacy `R<n>` / GWT tickets stay valid).
 
 - A ticket needing full criteria and covering an id in a `Source conflict:` line with no later `Decision:` has `refined: false`.
 
@@ -126,27 +130,27 @@ When ready, offer to slice (or re-slice stale children) per `slice.md`. On the r
 
 Every entry in the epic's `tickets.toml`, draft or committed, pulled or not.
 
-- Tickets cover every active epic `E0X-REQ-xx` / `REQ-NN` (or legacy `R<n>`) including `IF ... THEN` failure paths and `(OKR-N)` measurement clauses not parked with the user; direct traceability check across `<epic-folder>` shows zero uncovered IDs, dangling `covers`, covers drift, unmapped OKRs, or missing `context:` paths.
-- Review any EARS self-check warnings on EARS-aligned open files and fix real gaps; legacy `R<n>` / GWT trees stay valid, and once story files exist every covered item and binding `INV-N` is proven by at least one EARS/verification check.
+- Tickets cover every active epic `E0X-REQ-xx` / `REQ-NN` (or legacy `R<n>`) including `IF ... THEN` failure paths and `(OKR-N)` measurement clauses not parked with the user; direct `tickets/tickets.toml` and ticket markdown inspection reports zero `uncovered_ids`, `dangling_covers`, `covers_drift`, `unmapped_okrs`, or `missing_context`.
+- Once story files exist, every covered item and binding `INV-N` is proven by at least one EARS/verification check (legacy `R<n>` / GWT trees stay valid).
 
 - When `prd-epic` provides `Chunky story slice map`, entries adopt its story names, boundaries, and 100% REQ + OKR + `INV-N` coverage verbatim unless a dated `Decision:` records a conflict.
-- Every entry's `description` is 1–2 outcome sentences (never a mini-spec); stories are cohesive, end-to-end verifiable journeys with no horizontal micro-stories and no standalone setup or go-live story unless explicitly requested.
+- Every entry's `description` is 1–2 outcome sentences (never a mini-spec); stories are cohesive, end-to-end verifiable journeys with no horizontal micro-stories and no standalone setup or go-live story unless explicitly requested (except intentional expand–contract migration slices where each slice lands and verifies end-to-end safely).
 - Every UI-bearing entry cites the UX artifacts relevant to that entry (`DESIGN.md`, relevant `EXPERIENCE.md#<section>`, and promoted mockups or wireframes for its surfaces) in `references` and `context` (unless a dated `Decision:` records UX was declined); shared UX, architecture, and integration work is covered without gaps; results satisfy `Done when`; citing an id alone is not coverage.
-- Every `after`, cross-epic too, is a real prerequisite, not restated order; once `tickets.toml` exists, direct inspection of the epic shows no cycle, drift, unpinned/undeclared `after`, or order conflict; the epic's Notes hold a dated `Decision:` line for each sequencing decision.
+- Every `after`, cross-epic too, is a real prerequisite, not restated order; once `tickets.toml` exists, direct `tickets/tickets.toml` and ticket markdown inspection on the epic shows no cycle, `drift`, `unpinned_after`, `undeclared_after`, or `order_conflict`; the epic's Notes hold a dated `Decision:` line for each sequencing decision.
 - For any entry left thin without a story file, a builder could write each story's acceptance criteria from the epic, entry, and references; if not, fix the epic, not the 1–2 sentence `description` and `verify`.
 
 ### Tree
 
 The container (`program` or `initiative`), its `tickets.toml` (draft or committed), and child files once written.
 
-- Every parent `INIT-01..`, `CAP-N`, `E01..`, `OKR-N`, and baseline (including long-horizon targets) maps verbatim to an owning child (`covers`, `okrs`, `Invariants`) or explicit `Parked:` / `Open question:` gap; direct traceability check across `<container>` is clean (outside unrefined stubs) and any EARS self-check findings on open files are triaged cleanly.
+- Every parent `INIT-01..`, `CAP-N`, `E01..`, `OKR-N`, and baseline (including long-horizon targets) maps verbatim to an owning child (`covers`, `okrs`, `Invariants`) or explicit `Parked:` / `Open question:` gap, and direct `tickets/tickets.toml` and ticket markdown inspection reports `clean: true` outside unrefined stubs.
 
 - When a `prd-program` (`INIT-01`..) or `prd` (`CAP-N`, `E01`..) map exists, names, verbatim IDs, and boundaries match (barring a recorded `Decision:`); on non-PRD slices, 1 capability = 1 epic (single-story capabilities stay stories; no rollout, migration, or pilot phases cut as epics or initiatives).
 - Each child's `covers` cites parent IDs verbatim without minting `R<n>` wrappers (legacy `R<n>` trees stay valid untouched); a grandchild's `covers` resolves through its parent's `Capabilities` or `Requirements`.
-- Every source id on a `Capabilities` or `Requirements` line exists in `sources:`; every parent id exists in the parent's `Capabilities` or `Requirements`; folder inspection confirms final `unadopted_runs` are reconciled (or explicitly deferred) and draft runs are flagged; upstream inputs sit in `sources:` and adopted design, architecture, or test contracts sit in `companions:`.
+- Every source id on a `Capabilities` or `Requirements` line exists in `sources:`; every parent id exists in the parent's `Capabilities` or `Requirements`; direct `tickets/tickets.toml` and ticket markdown inspection shows final `unadopted_runs` reconciled (or explicitly deferred) and draft runs flagged; upstream inputs sit in `sources:` and adopted design, architecture, or test contracts sit in `companions:`.
 - Every unit the source touches is an epic, out of scope, or a touch point (consumed or configured only, named in the initiative's Boundaries with its owner).
 - Each decision several epics adopt has one home: an architecture spine section, or an opening-epic entry (first `[[epic]]`) the others wait on.
-- Every written epic file has Outcome, `Done when` (target OKR band and deliverables), Boundaries, its `covers`, and references; one with `refined: false` needs no Requirements or breakdown yet; the initiative's `tickets.toml` lists every epic in build order, each `after` naming what it needs, and direct inspection shows no dependency cycle or order conflict.
+- Every written epic file has Outcome, `Done when` (target OKR band and deliverables), Boundaries, its `covers`, and references; one with `refined: false` needs no Requirements or breakdown yet; the initiative's `tickets.toml` lists every epic in build order, each `after` naming what it needs, and direct `tickets/tickets.toml` and ticket markdown inspection shows no cycle or `order_conflict`.
 - A program's (or parent initiative's) `tickets.toml` lists every child initiative in build order with `after` naming what it needs, each child nested under `tickets/initiative-*` (or legacy sibling for older parent initiatives) with `sources:` citing the parent file and zero `order_conflict`.
 - Each `tickets.toml` holds child initiatives, epics, or entries — one kind only; with epics, no leaf sits in the initiative's `tickets/` folder.
 
@@ -168,7 +172,7 @@ An item is a set entry, a tree epic, or a program's or parent initiative's child
 ## Bstack native notes
 
 - Operate directly on container markdown files, `.memlog.md` (format: [../../templates/memlog-example.md](../../templates/memlog-example.md)), and `tickets/tickets.toml` with zero external script dependency.
-- Preserve existing Initiative/Epic paths and stable `R<n>` / `E0X-REQ-xx` / `REQ-NN` IDs; qualify cross-ticket references by owning path and local ID ([handoff.md](handoff.md)).
+- Preserve existing Initiative/Epic paths and stable `R<n>` / `E0X-REQ-xx` / `REQ-NN` / `CAP-N` IDs; qualify cross-ticket references by owning path and local ID ([handoff.md](handoff.md)).
 - Resolve `{output_folder}` via [../../references/output-folder.md](../../references/output-folder.md).
 
-**Upstream source:** [BMAD-METHOD `bmad-agent-po/references/spec.md`](https://github.com/bmad-code-org/BMAD-METHOD/blob/466d3822ba28eeff215d08a52500b2aa4df06cf3/skills/method/bmad-agent-po/references/spec.md) (commit `466d3822ba28eeff215d08a52500b2aa4df06cf3`).
+**Upstream source:** [BMAD-METHOD `bmad-agent-po/references/spec.md`](https://github.com/bmad-code-org/BMAD-METHOD/blob/8ab4695d53138a554fb473030fd11cfb47c6dafc/skills/method/bmad-agent-po/references/spec.md) (commit `8ab4695d53138a554fb473030fd11cfb47c6dafc`).

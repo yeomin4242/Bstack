@@ -4,7 +4,7 @@ Bstack은 프로젝트 파일을 수정하는 설치 프로그램 없이 **호�
 
 | Host | Manifest | 기대되는 구성 | 실제 검증 |
 |---|---|---|---|
-| Grok Build 데스크톱 (구 Cursor) | `.cursor-plugin/plugin.json` | Skill 31/40개, Poteto·Matt을 포함한 에이전트 7개 | `NOT RUN` |
+| Grok Build 데스크톱 (구 Cursor) | `.cursor-plugin/plugin.json` | Skill 18/24개, Poteto·Matt을 포함한 에이전트 7개 | `NOT RUN` |
 | Claude Code | `.claude-plugin/plugin.json` | 이름공간 Skill, Poteto·Matt을 포함한 에이전트 7개 | `NOT RUN` |
 | Codex | `.codex-plugin/plugin.json` | 호환 Skill 플러그인; 네이티브 BMAD 하위 Agent 동등성은 주장하지 않음 | `NOT RUN` |
 

@@ -16,11 +16,11 @@
 
 **Authority/mode:** `plan-only`. Poteto may write one Plan file in this stage. Implementation has its own exit and authorization through [Build](../../skills/bstack-build/SKILL.md).
 
-- **Ticket & output folder:** For a Ticket request, resolve the owning path and local Entry ID and read accepted intent, dependencies, and runnable acceptance. Return an unresolved legacy Initiative-level Entry to Sofia without writing files. For a standalone Plan without a Ticket, resolve location via [Bstack output folder](../../references/output-folder.md) (`backlog/` by default).
+- **Ticket, deferred work & output folder:** For a Ticket request, resolve the owning path and local Entry ID and read accepted intent, dependencies, and runnable acceptance. Return an unresolved legacy Initiative-level Entry to Sofia without writing files. A `decision-brief` or `wayfinder-map` from `bstack-grill` is planning input, never an implementation approval or Story Plan by itself. Before writing the Plan, check `<output_folder>/deferred-work.md` ([deferred-work.md](../../templates/deferred-work.md)) for `open` entries overlapping target files and surface them so the user can include or defer them explicitly. For a standalone Plan without a Ticket, resolve location via [Bstack output folder](../../references/output-folder.md) (`backlog/` by default).
 - **Plan format & baseline:** Use the [Story Plan format](../../templates/story-plan.md) with `status: draft` and blank `baseline_revision` for new Plans; preserve existing execution state, baseline, and history on existing Plans. Read the saved Plan back and return its exact path. For Plan-only, stop and provide a ready-to-send `bstack-build` prompt.
 
 ### Build handoff
 
-- Read the Plan at its actual path and [validate the Ticket handoff](../../workflows/bmad/handoff.md#end-to-end-contract-check-per-handoff) before writing code. Before the first edit, write and verify Git `HEAD` as `baseline_revision` (or `NO_VCS`). A status, a Party recommendation, a Grill decision-brief, a Wayfinder map, or a Plan review request alone does not authorize code changes.
+- Read the Plan at its actual path and [validate the Ticket handoff](../../workflows/bmad/handoff.md#end-to-end-contract-check-per-handoff) before writing code. Before the first edit, write and verify Git `HEAD` as `baseline_revision` (or `NO_VCS`). A status, a Party recommendation, a `decision-brief`, or a Plan review request alone does not authorize code changes.
 
-**Upstream source:** [pstack `multi-phase-plan`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).
+**Upstream source:** [pstack `multi-phase-plan`](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md) (commit `af458a9b16b38f5777f6961c27cd628910380dfa`).

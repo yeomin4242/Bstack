@@ -19,4 +19,4 @@
 - **Rebase / restack & merge race protection:** Compare `git patch-id`, base/dependencies, and tested surface before reusing any verdict. Supply expected head (and exact base enforcement when required by the request; if the Forge cannot enforce an exact base at write time, return `BLOCKED` before submitting). On any expected-head mismatch, base-change refusal, or outdated-branch refusal, stop, re-read the PR, record requested vs observed revisions, and return `BLOCKED` — never silently replace the SHA, retry, or queue.
 - **Post-merge boundary:** Query the Forge after each merge to confirm true state. Never auto-mark a Story `done` or launch Retrospective.
 
-**Upstream source:** [pstack `shipping`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/poteto-mode/playbooks/shipping.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).
+**Upstream source:** [pstack `shipping`](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/poteto-mode/playbooks/shipping.md) (commit `af458a9b16b38f5777f6961c27cd628910380dfa`).

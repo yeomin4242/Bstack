@@ -19,4 +19,4 @@ No PR, no babysit, no `architect` unless the investigation precedes a code chang
 
 - **Authority/mode:** `read-only`. Stop at the investigation answer; do not edit code, open a PR, or start Babysit/Shipping.
 
-**Upstream source:** [pstack `investigation`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/poteto-mode/playbooks/investigation.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).
+**Upstream source:** [pstack `investigation`](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/poteto-mode/playbooks/investigation.md) (commit `af458a9b16b38f5777f6961c27cd628910380dfa`).

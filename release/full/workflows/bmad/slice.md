@@ -9,17 +9,19 @@ The altitude comes from the work itself, never from team size or time:
 
 When a `prd-program` Initiative Map (`INIT-01`..), `prd` Capabilities Matrix / Epic Map (`CAP-N`, `E01`..), or `prd-epic` `Chunky story slice map` exists, adopt its names, verbatim IDs (`INIT-01..`, `CAP-N`, `E01..`, `E0X-REQ-xx`, `INV-N`, `OKR-N`), boundaries, and scope without minting `R<n>` wrappers (while `tickets.toml` `id`s use integers from `next_id`). Flag only real code, invariant, or scope conflicts to the user rather than renaming or moving scope on your own.
 
+_None._
+
 ## Every container, in order
 
-1. **Envelope & reconciliation.** Read the container file first when it exists, then run `tickets/tickets.toml` direct inspection on the container (if no container file exists yet, inspect the folder directly). A document in the folder is an input, not the container; reconcile a missing container and all final `unadopted_runs` in one pass per `spec.md`, flagging `draft` runs as unfinished.
+1. **Envelope & reconciliation.** Read the container file first when it exists, then run direct `tickets/tickets.toml` and ticket markdown inspection on the container (if no container file exists yet, inspect the folder directly). A document in the folder is an input, not the container; reconcile a missing container and all final `unadopted_runs` in one pass per `spec.md`, flagging `draft` runs as unfinished.
 2. **Requirements.** Unwritten spec sections are written per The Operation in `spec.md`; an epic's are written when it is refined.
 3. **Complete the container.** Confirm known unknowns in Notes, Outcome, and `Done when` against Capabilities/Requirements and Invariants (or Constraints on legacy trees). When the container was just written, confirm its scope with the user before slicing, unless it came from a PRD the user just finished.
 
 ## Read the code
 
-Before planning an epic's stories on an existing codebase, read enough code to see which stories would touch the same code.
+Before planning an epic's stories on an existing codebase, read enough code (plus `GLOSSARY.md` and `docs/adr/` when present) to see which stories touch the same code and whether any helper or capability already exists so you do not slice duplicate work.
 
-Where the code contradicts a Requirements line, add a `Source conflict:` line (the template's format) to the Notes of the container that owns the line, tell the user, and offer the correction through `spec.md`.
+Where the code or an existing ADR contradicts a Requirements line, add a `Source conflict:` line (the template's format) to the Notes of the container that owns the line, tell the user, and offer the correction through `spec.md`.
 
 ## One message, then revise
 
@@ -35,7 +37,7 @@ Adopt `prd-program` (`INIT-01`..) verbatim when present; never cut rollout, migr
 
 On approval, create each child under `tickets/initiative-<slug>/` (`type: initiative`) from `[../../templates/initiative.md](../../templates/initiative.md)` with the program file in `sources:`.
 
-Do not invent or write a child initiative's requirements before its own discovery/PRD; when a child is taken up with open product questions, recommend John (`prd`) in a fresh chat unless the user explicitly skips. Commit; to work a child, set `core.active_initiative` to `<program-slug>/tickets/<initiative-slug>` per `workflow.md` (`tickets/tickets.toml` direct inspection on the program rolls up every child).
+Do not invent or write a child initiative's requirements before its own discovery/PRD; when a child is taken up with open product questions, recommend John (`prd`) in a fresh chat unless the user explicitly skips. Commit; to work a child, set `core.active_initiative` to `<program-slug>/tickets/<initiative-slug>` per `workflow.md` (direct `tickets/tickets.toml` and ticket markdown inspection on the program rolls up every child).
 
 ## Initiative into epics
 
@@ -50,7 +52,7 @@ Either way:
 - **Closed-loop OKRs:** map every OKR and baseline (including long-horizon targets) to an owning epic and instrumentation — or flag explicitly every unowned OKR or baseline as an unmapped gap in the container's Notes (`Open question:` or `Parked:`) before approval rather than leaving targets orphaned.
 - Include integrated verification in each epic's `Done when` without forcing standalone go-live stories.
 
-Draft `tickets/tickets.toml` from `[../../templates/ticket-tree-examples.md](../../templates/ticket-tree-examples.md)`: one `[[epic]]` per epic in build order with `id`, `description` (outcome), parent `covers` (`CAP-N` / `E01..`, or legacy `R<n>`), `okrs` (`OKR-N`), and `after` naming what it needs from which epic (`after` on an epic file only for a whole-epic gate). Run the tree coverage and traceability checks directly against the initiative `tickets.toml` and container files, then present the draft in build order saying whether it came verbatim from the PRD map or is your cut, showing each epic's boundary, OKR/baseline ownership (plus any unmapped gaps), tracer path, touch points, and cross-epic decisions.
+Draft `tickets/tickets.toml` from `[../../templates/ticket-tree-examples.md](../../templates/ticket-tree-examples.md)`: one `[[epic]]` per epic in build order with `id`, `description` (outcome), parent `covers` (`CAP-N` / `E01..`, or legacy `R<n>`), `okrs` (`OKR-N`), and `after` naming what it needs from which epic (`after` on an epic file only for a whole-epic gate). Run the tree check in `validate.md` and direct `tickets/tickets.toml` and ticket markdown inspection, then present the draft in build order saying whether it came verbatim from the PRD map or is your cut, showing each epic's boundary, OKR/baseline ownership (plus any unmapped gaps), tracer path, touch points, and cross-epic decisions.
 
 On approval, create each new epic under `tickets/epic-<slug>/` from `[../../templates/epic.md](../../templates/epic.md)`, written thin: Description, Outcome, OKRs, Invariants, Boundaries, known `Done when`, parent References, `covers`, `okrs`, `invariants`, `after`, `refined: false`, and no Requirements. Commit (on a tracker, publish) per `board.md`.
 
@@ -60,13 +62,13 @@ Stop here unless the user wants to refine an epic now.
 
 ## Refining an epic
 
-An epic with `refined: false` has its scope agreed, not its detail; refine it on request or before planning its stories. Read the epic file first, then inspect `<epic-folder>` and `tickets/tickets.toml` directly for `unadopted_runs` and `companions` and reconcile any final unadopted epic runs via `spec.md` in one pass (flagging `draft` runs as unfinished).
+An epic with `refined: false` has its scope agreed, not its detail; refine it on request or before planning its stories. Read the epic file first, then run direct `tickets/tickets.toml` and ticket markdown inspection (`unadopted_runs`, `companions`) and reconcile any final unadopted epic runs via `spec.md` in one pass (flagging `draft` runs as unfinished).
 
 **PRD judgment gate (never a mechanical rule):** Evaluate explicitly whether the parent ticket, its companions (`prd`, `ux-*`, `arch-*`), and saved epic notes already settle how it works for users, its business rules/edge cases/failure paths, and what proves its target OKR band. Give **one clear recommendation with reasons** (never a neutral coin toss):
 
-- **Open product discovery remains (at real stakes):** stop and recommend a **fresh chat with John (`bstack-product-manager` (`bstack-prd`))** to create or update `prd-epic`, giving him the epic file, parent PRD (if any), and `<epic-folder>/prd-epic-<slug>/` (or the existing `prd-epic` run) as output. Never load John or Bstack facilitation inside Sofia's chat.
+- **Open product discovery remains (at real stakes):** stop and recommend a **fresh chat with John (`bstack-product-manager` (`bstack-prd`))** to create or update `prd-epic`, giving him the epic file, parent PRD (if any), and `<epic-folder>/prd-epic-<slug>/` (or the existing `prd-epic` run) as output. Never load John or Bstack facilitation (`workflows/bmad/facilitate.md`) inside Sofia's chat.
 
-- **Settled by parent + saved notes + companions, hobby stakes, or user explicitly skips `prd-epic`:** explain why no epic PRD is needed, derive the epic ticket via `spec.md` (recording any user skip of open questions as a dated `Decision:`), and re-read Outcome and `Done when`. Self-check EARS clauses, requirement traceability, and `tickets.toml` consistency directly on `<epic-folder>`, set `refined: true` once EARS Requirements pass with zero blocking open questions or conflicts, then commit (or publish) per `board.md`.
+- **Settled by parent + saved notes + companions, hobby stakes, or user explicitly skips `prd-epic`:** explain why no epic PRD is needed, derive the epic ticket via `spec.md` (recording any user skip of open questions as a dated `Decision:`), and re-read Outcome and `Done when`. Run direct `tickets/tickets.toml` and ticket markdown inspection alongside direct `tickets/tickets.toml` and ticket markdown inspection, set `refined: true` once EARS Requirements pass with zero blocking open questions or conflicts, then commit (or publish) per `board.md`.
 
 **Unprompted UX & Architecture offers before slicing:** Before planning stories on any refined or unrefined epic at real stakes lacking these companions for **this epic** (a parent `ux-system` does not replace `ux-epic`, and with no prior decline recorded in Notes):
 
@@ -81,7 +83,8 @@ After the epic file, read its breakdown, child tickets, `companions:`, and `unad
 **Story sizing and slice source:**
 
 - **With `prd-epic` `Chunky story slice map`:** adopt its story names, boundaries, verbatim `E0X-REQ-xx` / `REQ-NN` coverage, `(OKR-N)` measurements, and binding `INV-N` assignments verbatim (flagging only real code/invariant conflicts).
-- **Without a `Chunky story slice map`:** slice by cohesive end-to-end journeys sized by end-to-end verifiability in one sitting and clean review/context fit. Active epics typically hold 1–3 chunky stories (no fixed quota or cap; more may mean the epic is too large), never horizontal layers or topics (a migration, endpoint, screen, validation, or isolated config). Merge slices too small to verify as a real outcome; split only when independent workflows or failure domains cannot be verified together, or promote a second capability into a new epic.
+- **Without a `Chunky story slice map`:** slice by cohesive end-to-end journeys sized by verifiability in one sitting and clean review/context fit. Active epics typically hold 1–3 chunky stories (no fixed quota or cap; more may mean the epic is too large), never horizontal layers or topics (a migration, endpoint, screen, validation, or isolated config). Merge slices too small to verify as a real outcome; split only when independent workflows or failure domains cannot be verified together, or promote a second capability into a new epic.
+- **Wide schema or API migrations (exception to no standalone migration slices):** use expand–contract slices (additive compatibility -> migrate callers -> remove old path) only when an atomic single-story migration is unsafe, ensuring each slice lands and verifies end-to-end as a standalone runnable outcome.
 - **No standalone setup or go-live stories:** fold setup and platform baselines into the first journey story that needs them, each `hitl` step onto the first story needing it, and validation, error handling, instrumentation, tests, and production delivery into the journeys they serve (deployment into the final journey story unless explicitly requested).
 - **Shared code lane:** stories touching the same code form one ordered lane; offer a closing end-to-end suite only if a test plan calls for it or the user asks.
 
@@ -98,7 +101,7 @@ With the draft, name parallel work and deferred scope. A split while planning ad
 
 The user approves each story (`refined: true`), or may opt to detail only the next story now and leave the rest as thin `refine = true` entries (which stay in `ready_to_refine`, not `ready_to_start`, until detailed at pickup).
 
-Re-run coverage, dependency, traceability, and EARS self-checks directly across the approved story set in `<epic-folder>` so every epic `E0X-REQ-xx` / `REQ-NN`, binding `INV-N`, and `(OKR-N)` measurement passes with zero gaps and results satisfy `Done when`.
+Re-run the Set check in `validate.md`, direct `tickets/tickets.toml` and ticket markdown inspection, and direct `tickets/tickets.toml` and ticket markdown inspection across the approved story set so every epic `E0X-REQ-xx` / `REQ-NN`, binding `INV-N`, and `(OKR-N)` measurement passes with zero gaps and results satisfy `Done when`.
 
 Then repoint any `blocks` entries waiting on this epic to the exact entry, clear any `unpinned_after`, `undeclared_after`, or `order_conflict`, and commit — or on a tracker, offer to publish **after** the stories are approved (`board.md`) so each story is sent once and complete.
 
@@ -107,6 +110,8 @@ Report the `ready_to_start` approved stories (and any `ready_to_refine` stories 
 ## Re-slicing
 
 When completed work changes the picture, revise unstarted entries and tickets in place with the user, keeping each `id`; run the set check before approval, commit (on a tracker, publish) per `board.md`, and record the reason in the epic's Notes.
+
+_None._
 
 ---
 
@@ -117,4 +122,4 @@ When completed work changes the picture, revise unstarted entries and tickets in
 - Keep new `[[entry]]` items under refined Epics (`tickets/epic-<slug>/tickets/tickets.toml`); route standalone single-story work to `backlog/` or direct Poteto execution without inventing synthetic Epics. Preserve existing legacy Initiative-level entries' paths and IDs.
 - Recommend fresh-chat specialist handoffs (`bstack-prd`, `bstack-ux`, `bstack-architecture`) or `bstack-build` instead of loading another owner inside Sofia's pass.
 
-**Upstream source:** [BMAD-METHOD `bmad-agent-po/references/slice.md`](https://github.com/bmad-code-org/BMAD-METHOD/blob/466d3822ba28eeff215d08a52500b2aa4df06cf3/skills/method/bmad-agent-po/references/slice.md) (commit `466d3822ba28eeff215d08a52500b2aa4df06cf3`).
+**Upstream source:** [BMAD-METHOD `bmad-agent-po/references/slice.md`](https://github.com/bmad-code-org/BMAD-METHOD/blob/8ab4695d53138a554fb473030fd11cfb47c6dafc/skills/method/bmad-agent-po/references/slice.md) (commit `8ab4695d53138a554fb473030fd11cfb47c6dafc`).

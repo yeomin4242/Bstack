@@ -2,6 +2,8 @@
 
 Leave remaining tickets true and never rewrite already-built plans. No proposal file.
 
+_None._
+
 1. **Map the blast radius.** Read the active ticket, its `.memlog.md`, breakdown, finished/in-progress children, and all linked companions (`prd*`, `ux*`/`DESIGN.md`/`EXPERIENCE.md`, `arch*`). When the change can ripple beyond one epic, inspect the parent initiative/program and sibling epics too; ask only what the tree cannot answer.
 2. **Triage impact and pick the path.** Summarize affected epics/stories, any `in-progress` build to pause (never edit its plan), any `done` code needing a follow-up story or rollback, and which companions are invalidated; the user decides scope:
    - *Contained or settled change:* continue through Steps 3–6 in one pass.
@@ -11,6 +13,8 @@ Leave remaining tickets true and never rewrite already-built plans. No proposal 
 5. **Drop.** Drop obsolete entries per Close, drop, move in `board.md`, clearing any `after` waiters on dropped items.
 6. **Record the reason.** Add a dated `Decision:` line in the Notes of each touched container, then report what changed, was dropped, needs specialist follow-up, and is ready.
 
+_None._
+
 ---
 
 ## Bstack native notes
@@ -18,4 +22,4 @@ Leave remaining tickets true and never rewrite already-built plans. No proposal 
 - Apply Steps 1–6 directly across the Bstack ticket tree ([spec.md](spec.md), [slice.md](slice.md), [board.md](board.md), [handoff.md](handoff.md)).
 - Map specialist handoffs to Bstack skills: John (`bstack-prd`), Sally (`bstack-ux`), Winston (`bstack-architecture`). Never silently edit in-progress Build plans or already-completed ticket records.
 
-**Upstream source:** [BMAD-METHOD `bmad-agent-po/references/replan.md`](https://github.com/bmad-code-org/BMAD-METHOD/blob/466d3822ba28eeff215d08a52500b2aa4df06cf3/skills/method/bmad-agent-po/references/replan.md) (commit `466d3822ba28eeff215d08a52500b2aa4df06cf3`).
+**Upstream source:** [BMAD-METHOD `bmad-agent-po/references/replan.md`](https://github.com/bmad-code-org/BMAD-METHOD/blob/8ab4695d53138a554fb473030fd11cfb47c6dafc/skills/method/bmad-agent-po/references/replan.md) (commit `8ab4695d53138a554fb473030fd11cfb47c6dafc`).

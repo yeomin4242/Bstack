@@ -8,7 +8,7 @@ Be scientific. Every shipped line traces to runtime evidence. Belt-and-suspender
 2. Binary-search the cause. Form the candidate hypotheses, then rule them out until one survives. Seed them with a trace of the affected subsystem and the **why** skill for regression history. Each pass, take the split that cuts the most remaining problem space, get runtime evidence, eliminate. When program state is unclear, add instrumentation or logging and read it as the code runs. Don't guess. Drive a long or stubborn hunt with the host's supported iteration/polling mechanism (or single-pass check when unavailable). Confirm the surviving *mechanism* with runtime evidence before step 3's `architect` or an `interrogate` fan-out.
 3. Plan the fix. If it crosses a function boundary, `architect` first. Delegate implementation to a subagent using your configured bug-fix model (default the host's highest-capability coding model) with a specific scope.
 4. Verify on the same surface. The original repro now passes. "Inconclusive" or wrong-surface is not a pass. Flag it. Unit tests show branch behavior, not bug absence.
-5. Stage the commits so the failing repro lands before the fix in git history. See the **tdd** skill for the failing-test-first cadence when the bug has a cheap local test path. Skip it when the test would be expensive, integration-heavy, or unclear.
+5. Stage the commits so the failing repro lands before the fix in git history. Write a focused failing regression test before the fix when the bug has an obvious, cheap local test path. Skip it when the test would be expensive, integration-heavy, or unclear.
    This is the canonical **sequence-verifiable-units** principle skill, the failing test first and the fix on top.
 6. Run **Opening a PR**.
 
@@ -18,8 +18,9 @@ Be scientific. Every shipped line traces to runtime evidence. Belt-and-suspender
 
 ## Bstack integration & boundaries
 
+- **Seam reproduction:** Reproduce the reported bug at the real failure seam before production edits, add a regression check when practical, and re-verify at that same interface.
 - **Delegation & checkpoints:** Delegate scoped edits through [Build delegation](../references/delegation.md#build-delegation) and record checkpoints per [Build checkpoints](../references/delegation.md#build-checkpoints).
 - **Host neutrality:** Use supported host tools when optional harnesses are absent; report inability to reproduce honestly rather than guessing.
 - **Boundaries:** Commit and open PRs only when authorized; do not auto-ship or alter Sofia's Requirements/Constraints.
 
-**Upstream source:** [pstack `bug-fix`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/poteto-mode/playbooks/bug-fix.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).
+**Upstream source:** [pstack `bug-fix`](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/poteto-mode/playbooks/bug-fix.md) (commit `af458a9b16b38f5777f6961c27cd628910380dfa`).
