@@ -30,7 +30,7 @@ Test against **real Cursor / Claude Code / Codex installations**. For each test,
 
 **Limits:** This checklist is not a runnable test suite. No claim is made that native host execution has already passed.
 
-## 0.2.2 — Actual host acceptance gates (additional manual cases)
+## Actual host acceptance gates (additional manual cases)
 
 These cases close the **documented procedure gap**, not the actual host-execution gap. Each remains `NOT RUN` until a human or available host runs it and records evidence. See [E2E_TICKET_ACCEPTANCE.md](E2E_TICKET_ACCEPTANCE.md) for copyable steps and the full sample contract.
 

@@ -1,4 +1,4 @@
-# BMAD V7-style Ticket Tree examples — Bstack Markdown adaptation
+# BMAD-style Ticket Tree examples — Bstack Markdown adaptation
 
 These examples describe the **files Sofia writes in the user's workspace**. They are NOT additional plugin executables and contain invented, illustrative product names. Preserve existing agreed Ticket IDs and layouts instead of replacing them with examples.
 
@@ -76,4 +76,4 @@ risk = "low"
 - The Plan may reach `built`; Sofia or an authorized user/orchestrator separately decides `done`. A PR `MERGED` does not imply Ticket `done`.
 - Never fabricate an Initiative/Epic/Story for a small direct engineering task. A backlog file or the user's bounded intent is enough.
 
-**Reference:** BMAD V7 `skills/method/bmad-agent-po/assets/tickets-template.toml` at the pinned source commit listed in `references/source-lock.md`. These are Bstack-authored illustrations, not verbatim upstream examples.
+**Reference:** BMAD `skills/method/bmad-agent-po/assets/tickets-template.toml` at the pinned source commit listed in `references/source-lock.md`. These are Bstack-authored illustrations, not verbatim upstream examples.

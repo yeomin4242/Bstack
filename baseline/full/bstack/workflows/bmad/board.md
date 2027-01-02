@@ -1,4 +1,4 @@
-# Sofia Board and Completion (BMAD V7 method adaptation)
+# Sofia Board and Completion (BMAD method adaptation)
 
 ## Read
 1. Resolve an explicit Ticket reference within the correct workspace and initiative, including planned entries that have no leaf file and standalone backlog entries.

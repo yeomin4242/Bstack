@@ -2,90 +2,140 @@
 
 [한국어](usage.ko.md)
 
-## Workflow diagrams
+## Full 24-skill overview
 
-Start with what you have. A focused bug with a reproducible check can go straight to Build. Plan first when the work needs product decisions or several related tickets.
+Every skill below can be invoked directly for its own stage, or coordinated via `/bstack`. Core includes 18 skills; Full adds the 6 marked `(Full)`.
 
-| What you have | What to do next |
-| --- | --- |
-| An idea, a brief, or an approved ticket that needs a plan | [Plan the work](workflows/planning.md) |
-| An approved change, a paused Plan, or a bounded bug | [Build, resume, and verify](workflows/build.md) |
-| A verified branch or an open PR | [Open, check, or merge a pull request](workflows/pull-request.md) |
-| A ticket to check or an outcome to accept | [Check or record ticket completion](workflows/ticket-completion.md) |
+```mermaid
+flowchart TB
+    ENTRY["bstack (Router · setup · context · customize · Plan-only)"]
 
-## Choose a skill
+    subgraph S1["1. Discover & Frame"]
+        REFRAME["bstack-reframe"]
+        BRAIN["bstack-brainstorm"]
+        RES["bstack-research"]
+        BRIEF["bstack-brief"]
+    end
 
-Select the skill in your coding tool. You do not need to memorize all 18/24 skills: start with `/bstack` when unsure, and keep 4–5 everyday skills handy (`bstack-grill`, `bstack-build`, `bstack-code-review`, `bstack-ship`, plus `bstack-reframe` when framing an unfamiliar domain). A named skill returns the result of its own stage. [Install Bstack](installation.md) · [How to select Bstack in each tool](../README.md#quick-start)
+    subgraph S2["2. Define & Decide"]
+        PRD["bstack-prd"]
+        UX["bstack-ux"]
+        ARCH["bstack-architecture"]
+        GRILL["bstack-grill"]
+        PARTY["bstack-party (Full)"]
+    end
 
-| Request | Skill |
-| --- | --- |
-| Translate a vague idea into expert terminology in one turn | `bstack-reframe` |
-| Explain how existing code works, trace history, blast radius, or walk through code | `bstack-explore` (`how`, `why`, `impact`, `walkthrough`) |
-| Settle ambiguous decisions on an existing (Brownfield) codebase | `bstack-grill` (single-session `decision-brief`, or multi-session Wayfinder `map.md`) |
-| Setup Bstack, capture repo rules (`AGENTS.md`), or customize | `/bstack setup`, `/bstack context`, `/bstack customize` |
-| Explore/pressure-test an idea or turn notes into a brief | `bstack-brainstorm` (Brainstorm/Forge) or `bstack-brief` |
-| Research with citations (Deep Recon v7.3), distill long docs, or shard | `bstack-research` |
-| Draft or update product requirements | `bstack-prd` |
-| Organize/refine Epics, slice Stories, inspect board, replan, or run retro | `bstack-tickets` |
-| Write a plan for an approved ticket and stop | `bstack` |
-| Implement, fix, add black-box E2E/API tests (`TEST`-only), or simplify | `bstack-build` |
-| Review a diff/PR (BMAD v7.3) or spec doc, or exercise real behavior | `bstack-code-review` for diff/PR/doc, `bstack-verify` for app/endpoint/command |
-| Compare decision options across multiple lenses (Full) | `bstack-party` |
-| Inspect or merge an open PR | `bstack-babysit` for status, `bstack-ship` for an authorized merge |
-| Harden repo types/lints/CI against recurring mistakes (or Reflect) | `bstack-correct` |
+    subgraph S3["3. Ticket & Code Design"]
+        TICKETS["bstack-tickets"]
+        EXPLORE["bstack-explore"]
+        DESIGN["bstack-code-design"]
+    end
 
-[Core skill list](../release/core/CATALOG.md) · [Full skill list](../release/full/CATALOG.md)
+    subgraph S4["4. Build & Verify"]
+        BUILD["bstack-build"]
+        VERIFY["bstack-verify"]
+        ARENA["bstack-arena (Full)"]
+        SWARM["bstack-swarm (Full)"]
+        FORMAL["bstack-formal (Full)"]
+    end
 
-## Working in an existing (Brownfield) codebase
+    subgraph S5["5. Review, Ship & Harden"]
+        REVIEW["bstack-code-review"]
+        INTERROGATE["bstack-interrogate (Full)"]
+        BABY["bstack-babysit"]
+        SHIP["bstack-ship"]
+        CORRECT["bstack-correct"]
+        EVAL["bstack-eval (Full)"]
+    end
 
-You do not need an upfront full-repo documentation pass before changing existing code. Follow this sequence based on scope:
+    ENTRY --> S1 --> S2 --> S3 --> S4 --> S5
+    ENTRY -->|"Fast track (small clear fix)"| BUILD
+```
 
-1. **Repo rules & verification (once per repo, optional):** Run `/bstack context` to adopt or create a lean `AGENTS.md` block, and `bstack-verify` when the repo has no scripted way to drive the real app/CLI/API.
-2. **Clear the fog before coding:**
-   - Vague everyday description of an unfamiliar domain → `bstack-reframe` (1-turn expert vocabulary & rewritten statement).
-   - Single-session ambiguity → `bstack-grill` (Matt looks up codebase facts read-only and interviews you in frontier rounds until decisions settle).
-   - Multi-session large effort → `bstack-grill` in Wayfinder mode (builds a local Decision Map at `_bstack-output/wayfinder/<slug>/map.md` and hands off when clear).
-3. **Plan first for medium/large changes, then build:**
-   - Small, clear bug or tweak → `bstack-build` directly (writes `*-result.md` AC proof with explicit `NOT VERIFIED` for unrun checks).
-   - Medium/large or cross-boundary change → `/bstack` (Plan-only) first, review the saved Plan, then run `bstack-build` on that Plan.
-4. **Prevent repeated mistakes:** When an agent hits the same repo pitfall twice, run `bstack-correct` to encode the fix in types, lints, or tests instead of adding more prose.
+## Greenfield
 
-## Compare options in Party mode (Full)
+Use when building a new product, module, or multi-story feature from scratch.
 
-Invoke `bstack-party` when an unresolved product or delivery choice needs multiple lenses. Every Party output keeps both role candidates and decision candidates visible in five blocks:
+```mermaid
+flowchart TD
+    IDEA(["New Idea"]) --> DISC["bstack-reframe · bstack-brainstorm · bstack-research"]
+    DISC --> BRIEF["bstack-brief"]
+    BRIEF --> SPEC["bstack-prd · bstack-ux · bstack-architecture"]
+    SPEC --> TKT["bstack-tickets (Epics & Stories)"]
+    TKT --> PLAN["/bstack (Plan-only)"]
+    PLAN -->|"fresh session"| BUILD["bstack-build → bstack-verify"]
+    BUILD --> SHIP["bstack-code-review → bstack-babysit → bstack-ship"]
+```
 
-1. **Decision Question & numbered Candidate Options (`Option A`, `Option B`, ...)** — If no options were supplied, Party frames 2–4 contrasting options upfront so every role evaluates the exact same list.
-2. **Party Roster & Status** — Displays all 7 personas — Mary (📊 Analyst), John (📋 PM), Winston (🏗️ Architect), Sally (🎨 UX), **Sofia (🎯 PO)**, **Matt (🧭 Brownfield)**, and **Poteto (🥔 Engineering, strictly read-only in Party)** — as `ACTIVE` or `STANDBY`, auto-matching Sofia on scope/slicing/delivery/replan topics, Matt on Brownfield/migration topics, and Poteto on engineering/implementation topics.
-3. **Roundtable Exchange** — Woven BMAD-style turns reacting to each other's arguments without flattening real disagreements.
-4. **Candidate Options Comparison Matrix** — Side-by-side stances, trade-offs, risks, and evidence gaps for every candidate option.
-5. **Decision Handoff** — Returns the open choice to the user or PO with the next skill (`bstack` for Plan or `bstack-tickets` for requirement updates).
+- Start only as far left as needed (skip `bstack-brief` if requirements are already clear).
+- For contested product or architecture choices, run `bstack-party` (Full) before locking specs or tickets.
 
-If a host does not register named `bstack-<role>` subagents, Party falls back automatically to a generic read-only worker (`fallback-worker`) with `agents/<role>.md`. If delegation is unavailable or `--mode session` is requested, it runs inline and labels the result `SIMULATED (session mode)`. Even on early `PENDING`/`PARTIAL` returns, the candidate options list, role status table, and received findings stay visible.
+## Brownfield
 
-## Build in Poteto mode
+Use when changing, fixing, or refactoring an existing codebase without rewriting docs upfront.
 
-Select `bstack-build` in your current session and give it the Plan path. Build runs in Poteto mode, splits the implementation into scoped assignments, and delegates them to the installed `bstack-poteto` subagent. The current session reviews the diff, reruns the acceptance checks, writes `*-result.md` AC proof (with explicit `NOT VERIFIED` for unrun checks), and records the result in the Plan. [Tool-specific commands](installation.md#poteto-모드와-구현-위임) · [Planning examples](workflows/planning.md)
+```mermaid
+flowchart TD
+    REQ(["Existing Codebase Task"]) --> CTX["/bstack context (AGENTS.md) · bstack-explore"]
+    CTX --> FOG{"Ambiguous?"}
+    FOG -->|"Yes"| GRILL["bstack-reframe? → bstack-grill (or Wayfinder)"]
+    GRILL --> PLAN["bstack-code-design? → /bstack (Plan-only)"]
+    FOG -->|"No (clear bug/fix)"| BUILD["bstack-build"]
+    PLAN -->|"fresh session"| BUILD
+    BUILD --> SHIP["bstack-verify → bstack-code-review → bstack-ship"]
+    SHIP -->|"repeat pitfall"| HARDEN["bstack-correct"]
+```
 
-## Start small, steer mid-task, and build shared language
+- Use `bstack-explore` (`how`, `why`, `impact`, `walkthrough`) to inspect code read-only.
+- Use `bstack-grill` to settle single-session tradeoffs (`decision-brief`) or multi-session refactors (Wayfinder `map.md`).
+- When an agent hits the same repo trap twice, run `bstack-correct` to encode the rule in types, lints, or CI.
 
-You never have to run a heavy multi-stage pipeline when a smaller step fits:
+## Detailed workflow diagrams
 
-- **Small, clear fix:** go straight to `bstack-build`.
-- **Ambiguous existing code:** `bstack-reframe` (if domain jargon is unclear) → `bstack-grill` → `bstack-build`.
-- **Multi-story or team initiative:** layer in `bstack-brief` (PRFAQ) · `bstack-prd` · `bstack-ux` · `bstack-architecture` · `bstack-tickets` only when the scope earns it.
-- **10-second restatement habit (before coding):** on a messy bug thread or long spec, ask the agent first: *"Restate the underlying issue in your own words in plain language — don't edit any code yet."* Catching a misreading costs one turn, not a broken diff.
-- **Steer mid-task with Principle names:** Bstack bundles 24 engineering principles (`engineering/principles/`). Redirect an agent mid-run with a single phrase instead of a long lecture:
-  - `subtract before you add` (cut complexity/dead code before introducing abstractions)
-  - `fix root causes` (stop patching symptoms)
-  - `prove it works` (run the real check, no speculative "should work")
-  - `test behavior not implementation` (pin observable contracts, not mocks/internals)
-  - `separate before serializing shared state` (isolate worktrees/state instead of locking)
-- **Shared Ubiquitous Language (`GLOSSARY.md`) & `.bstack/custom/`:** capture recurring project-specific terms in `GLOSSARY.md` (during `bstack-grill` or `/bstack context`) and keep team/personal overrides in `.bstack/custom/` so updates never conflict.
+- [Planning](workflows/planning.md) · [Build & Verify](workflows/build.md) · [Pull Request](workflows/pull-request.md) · [Ticket Completion](workflows/ticket-completion.md)
 
-## Hand work over to another session
+## Prompt recipes
 
-Pass the ticket path and local ID, the Plan path, and the last verification result. Include any decision still needed before work can continue.
+**Brownfield feature**
+```text
+1. Use bstack-grill to inspect our auth code read-only and interview me until SSO tradeoffs are settled.
+2. Use bstack to save an implementation Plan from that brief and stop.
+3. (New session) Use bstack-build to implement <plan.md>.
+```
 
-New artifacts normally go under `_bstack-output/`. Run `npx bstack-cli config` to check the folder or `npx bstack-cli config --output-folder docs` to update it for future artifacts. Existing paths stay usable. [Output folder settings](installation.md#산출물-경로-설정)
+**Bug fix / black-box tests only**
+```text
+Use bstack-build to fix the pagination bug in GET /orders and verify on the real endpoint.
+Use bstack-build in TEST-only mode to add black-box integration tests for checkout.
+```
 
-The planning and ticket guides follow the staged handoff described by BMAD. The build and PR guides draw on pstack's runnable verification and separate PR actions. [BMAD: Plan the Work](https://docs.bmad-method.org/plan/plan-the-work/) · [pstack: Verify and ship](https://github.com/cursor/plugins/blob/main/pstack/docs/guide/06-verify-and-ship.md)
+**Review, ship, compare (Full), or harden**
+```text
+Use bstack-code-review (medium effort) against main.
+Use bstack-ship to verify CI and merge PR #42.
+Use bstack-party to compare Option A (in-process queue) vs Option B (Redis Streams).
+Use bstack-correct to add a lint/type rule blocking server-only imports in client code.
+```
+
+## Skills & roles
+
+| Goal | Skills | Role |
+| --- | --- | --- |
+| Router, Plan-only, setup, `AGENTS.md`, overrides | `bstack` (`setup`, `context`, `customize`) | Router |
+| Reframe, brainstorm/forge, research, Brief | `bstack-reframe`, `bstack-brainstorm`, `bstack-research`, `bstack-brief` | Mary |
+| PRD, UX spec, System Architecture | `bstack-prd`, `bstack-ux`, `bstack-architecture` | John · Sally · Winston |
+| Brownfield grilling & Wayfinder | `bstack-grill` | Matt |
+| Epics, Stories, board, replan, retro | `bstack-tickets` | Sofia |
+| Explore, code design, build, PRs, guardrails | `bstack-explore`, `bstack-code-design`, `bstack-build`, `bstack-babysit`, `bstack-ship`, `bstack-correct` | Poteto |
+| Code/doc review & real-surface verification | `bstack-code-review`, `bstack-verify` | Specialist |
+| Advanced (Full only) | `bstack-party`, `bstack-interrogate`, `bstack-arena`, `bstack-swarm`, `bstack-formal`, `bstack-eval` | Multi-role |
+
+[Core catalog](../release/core/CATALOG.md) · [Full catalog](../release/full/CATALOG.md) · [Installation guide](installation.md)
+
+## Tips & FAQ
+
+- **Poteto mode (`bstack-build`):** Delegates scoped edits to `bstack-poteto`, verifies real behavior, and writes `*-result.md` (`NOT VERIFIED` for unrun checks; `BLOCKED` if missing tool/app/permission). [Tool commands](installation.md#poteto-mode-and-implementation-delegation)
+- **Steer mid-run with Principle names:** `subtract before you add`, `fix root causes`, `prove it works`, `test behavior not implementation`.
+- **Custom overrides & worktrees:** Store team/personal rules in `.bstack/custom/` (`/bstack customize`) and domain terms in `GLOSSARY.md`. Linked Git worktrees inherit `.bstack/config.json`.
+- **Output folder:** Defaults to `_bstack-output/`. Change via `npx bstack-cli config --output-folder docs`. [Details](installation.md#output-folder-configuration)
+- **Skills not appearing?** Open a new session in the trusted project (Antigravity: `/skills reload`; verify with `npx bstack-cli status`).

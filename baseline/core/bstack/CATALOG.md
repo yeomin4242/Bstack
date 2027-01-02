@@ -35,4 +35,4 @@ Choose one distribution: **Core 30** or **Full 38**. The Full variant includes a
 | `bstack-retro` | core | product-owner |
 | `bstack-correct` | core | poteto |
 
-고급 Skill 8개는 이 패키지에 포함되지 않습니다. 사용하려면 Core 30을 Full 38로 교체하세요.
+The 8 advanced Skills are not included in this package. To use them, switch from Core 30 to Full 38.

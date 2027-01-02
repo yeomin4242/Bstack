@@ -1,5 +1,20 @@
 # Bstack 변경 기록
 
+## 0.1.1
+
+- **README 및 실행 흐름 히어로 이미지 전면 개편**:
+  - 기존 `docs/installation.gif`를 제거하고, `bstack` 단일 진입 명령어에서 4단계(`Plan & Grill → Ticket & Slice → Build & Verify → Review & Ship`)로 연결되는 모던 다크모드 실행 흐름 이미지(`docs/workflow-overview.png`)를 도입했습니다.
+  - `README.md`·`README.ko.md`를 간결하게 재구성해 `BMAD-METHOD`·`pstack`·`mattpocock/skills` 기반 `instruction-only` 성격과 `bstack` 한 명령어 진입을 명확히 강조하고, `Core(18)`·`Full(24)`에 카탈로그 바로가기 링크를 연결했습니다.
+- **사용 가이드 및 설치 가이드 개편·영/한 분리**:
+  - `docs/usage.md`·`docs/usage.ko.md` 최상단에 **24개 스킬 전체 흐름도** Mermaid를 추가하고, **Greenfield** / **Brownfield** 전용 섹션(`flowchart TD`)과 복사해 바로 쓰는 프롬프트 레시피, 스킬·역할 표를 정리했습니다.
+  - 기존 한글 전용이던 `docs/installation.md`를 영문 `docs/installation.md`와 한글 `docs/installation.ko.md`로 분리하고, 구버전 스킬 수(`30/38` → `18/24`)·`.bstack/custom/`·worktree 설정 상속 내용을 최신화했습니다(`package.json` `files` 반영).
+  - 문서 전반의 버전 종속 표현(`v7.3` 등)을 정리했습니다.
+- **`baseline/` 영문 통일 및 버전 종속 표현 정리**:
+  - `baseline/{core,full}/bstack/` 내 한글 문서를 모두 영문으로 통일하고 `README.ko.md`를 제거했습니다.
+  - `0.2.1`·`0.2.2`·날짜·`BMAD V7` 등 특정 버전 종속 표현을 제거하고 `core`·`full` 공통 파일 정합성을 맞췄습니다.
+- **버전 통일 (`0.1.1`)**:
+  - `package.json`, `baseline/{core,full}/bstack/`, `release/{core,full}/`의 모든 `plugin.json` 및 `VERSION` 파일을 `0.1.1`로 통일했습니다.
+
 ## 0.1.0
 
 - **Slim All-in-One 리아키텍처 (Core 31 / Full 40 → Core 18 / Full 24, 스킬 40% 감축 · 기능 손실 0%)**:

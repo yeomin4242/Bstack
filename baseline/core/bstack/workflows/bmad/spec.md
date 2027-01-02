@@ -1,4 +1,4 @@
-# Bstack-native Ticket-as-Spec (BMAD V7 method adaptation)
+# Bstack-native Ticket-as-Spec (BMAD method adaptation)
 
 ## Sources and altitude
 1. Establish workspace, active initiative (if any), owning Ticket path and requested container level. Do not create an Initiative/Epic for a standalone one-session issue.

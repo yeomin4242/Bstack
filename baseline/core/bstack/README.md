@@ -1,6 +1,6 @@
 # Bstack — instruction-only agent skills plugin
 
-Bstack combines five **BMAD V7** planning/ticket roles and a **Poteto** engineering-owner role adapted from pstack `/poteto-mode`. There is **no custom installer, programmatic verifier, database, server, hook, MCP server or hidden execution engine** in this distribution.
+Bstack combines five **BMAD** planning/ticket roles and a **Poteto** engineering-owner role adapted from pstack `/poteto-mode`. There is **no custom installer, programmatic verifier, database, server, hook, MCP server or hidden execution engine** in this distribution.
 
 Two alternate distributions are provided: **Core 30 Skills** and **Full 38 Skills** (the extra eight are advanced). Install only one variant under the `bstack` plugin name. Both variants contain six role profiles, 23 engineering playbooks, 24 principles, five BMAD Ticket workflows and eight shared reference guides.
 
@@ -24,7 +24,7 @@ Sofia uses [Initiative](templates/initiative.md), [Epic](templates/epic.md), and
 
 A named individual Skill ends at its own exit. Explicit multi-stage requests use `/bstack` and reset each stage's role at handoff. Core 30 and Full 38 differ in **public Skill entrypoints**; internal playbook prose may overlap, but a core run must not claim an uninstalled advanced Skill executed. See [routing](references/routing.md), [optional advanced](engineering/references/optional-advanced.md), and [Shipping](engineering/playbooks/shipping.md).
 
-## 0.2.2 release decision and remaining live validation
+## Distribution policy and remaining live validation
 
 **Local plugin distribution only** for this baseline. The official host plugin loaders are used, with no Bstack installer or executable. The precise Cursor, Claude Code and Codex steps and future Marketplace boundary are documented in [DISTRIBUTION.md](DISTRIBUTION.md).
 

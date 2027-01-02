@@ -1,4 +1,4 @@
-# Tickets — source of truth and BMAD V7 workflow
+# Tickets — source of truth and BMAD workflow
 
 The authoritative requirements live in Sofia-managed Ticket files or a planned Ticket Entry; Bstack does not invent a second ticket database. Implemented source/board conventions are described in:
 
