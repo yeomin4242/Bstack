@@ -76,16 +76,16 @@ Some advanced skills require host-level worker delegation or verification tools.
 ```sh
 # Project-local non-interactive install
 npx --yes bstack-cli install \
-  --directory /path/to/project --variant full --tools codex,claude-code,cursor,antigravity --yes
+  --directory /path/to/project --variant full --tools codex,claude-code,grok-build,agy --yes
 npx bstack-cli status --directory /path/to/project
 
 # Global ($HOME) install, status, and uninstall
-npx --yes bstack-cli install --global --variant full --tools codex,claude-code,antigravity,gemini --yes
+npx --yes bstack-cli install --global --variant full --tools codex,claude-code,agy --yes
 npx bstack-cli status --global
 npx bstack-cli uninstall --global
 ```
 
-- Run `npx bstack-cli --list-tools` to see valid platform IDs (`antigravity`, `agy`, and `antigravity-cli` are aliases; `grok-build` and `cursor` are aliases).
+- Run `npx bstack-cli --list-tools` to see valid platform IDs (`agy` accepts `antigravity`, `antigravity-cli`, `gemini`, and `gemini-cli` as aliases; `grok-build` accepts `cursor` as an alias).
 - `--global` (`-g`) cannot be combined with `--directory`. Global installs store the bundle in `~/.bstack/plugin/` and register absolute references in each tool's global skill/agent directory (`~/.agents/skills/`, `~/.codex/agents/`, `~/.claude/skills/`, `~/.claude/agents/`, `~/.gemini/config/skills/`, `~/.gemini/agents/`, etc.).
 - `uninstall` removes only files recorded in `.bstack/install.json`, preserving `.bstack/config.json`, `.bstack/custom/`, and user-authored artifacts (`_bstack-output/`). Pass `--force` only when intentionally overwriting or removing modified managed files.
 - **Offline install:** Run `npm pack bstack-cli` on a connected machine, transfer the tarball, and run `npx --offline --yes file:/path/to/bstack-cli-<version>.tgz`. If you cloned this repository, you can also run `node /path/to/Bstack/cli/bstack.mjs`.
@@ -96,11 +96,10 @@ npx bstack-cli uninstall --global
 | --- | --- | --- |
 | Codex | `.agents/skills/`, `.codex/agents/` | `$bstack`, `$bstack-prd` |
 | Claude Code | `.claude/skills/`, `.claude/agents/` | `/bstack`, `/bstack-prd` |
-| Grok Build desktop (formerly Cursor) | `.cursor/skills/`, `.cursor/agents/` | `/bstack`, `/bstack-prd` |
+| Grok Build | `.cursor/skills/`, `.cursor/agents/` | `/bstack`, `/bstack-prd` |
 | Google Antigravity (`agy`) | `.agents/skills/`, `.agents/agents/` | Check `/skills`, then run `/bstack` or `/bstack-prd` |
-| Gemini CLI | `.gemini/skills/`, `.gemini/agents/` | Check `/skills list`, then ask Gemini to use `bstack-prd` |
 
-Trust the project folder and open a new session. In an existing Antigravity session, run `/skills reload`; in Gemini CLI, run `gemini skills list` to confirm discovery. Accounts, login, and models are configured in each host. [Grok Build skills](https://docs.grok.com/build/agents-window/skills) · [Antigravity skills](https://antigravity.google/docs/skills?app=antigravity) · [Codex CLI](https://developers.openai.com/api/reference/cli) · [Claude Code skills](https://code.claude.com/docs/en/skills) · [Gemini CLI skills](https://geminicli.com/docs/cli/skills/)
+Trust the project folder and open a new session. In an existing Antigravity session, run `/skills reload` to confirm discovery. Accounts, login, and models are configured in each host. [Grok Build skills](https://docs.grok.com/build/agents-window/skills) · [Antigravity skills](https://antigravity.google/docs/skills?app=antigravity) · [Codex CLI](https://developers.openai.com/api/reference/cli) · [Claude Code skills](https://code.claude.com/docs/en/skills)
 
 For example prompts and everyday workflows, see the [usage guide](usage.md).
 
@@ -112,9 +111,8 @@ Both Core and Full register `bstack-poteto` as the implementation subagent. Invo
 | --- | --- |
 | Codex | Select `$bstack-build` and pass the Plan path |
 | Claude Code | Run `/bstack-build` with the Plan path |
-| Grok Build desktop | Run `/bstack-build` with the Plan path |
+| Grok Build | Run `/bstack-build` with the Plan path |
 | Google Antigravity CLI | Run `/bstack-build` with the Plan path |
-| Gemini CLI | Ask Gemini to implement the Plan using the `bstack-build` skill |
 
 Use `bstack` to write and save a Plan first, then pass that Plan to `bstack-build` in a fresh session. [Planning & Build examples](workflows/planning.md)
 
@@ -136,16 +134,15 @@ project/
 │       ├── references/               # Shared contracts and routing rules
 │       └── templates/                # PRD, Epic, Story Plan, and result templates
 ├── .agents/
-│   ├── skills/bstack/SKILL.md        # Shared by Codex, Antigravity, Grok Build desktop, Gemini CLI
+│   ├── skills/bstack/SKILL.md        # Shared by Codex, Antigravity, Grok Build
 │   └── agents/bstack-poteto.md       # Antigravity implementation subagent
 ├── .codex/agents/                    # 7 Codex roles including bstack-poteto.toml & bstack-matt.toml
 ├── .claude/
 │   ├── skills/bstack/SKILL.md        # Claude Code skills
 │   └── agents/bstack-poteto.md
-├── .cursor/agents/bstack-poteto.md
-└── .gemini/agents/bstack-poteto.md
+└── .cursor/agents/bstack-poteto.md   # Grok Build implementation subagent
 ```
 
-Selecting only Antigravity creates `.bstack/` and `.agents/`. Codex and Antigravity share `.agents/skills/`, and when combined with Grok Build desktop or Gemini CLI, those tools share `.agents/skills/` as well (otherwise Grok Build uses `.cursor/skills/` and Gemini CLI uses `.gemini/skills/`).
+Selecting only Antigravity creates `.bstack/` and `.agents/`. Codex and Antigravity share `.agents/skills/`, and when combined with Grok Build, it shares `.agents/skills/` as well (otherwise Grok Build uses `.cursor/skills/`).
 
-To share Bstack across a team, commit `.bstack/` and the selected platform directories. ZIP packages are available for local plugin loading in Codex, Claude Code, and Cursor; Antigravity and Gemini CLI are configured via `bstack-cli`.
+To share Bstack across a team, commit `.bstack/` and the selected platform directories. ZIP packages are available for local plugin loading in Codex, Claude Code, and Grok Build; Antigravity is configured via `bstack-cli`.

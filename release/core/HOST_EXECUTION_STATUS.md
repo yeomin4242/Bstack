@@ -1,10 +1,19 @@
 # Bstack 실제 호스트 실행 현황
 
+## 0.1.2
+
+| 호스트 | 변형 | 사례 | 관찰 결과 |
+|---|---|---|---|
+| Codex CLI 0.173.0 | Full 24 | `$bstack-reframe`, `$bstack-explore`, `$bstack-build`, `$bstack-party` | 격리 프로젝트에서 4개 시나리오 실호출 PASS. `bstack-build`에서 워커 위임, `label.js` 수정, `AC1 PASS` / `AC2 NOT VERIFIED` 기록(`label-result.md`) 및 Plan 체크포인트 갱신 확인. `bstack-party`에서 읽기 전용 서브에이전트(`poteto`/`winston`), 7인 로스터 상태표, 후보안 비교 매트릭스 출력 및 파일 변경 0건 확인. |
+| Claude Code 2.1.358 | Full 24 | `/bstack-reframe`, `/bstack-explore`, `/bstack-build`, `/bstack-party` | 격리 프로젝트에서 4개 시나리오 실호출 PASS. `bstack-build`에서 `bstack-poteto` 위임, `label-result.md` 및 `AC2 NOT VERIFIED` 명시 확인. `bstack-party` 실행 중 발견된 `agents/poteto.md`의 구버전 `skills/poteto-mode/SKILL.md` 경로 누수를 수정하고 `verify_release.py` 회귀 차단 규칙을 추가함. |
+| Antigravity | Full 24 | 7인 Party (Sofia·Matt·Poteto 읽기 전용) | `bstack-product-owner`(Sofia), `bstack-matt`(Matt), `bstack-poteto`(Poteto, `Writable: none`) 병렬 서브에이전트 실호출 PASS. Poteto가 Build 선행 조건(Plan/writable paths)을 요구하지 않고 읽기 전용으로 `Support`/`Concern`/`Reject` 입장과 선호안을 반환함. |
+| Bstack CLI | Core 18 및 Full 24 | `verify_release.py --zip` | `0.1.1` 아카이브(`bstack-cli-0.1.1.tgz`, `bstack-core-0.1.1.zip`, `bstack-full-0.1.1.zip`) 생성·무결성 검증, 4개 플랫폼 설치, `0.0.8` 업그레이드 정리, worktree/poly-repo 상속, `.bstack/custom/`, 설치 후 상대 링크 542개, 프롬프트 누수 0건 통과. |
+
 ## 0.1.0
 
 | 호스트 | 변형 | 사례 | 관찰 결과 |
 |---|---|---|---|
-| Bstack CLI | Core 18 및 Full 24 | 5개 플랫폼 설치 · `0.0.8 → 0.1.0` 업그레이드 · Worktree/Poly-Repo · `--global` · `uninstall` | `verify_release.py`에서 Codex·Claude Code·Cursor·Antigravity·Gemini CLI 프로젝트 설치, `0.0.8` 40스킬 → `0.1.0` 24스킬 퇴역 파일/빈 디렉터리 자동 정리(`pruneEmptyDirs`), linked Git worktree 및 `git config bstack.workspace` 상속, `.bstack/custom/` 보존 및 `status` 표시, `--global`/`uninstall`, 설치 후 상대 링크 542개, 프롬프트 누수·실행 파일 0건을 모두 통과했습니다. |
+| Bstack CLI | Core 18 및 Full 24 | 4개 플랫폼 설치 · `0.0.8 → 0.1.0` 업그레이드 · Worktree/Poly-Repo · `--global` · `uninstall` | `verify_release.py`에서 Codex·Claude Code·Cursor·Antigravity·Gemini CLI 프로젝트 설치, `0.0.8` 40스킬 → `0.1.0` 24스킬 퇴역 파일/빈 디렉터리 자동 정리(`pruneEmptyDirs`), linked Git worktree 및 `git config bstack.workspace` 상속, `.bstack/custom/` 보존 및 `status` 표시, `--global`/`uninstall`, 설치 후 상대 링크 542개, 프롬프트 누수·실행 파일 0건을 모두 통과했습니다. |
 | Bstack Evals | Full 24 | Trigger Matrix & Invariants | 개발용 `evals/trigger-matrix.json`(38쿼리, 24/24 스킬 전수 커버 + `null` 부정 케이스)과 `evals/invariants/cases.json`(핵심 불변식 8케이스) 정합성 검증을 통과했습니다. |
 | 라이브 모델/Forge 실행 | Core 18 및 Full 24 | 실제 모델 호출 (Cursor · Claude Code · Gemini CLI · GitHub/Linear) | `0.1.0` 기준 자동 패키징·CLI·링크 검증은 완료되었으며, 각 호스트별 라이브 모델 E2E 재실행 항목은 `release/OPEN_ISSUES.md`에 기록되어 있습니다. |
 

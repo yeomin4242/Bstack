@@ -1,14 +1,10 @@
-# Guard The Context Window
+# Guard the Context Window
 
-**Trigger:** Large traces, bulk files, fan-out outputs or long sessions.
+**Why:** Context overflow degrades reasoning quality, creates compression artifacts, and halts progress.
 
-## Apply
-Give bulk work to bounded helpers; keep concise evidence pointers and decisions in owning context.
+**Pattern:**
+- **Size phases and cap scope.** Limit files per phase, set turn budgets, account for mechanism costs.
 
-## Evidence
-When this principle changes a decision, record the actual choice, affected file/command and observed outcome. A principle does not replace a test or a product decision.
+---
 
-## Anti-pattern
-Do not paste entire logs into main thread.
-
-**Source lineage:** pstack `/poteto-mode` Principles index, pinned `35a90942a7f02e1ebbc2443643179815f2147954`. Adapted for Bstack; not a runtime dependency.
+**Upstream source:** [pstack `principle-guard-the-context-window`](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-guard-the-context-window/SKILL.md) (commit `af458a9b16b38f5777f6961c27cd628910380dfa`).

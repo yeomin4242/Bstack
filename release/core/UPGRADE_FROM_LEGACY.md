@@ -22,7 +22,7 @@ npx bstack-cli@latest install --global --yes
 | `bstack-project-context` | `/bstack context` | Sub-mode of `bstack` (`AGENTS.md` generation) |
 | `bstack-customize` | `/bstack customize` | Sub-mode of `bstack` |
 | `bstack-forge-idea` | `bstack-brainstorm` (Forge mode) | On-demand `workflows/bmad/forge-idea.md` |
-| `bstack-ingest` | `bstack-research` (Distill mode) | Upgraded to BMAD v7.3 `distill` |
+| `bstack-ingest` | `bstack-research` (Distill mode) | Upgraded to BMAD `distill` |
 | `bstack-shard` | `bstack-research` (Shard mode) | On-demand `workflows/bmad/shard.md` |
 | `bstack-discover` | `bstack-brief` (Discovery/Opportunity mode) | Shared `workflows/bmad/facilitate.md` |
 | `bstack-wayfinder` | `bstack-grill` (Wayfinder mode) | Available in Core & Full via `workflows/bmad/wayfinder.md` |
@@ -33,7 +33,7 @@ npx bstack-cli@latest install --global --yes
 | `bstack-why` | `bstack-explore` (`why` mode) | Unified read-only code exploration |
 | `bstack-impact` | `bstack-explore` (`impact` mode) | Unified read-only code exploration |
 | `bstack-walkthrough` | `bstack-explore` (`walkthrough` mode) | Unified read-only code exploration |
-| `bstack-qa` | `bstack-build` (`TEST`-only mode) | Upgraded to BMAD v7.3 black-box E2E/API mode |
+| `bstack-qa` | `bstack-build` (`TEST`-only mode) | Upgraded to BMAD black-box E2E/API mode |
 | `bstack-review` | `bstack-code-review` (Document Review mode) | On-demand `workflows/bmad/doc-review.md` |
 | `bstack-reflect` | `bstack-correct` (Reflect mode) | On-demand `workflows/bmad/reflect-mode.md` |
 | *(new)* | `bstack-reframe` (Core) | One-shot expert terminology & problem reframing |

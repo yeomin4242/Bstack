@@ -1,14 +1,7 @@
-# Exhaust The Design Space
+# Exhaust the Design Space
 
-**Trigger:** Novel UI/architecture choice with no clear precedent.
+It also applies to product design decisions where user experience depends on feel, not logic.
 
-## Apply
-Prototype 2–3 materially different options cheaply, measure/observe, select and document tradeoffs.
+---
 
-## Evidence
-When this principle changes a decision, record the actual choice, affected file/command and observed outcome. A principle does not replace a test or a product decision.
-
-## Anti-pattern
-Do not overbuild a single untested idea.
-
-**Source lineage:** pstack `/poteto-mode` Principles index, pinned `35a90942a7f02e1ebbc2443643179815f2147954`. Adapted for Bstack; not a runtime dependency.
+**Upstream source:** [pstack `principle-exhaust-the-design-space`](https://github.com/cursor/plugins/blob/af458a9b16b38f5777f6961c27cd628910380dfa/pstack/skills/principle-exhaust-the-design-space/SKILL.md) (commit `af458a9b16b38f5777f6961c27cd628910380dfa`).

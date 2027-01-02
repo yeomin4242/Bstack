@@ -1,10 +1,11 @@
 # Source lineage and license notice
 
-The Bstack Skill/Plugin kit adapts selected work patterns, not a live dependency, from:
+The Bstack Skill/Plugin kit directly ports and bundles upstream prompts (not a live runtime dependency) from:
 
-- BMAD-METHOD at `e435a22574fe55722841086e5566420178b98df3` — https://github.com/bmad-code-org/BMAD-METHOD
-- cursor/plugins/pstack at `35a90942a7f02e1ebbc2443643179815f2147954` — https://github.com/cursor/plugins/tree/35a90942a7f02e1ebbc2443643179815f2147954/pstack
+- BMAD-METHOD V7 (`v7.3.0`) at `8ab4695d53138a554fb473030fd11cfb47c6dafc` — https://github.com/bmad-code-org/BMAD-METHOD/tree/8ab4695d53138a554fb473030fd11cfb47c6dafc
+- cursor/plugins/pstack at `af458a9b16b38f5777f6961c27cd628910380dfa` — https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack
+- mattpocock/skills at `6634aff3416b6cd9cc6ac825ab68349096ff35eb` — https://github.com/mattpocock/skills/tree/6634aff3416b6cd9cc6ac825ab68349096ff35eb
 
-Source text, templates, role names and workflow ideas are subject to their respective licenses. Both referenced repositories publish MIT license terms; preserve notices when actually copying/adapting protected source. See `THIRD_PARTY_NOTICES.md` for attribution. BMAD has trademark notices; Bstack is an independent kit and makes no endorsement/official integration claim.
+Bstack-authored glue, host adapters, and boundary rules are released under the [Bstack MIT License](../LICENSE). All three upstream license texts and their attribution accompany this package. The BMAD-METHOD license file includes the original trademark notice. [Third-party notices](../THIRD_PARTY_NOTICES.md)
 
-No runtime dependency on pstack, BMAD install scripts, Cursor-only slash skills or fixed models is assumed. Upstream revisions require review, not silent auto-updates.
+No runtime dependency on pstack, BMAD install scripts (`_bmad/scripts/`), Cursor-only slash skills, or fixed model slugs is assumed. Upstream revisions require explicit review before re-syncing, not silent auto-updates.

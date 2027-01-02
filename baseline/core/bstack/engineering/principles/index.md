@@ -1,30 +1,46 @@
 # Engineering Principles — progressive disclosure
 
-Index of 24 pstack-inspired, Bstack-native principle notes. Poteto reads this short index when a playbook is selected, then reads only triggered leaf documents. Never pretend to apply a leaf without reading it. In final reports cite only the principles that concretely changed a decision.
+Read the leaf principle document in full for any principle you apply. Cite only principles whose leaf file you actually read this session, naming the specific choice each principle changed.
 
-| Principle | Trigger |
-|---|---|
-| [`principle-laziness-protocol.md`](principle-laziness-protocol.md) | When tempted by abstractions or large refactors. |
-| [`principle-foundational-thinking.md`](principle-foundational-thinking.md) | Before new stateful logic, multi-phase migration or concurrency design. |
-| [`principle-redesign-from-first-principles.md`](principle-redesign-from-first-principles.md) | When an old design is being retrofitted with a foundational requirement. |
-| [`principle-attack-the-premise.md`](principle-attack-the-premise.md) | Several attempted fixes rely on the same untested explanation. |
-| [`principle-subtract-before-you-add.md`](principle-subtract-before-you-add.md) | During refactor, rewrite or feature reshaping. |
-| [`principle-minimize-reader-load.md`](principle-minimize-reader-load.md) | When code takes disproportionate effort to trace. |
-| [`principle-outcome-oriented-execution.md`](principle-outcome-oriented-execution.md) | Migration or phased rewrite with an explicit target end state. |
-| [`principle-experience-first.md`](principle-experience-first.md) | Product-facing tradeoff with usability consequences. |
-| [`principle-exhaust-the-design-space.md`](principle-exhaust-the-design-space.md) | Novel UI/architecture choice with no clear precedent. |
-| [`principle-build-the-lever.md`](principle-build-the-lever.md) | Repeated mechanical or measurable work. |
-| [`principle-model-the-domain.md`](principle-model-the-domain.md) | Branchy domain logic, repeated shape assumptions or state transitions. |
-| [`principle-boundary-discipline.md`](principle-boundary-discipline.md) | Validation, error handling or adapter changes. |
-| [`principle-type-system-discipline.md`](principle-type-system-discipline.md) | Typed-language API, signature or domain model design. |
-| [`principle-make-operations-idempotent.md`](principle-make-operations-idempotent.md) | Retryable commands, lifecycle operations, partial failures. |
-| [`principle-migrate-callers-then-delete-legacy-apis.md`](principle-migrate-callers-then-delete-legacy-apis.md) | Replacing an internal API with several consumers. |
-| [`principle-separate-before-serializing-shared-state.md`](principle-separate-before-serializing-shared-state.md) | Concurrent work targets same file, branch, key or mutable object. |
-| [`principle-prove-it-works.md`](principle-prove-it-works.md) | Before declaring behavior changed or fixed. |
-| [`principle-fix-root-causes.md`](principle-fix-root-causes.md) | Debugging any repeated or user-visible defect. |
-| [`principle-sequence-verifiable-units.md`](principle-sequence-verifiable-units.md) | Multi-step migration, batch changes, stacked PRs. |
-| [`principle-test-behavior-not-implementation.md`](principle-test-behavior-not-implementation.md) | Writing or reviewing tests. |
-| [`principle-explain-the-number.md`](principle-explain-the-number.md) | Before reporting speedup, throughput, latency or eval score. |
-| [`principle-guard-the-context-window.md`](principle-guard-the-context-window.md) | Large traces, bulk files, fan-out outputs or long sessions. |
-| [`principle-never-block-on-the-human.md`](principle-never-block-on-the-human.md) | A choice is reversible and evidence can settle it. |
-| [`principle-encode-lessons-in-structure.md`](principle-encode-lessons-in-structure.md) | Recurring errors or repeated procedural reminders. |
+**Core**
+
+- [**Laziness Protocol**](principle-laziness-protocol.md) — Refactoring, sizing a diff, or tempted to add abstractions, layers, or signal threading. Bias to deletion and the smallest change that solves the problem.
+- [**Foundational Thinking**](principle-foundational-thinking.md) — Before writing logic: core types and data structures, scaffold-vs-feature sequencing, what concurrent actors share.
+- [**Redesign from First Principles**](principle-redesign-from-first-principles.md) — Integrating a new requirement into an existing design. Redesign as if it had been foundational from day one.
+- [**Attack the Premise**](principle-attack-the-premise.md) — Two or more fixes that share one premise have failed the same gate. Write the premise down and test it directly before you write another fix that assumes it.
+- [**Subtract Before You Add**](principle-subtract-before-you-add.md) — Sequencing an addition, refactor, or rewrite. Remove dead weight first, then build on the simpler base.
+- [**Minimize Reader Load**](principle-minimize-reader-load.md) — Reviewing or shaping code that's hard to trace. Count layers and hidden state, collapse one-caller wrappers, shrink mutable scope.
+- [**Outcome-Oriented Execution**](principle-outcome-oriented-execution.md) — Planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture, don't preserve throwaway compatibility states.
+- [**Experience First**](principle-experience-first.md) — Product, UX, or feature-scope tradeoffs. Choose user delight over implementation convenience.
+- [**Exhaust the Design Space**](principle-exhaust-the-design-space.md) — A novel interaction or architectural decision with no precedent. Build 2-3 competing prototypes and compare before committing.
+- [**Build the Lever**](principle-build-the-lever.md) — Any non-trivial work. Build the tool that does or proves it (codemod, script, generator), not by hand. The tool is the artifact a reviewer reruns.
+
+**Architecture**
+
+- [**Model the Domain**](principle-model-the-domain.md) — Writing stateful logic, or code that branches a lot or repeats a shape assumption across files. Encode the domain in a structure (state machine, typed model, table or registry, reducer, boundary, the right collection) instead of scattered conditionals.
+- [**Boundary Discipline**](principle-boundary-discipline.md) — Wiring validation, error handling, or framework adapters. Guards at system boundaries, trust internal types, keep business logic pure.
+- [**Type System Discipline**](principle-type-system-discipline.md) — Designing types or a signature in any typed language. Make illegal states unrepresentable, brand primitives, parse external data at boundaries.
+- [**Make Operations Idempotent**](principle-make-operations-idempotent.md) — Designing commands, lifecycle steps, or loops that run amid crashes and retries. Converge to the same end state.
+- [**Migrate Callers Then Delete Legacy APIs**](principle-migrate-callers-then-delete-legacy-apis.md) — Introducing a new internal API while old callers exist. Migrate and delete in one wave.
+- [**Separate Before Serializing Shared State**](principle-separate-before-serializing-shared-state.md) — Concurrent actors might write the same file, branch, key, or object. Eliminate the sharing first.
+
+**Verification**
+
+- [**Prove It Works**](principle-prove-it-works.md) — After a task, before declaring done. Verify against the real artifact, not a proxy or "it compiles".
+- [**Fix Root Causes**](principle-fix-root-causes.md) — Debugging. Trace each symptom back to the first place the system went wrong and fix it there. A guard is a fix only when the state it handles is legitimate.
+- [**Sequence Work into Verifiable Units**](principle-sequence-verifiable-units.md) — Multi-step work (sweeps, migrations, runs of similar edits) and how you stack commits and PRs. Break work into small units that each end in a check, verify each before the next, and order delivery so the sequence proves itself.
+- [**Test Behavior, Not Implementation**](principle-test-behavior-not-implementation.md) — Writing, changing, or keeping a test. Assert what the code's users can observe, so the test fails when that behavior breaks and keeps passing when only the internals change.
+- [**Explain the Number**](principle-explain-the-number.md) — Apply before you measure, and before you trust, report, or act on a number you measured (a speedup, a regression, a throughput, a latency, or an eval result). Find what limits it, and rule out that it measured something other than the work you think.
+
+**Delegation**
+
+- [**Guard the Context Window**](principle-guard-the-context-window.md) — Context fills up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents, keep summaries in the main thread.
+- [**Never Block on the Human**](principle-never-block-on-the-human.md) — Tempted to ask "should I do X?" on reversible work. Proceed, present the result, let the human course-correct.
+
+**Meta**
+
+- [**Encode Lessons in Structure**](principle-encode-lessons-in-structure.md) — You catch yourself writing the same instruction a second time. Encode it as a lint, metadata flag, runtime check, or script instead of more text.
+
+---
+
+**Upstream source:** [pstack `poteto-mode/SKILL.md`](https://github.com/cursor/plugins/blob/0e62c9820c8b4a4b755e5fd3d7942635298fdd4d/pstack/skills/poteto-mode/SKILL.md) (commit `0e62c9820c8b4a4b755e5fd3d7942635298fdd4d`).

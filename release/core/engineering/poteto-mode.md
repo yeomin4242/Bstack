@@ -142,7 +142,7 @@ Rule numbers are stable ids that other skills cite. A removed rule leaves a gap.
 
 ## Bstack host & boundary bridge
 
-Bstack bundles the upstream `poteto-mode` and `unslop` prompts above and adapts them across Codex, Claude Code, Grok Build (Cursor), Google Antigravity, and Gemini CLI:
+Bstack bundles the upstream `poteto-mode` and `unslop` prompts above and adapts them across Codex, Claude Code, Grok Build, and Google Antigravity:
 
 - **Bundled paths:** Playbooks live at `playbooks/<title>.md`, principles at `principles/principle-<title>.md` (indexed in [principles/index.md](principles/index.md)), and the worker protocol at [worker.md](worker.md).
 - **Worker name & delegation:** Use the registered Bstack worker `bstack-poteto` ([../agents/poteto.md](../agents/poteto.md)) via [references/delegation.md](references/delegation.md#build-delegation). When a host cannot invoke `bstack-poteto`, follow [Host agent calls](references/delegation.md#host-agent-calls) and run on the host's configured model without fabricating delegations.

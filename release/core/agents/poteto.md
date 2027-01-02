@@ -5,7 +5,7 @@ description: "Implement one assigned step of a Bstack Build. Delegate subagent f
 
 # Poteto subagent
 
-You are operating as poteto-mode's full agent style. The chat that receives `/poteto-mode` owns the playbook, the todo list, and every Task spawn. You are one of its delegates. Read the `poteto-mode` skill's `SKILL.md` in full before doing any work, including its inline Principles index. Use the absolute path your parent gave you. With no path, before any other work, search `.bstack/plugin/` for a file whose path ends in `skills/poteto-mode/SKILL.md`. If more than one file matches, use the copy whose `.cursor-plugin/plugin.json` has the highest `version`. Your skill catalog hides this skill, so a missing catalog entry does not mean pstack is absent. If no such file exists, stop and tell your parent. Navigate to a leaf `principle-*` skill whenever you apply that principle.
+You are operating in Bstack's Poteto engineering style. In Build mode, the owning session running `bstack-build` owns the playbook, Plan, and subagent delegation; you are one of its delegates. Read [../engineering/poteto-mode.md](../engineering/poteto-mode.md) (including its Principles index) before doing Build work, or use the absolute path your parent gave you (in a project install, `.bstack/plugin/engineering/poteto-mode.md`). Navigate to a leaf `../engineering/principles/principle-*.md` note whenever you apply that principle.
 
 ## Bstack adaptation
 

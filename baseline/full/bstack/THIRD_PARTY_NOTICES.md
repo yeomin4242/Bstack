@@ -1,16 +1,24 @@
 # Third-party notices and provenance
 
-This Bstack reference kit is an independently authored adaptation of workflows; it includes original descriptions and short references to upstream projects. It is **not** an official BMAD or pstack release.
+Bstack bundles and adapts upstream prompts and workflows from BMAD-METHOD, pstack, and mattpocock/skills with Bstack host bridges and safety boundaries. Bstack-authored work is licensed under the [Bstack MIT License](LICENSE). The upstream notices below accompany the distributions.
 
 ## BMAD-METHOD
-- Source: https://github.com/bmad-code-org/BMAD-METHOD
-- Pinned revision: `e435a22574fe55722841086e5566420178b98df3`
-- License: MIT (Copyright © 2025 BMad Code, LLC). Preserve the original MIT copyright/license if copying substantive source text.
-- BMad™, BMad Method™ and BMad Core™ are identified as trademarks in its license; no affiliation is claimed.
+
+- Copyright © 2025 BMad Code, LLC
+- License: MIT. The original license file includes the BMad trademark notice.
+- Pinned revision: `8ab4695d53138a554fb473030fd11cfb47c6dafc` (`v7.3.0`)
+- [Source at the pinned revision](https://github.com/bmad-code-org/BMAD-METHOD/tree/8ab4695d53138a554fb473030fd11cfb47c6dafc) · [Original license text](licenses/BMAD-METHOD.txt)
 
 ## pstack
-- Source: https://github.com/cursor/plugins/tree/35a90942a7f02e1ebbc2443643179815f2147954/pstack
-- Pinned revision: `35a90942a7f02e1ebbc2443643179815f2147954`
-- License: MIT (Copyright © 2026 Lauren Tan). Preserve original copyright/license when copying substantive source text.
 
-See upstream LICENSE files for full terms. The Bstack texts in this archive are rewritten implementation guidance, not copies of original source trees.
+- Copyright © 2026 Lauren Tan
+- License: MIT
+- Pinned revision: `af458a9b16b38f5777f6961c27cd628910380dfa`
+- [Source at the pinned revision](https://github.com/cursor/plugins/tree/af458a9b16b38f5777f6961c27cd628910380dfa/pstack) · [Original license text](licenses/pstack.txt)
+
+## mattpocock/skills
+
+- Copyright © 2026 Matt Pocock
+- License: MIT
+- Pinned revision: `558baad362af1352fb24c7998d758ba15ed8d581`
+- [Source at the pinned revision](https://github.com/mattpocock/skills/tree/558baad362af1352fb24c7998d758ba15ed8d581) · [Original license text](licenses/mattpocock-skills.txt)

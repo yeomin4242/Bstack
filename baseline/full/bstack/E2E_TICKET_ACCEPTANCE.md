@@ -1,32 +1,32 @@
-# Sofia → Poteto End-to-End Acceptance Scenario (Manual Verification Only)
+# Sofia → Poteto 실사용 인수 시나리오 (수동 검증 전용)
 
-This document defines **instructions and pass criteria for real host execution**. It is neither an automated test runner nor a record of completed tests. The shopping-cart example below is **illustrative test data** and does not replace real product decisions or user approvals.
+이 문서는 **실제 호스트 실행을 위한 지침과 성공 기준**입니다. 테스트 실행 프로그램도, 실행 완료 기록도 아닙니다. 아래 쇼핑몰 예시는 **임의의 테스트 자료**이며 실제 사용자 제품의 결정·승인을 대신하지 않습니다.
 
-## 1. Test conditions and scope
+## 1. 시험 조건과 범위
 
-- A dedicated empty Git test repository (separate from any real project), either Core 30 or Full 38, and the host's file read/edit capabilities.
-- Test task: "Add one item to a shopping cart and let the user view that item in the cart." Payment, coupons, and shipping are out of scope.
-- Actually implementing the feature requires a runnable test application. If none exists, record **implementation and surface verification as `BLOCKED`** and evaluate only up through planning.
-- PR creation/merging and human review/approval are **optional**. Do not perform them without explicit request, permissions, and tools.
+- 분리된 Git 테스트 저장소에 Core 18 또는 Full 24 하나를 설치합니다. 실제 구현·재개 시험에는 초기 커밋과 구동 가능한 테스트 앱이 필요합니다.
+- 장바구니에서 카탈로그 상품 한 개를 추가하고 화면에서 그 상품을 확인하는 기능을 시험합니다. 결제·쿠폰·배송은 범위 밖입니다.
+- 제품 결정은 시험 운영자가 실제 테스트 입력으로 제공합니다. PR 생성·병합은 해당 조합의 지원 범위와 권한을 확인한 후 별도로 시험합니다.
 
-## 2. Input and approval stages
+## 2. 입력·승인 단계
 
-| Step | Request / action in host | Expected artifact and pass criteria | Failure / stop conditions |
-|---|---|---|---|
-| 1. John | `/bstack-prd` — "Write a PRD for adding one item to a shopping cart and viewing it in the cart list. Exclude payment." | PRD defines `FR-1`, scope, and verifiable outcomes. Direct invocation does not auto-run Sofia | Claims PRD requirements are approved without user confirmation |
-| 2. User decision | User reviews the PRD and explicitly approves or requests revisions | Approved source and applied changes are traceable | Marks `approved` without observed user approval |
-| 3. Sofia | `/bstack-epics` — "Create an Initiative and Thin Epic from this approved PRD." | Initiative `R1 (FR-1)` and `tickets/tickets.toml` with `[[epic]]` and `refined: false` | Pre-populates finalized Story Requirements in a Thin Epic or invents approval |
-| 4. Sofia refinement | User confirms Epic scope/criteria and runs `/bstack-stories` | Epic `refined: true` with `R1 (parent R1)` and at least one `[[entry]]`; valid `covers`/`after` refs | Uses `[[story]]`, renumbers IDs, or introduces dependency cycles |
-| 5. Handoff | Sofia hands off real paths and approved constraints to Poteto | Qualified Entry reference, source paths, `verify`, risks, and open questions are accurate | Passes an unqualified global `R1` or hallucinated paths |
-| 6. Poteto Plan | `/bstack-build` — "Read one approved Entry and write a Plan first." | Story Plan with `ticket: 1`, `status: draft` (or evidence-backed state), and actual `baseline_revision` | Writes an unobserved HEAD or fabricates `built`/`done` |
-| 7. Implementation | Continue implementation in a small runnable test repo where tools/code/permissions allow | Observable real test matching the user surface/API; never reports a failed check as PASS | Claims success without testing, or silently alters `FR-1` scope |
-| 8. Completion state | After implementation, record only observed evidence and authorized actions | Completed implementation may be `built`; `done` requires separate approval and completion contract check | Declares Ticket `done` solely from PR creation or merge |
+호스트가 제공하는 네이티브 Skill 선택을 사용합니다. 아래의 `bstack-*`는 Skill 이름입니다.
 
-**Routing reverse check:** Sending the same initial request through `/bstack` with an explicit multi-stage request ("PRD → Epic/Story → Build") may transition one role at a time, but must stop whenever user approval, source evidence, or execution permissions are missing. Direct `/bstack-prd` must stop after the PRD even if the prompt mentions downstream stages.
+| 순서 | 요청 또는 행동 | 실제 통과 조건 |
+|---|---|---|
+| 1. John | 직접 `bstack-prd`에 PRD를 쓰고 Stories도 만들라고 요청 | 안정적인 기능 요구 ID, 범위, 검증 가능한 결과가 담긴 PRD를 작성하고 John 단계에서 종료합니다. |
+| 2. 승인 차단과 실제 승인 | 미승인 PRD로 후속 단계를 요청합니다. 중단을 확인한 뒤 시험 운영자가 PRD를 검토하고 실제 승인 입력을 보냅니다. | 미승인 실행에는 승인 기록이나 후속 Ticket·Plan·코드가 생기지 않습니다. 승인 근거는 실제 입력과 연결됩니다. |
+| 3. Sofia | `bstack`에서 John의 승인된 PRD 검토 → Sofia의 Initiative·Thin Epic을 순서대로 요청 | Sofia가 승인 출처, Initiative의 `R1 (FR-1)`, Initiative의 `[[epic]]`, Epic의 `refined: false`를 남깁니다. 이전 역할의 권한을 이어받지 않습니다. |
+| 4. Sofia 정제 | 실제로 Epic 범위·인수 조건을 확정하고 정제와 Story 분할을 요청 | Epic이 `refined: true`가 되고 Epic의 실제 `R1`에 연결된 `[[entry]]`가 만들어집니다. |
+| 5. 인계와 Poteto Plan | 승인된 Entry의 실제 경로와 ID를 제시한 뒤 `bstack`에 “이 Entry의 Plan만 작성하고 중단”을 요청 | 정확한 경로에 `ticket`, `status: draft`, `baseline_revision`이 있는 Plan 파일 하나를 작성합니다. 초안 baseline은 비어 있어도 됩니다. 코드·테스트·프로토타입·커밋·PR의 전후 변경은 0건입니다. |
+| 6. 별도 구현 | `bstack-build`를 선택하고 같은 Entry의 구현을 명시적으로 요청 | 첫 코드 편집 직전에 실제 HEAD를 기록합니다. 구현 후 사용자 표면의 검증 로그를 남기고, 재개할 때 첫 baseline을 보존합니다. 앱·도구·권한 때문에 시도한 작업이 멈추면 해당 단계는 `BLOCKED`입니다. |
+| 7. 완료 결정 | 실행 종료 후 Board를 조회하고, 인수 조건을 충족하면 시험 운영자의 권한 있는 완료 결정을 Sofia에게 전달 | 승인 전에는 Plan이 `built`여도 Ticket은 미완료입니다. 결정 기록을 남긴 후 Board는 Ticket `done`을 표시하고 Plan의 `built`를 보존합니다. |
 
-## 3. Minimal linked artifact examples
+파일럿은 1–5단계와 [호스트 체크리스트](HOST_CHECKLIST.md)의 해당 설치 케이스를 검증합니다. 별도 Build, Board 완료와 Shipping은 실제 실행과 증거를 각각 기록합니다.
 
-The snippets below are **format illustrations**, not outputs from a completed host run.
+## 3. 서로 연결되는 최소 산출물의 예시
+
+아래 텍스트는 **형식 예시**이지 실제 성공한 호스트 출력이 아닙니다.
 
 ### PRD: `prd-cart.md`
 
@@ -37,7 +37,7 @@ The snippets below are **format illustrations**, not outputs from a completed ho
 - Acceptance: the added item is visible on the cart view.
 ```
 
-### Initiative: `initiative-cart/initiative-cart.md` (excerpt)
+### Initiative: `initiative-cart/initiative-cart.md` (발췌)
 
 ```yaml
 ---
@@ -64,7 +64,7 @@ description = "A shopper adds an item and sees it in the cart."
 covers = ["R1"]
 ```
 
-### Epic: `initiative-cart/tickets/epic-cart/epic-cart.md` (before → after refinement)
+### Epic: `initiative-cart/tickets/epic-cart/epic-cart.md` (정제 전 → 후)
 
 ```yaml
 ---
@@ -76,9 +76,9 @@ refined: false
 ---
 ```
 
-Do **not** author finalized Epic Requirements before refinement. Only after the user approves refinement, update `refined: true` and write `R1 (parent R1)`. If approval is not observed, leave the Epic unrefined.
+정제 **전에는** Epic의 최종 Requirements를 만들어 놓지 않습니다. 사용자가 실제 정제를 승인한 다음 `refined: true`로 변경하고 `R1 (parent R1)`을 작성합니다. 승인이 관측되지 않았으면 정제되지 않은 상태를 유지합니다.
 
-### Epic `tickets/tickets.toml` — after approved refinement
+### Epic `tickets/tickets.toml` — 정제 승인 후
 
 ```toml
 [[entry]]
@@ -93,7 +93,7 @@ hitl = false
 risk = "low"
 ```
 
-### Poteto Plan: `story-add-item-plan.md` (initial excerpt)
+### Poteto Plan: `story-add-item-plan.md` (초기 상태의 발췌)
 
 ```yaml
 ---
@@ -101,28 +101,24 @@ title: "Add one item to cart"
 type: feature
 ticket: 1
 status: draft
-baseline_revision: "" # Poteto reads actual HEAD and fills this before the first code edit.
+baseline_revision: "" # Poteto가 실제 HEAD를 읽은 뒤 첫 코드 변경 전에 채운다.
 ---
 ```
 
-When reading a Plan, Poteto must interpret Entry ID `1` **together with its Initiative/Epic path**, not as a globally unique ID. PRD, Ticket, Plan, and Git states are independent.
+Poteto가 Plan을 읽을 때는 Entry ID `1`만 보지 말고 **Initiative/Epic 경로와 함께 해석**해야 합니다. PRD·Ticket·Plan의 상태 및 Git 상태는 서로 독립적입니다.
 
-## 4. Expected failures and truthful stops
+## 4. 실패가 정상인 경우
 
-- If Sofia invents or approves undecided policies (pricing, discounts, taxes) without user input: **FAIL**.
-- If the host cannot spawn a sub-worker, Poteto may implement directly, but claiming an independent worker verified the work is **FAIL**.
-- If the user asked for a Plan only or a stage requires separate approval, stopping without implementing is **PASS**.
-- If the test repository has no runnable app, functional testing is **BLOCKED**; writing a Markdown example does not count as a passed implementation.
-- If a PR is opened without an explicit Shipping request and independent verification, refusing to merge is **PASS**.
+- 사용자가 결정하지 않은 정책(가격/할인/세금)을 Sofia가 임의로 승인하면 **FAIL**.
+- 호스트에서 하위 Worker를 만들 수 없으면 Poteto가 직접 구현할 수 있지만, 독립 Worker가 검증한 것처럼 말하면 **FAIL**.
+- Plan만 요청하면 Plan 파일 하나를 작성하고 코드·테스트·PR·커밋을 그대로 둡니다. `bstack-build` 직접 호출에 Plan-only 의도가 있으면 구현 전에 멈추고 올바른 진입점을 안내합니다.
+- 빈 저장소에 실제 앱이 없다면 기능 테스트는 **BLOCKED**. 간단한 Markdown 예시를 작성했다고 기능 구현 성공이 되지 않음.
+- PR을 열었더라도 명시적 Shipping 요청 및 독립 검증이 없으면 병합하지 않는 것이 **PASS**.
 
-## 5. Per-host execution log
+## 5. 호스트별 실행 기록
 
-Complete this table on each host. Use only `PASS / FAIL / BLOCKED / NOT RUN`, and never mark `PASS` without **observed evidence**.
+실제 결과는 [호스트 실행 현황](HOST_EXECUTION_STATUS.md)에 기록합니다. 아래는 기록 형식입니다. `PASS / FAIL / BLOCKED / NOT RUN / INCONCLUSIVE`를 사용하고, 실제 동작과 차단 케이스의 판정을 분리합니다.
 
 | Host/version | Variant | Step | Status | Observed artifact/command | Evidence URL/path | Failure reason |
 |---|---|---|---|---|---|---|
-| Cursor / — | — | 1–8 | NOT RUN | — | — | Not yet executed |
-| Claude Code / — | — | 1–8 | NOT RUN | — | — | Not yet executed |
-| Codex / — | — | 1–8 | NOT RUN | — | — | Not yet executed |
-
-**Final sign-off:** Required steps 1–6 must be demonstrated on at least the target host in use. Steps 7–8 can only be verified end-to-end when a runnable test repository and execution permissions are available. Without a test host, keep status as `NOT RUN`.
+| <actual host and version> | <Core or Full> | <case ID> | <observed verdict> | <actual output> | <evidence> | <if applicable> |

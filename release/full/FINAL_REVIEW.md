@@ -6,23 +6,23 @@
 
 | 항목 | Core 18 | Full 24 |
 |---|---:|---:|
-| Skill 진입점 | 30 | 38 |
-| Agent 역할 정의 | 6 | 6 |
+| Skill 진입점 | 18 | 24 |
+| Agent 역할 정의 | 7 | 7 |
 | Poteto Playbook | 23 | 23 |
 | Engineering Principle | 24 | 24 |
-| BMAD Ticket Workflow | 5 | 5 |
-| 공통 Core 지침 | 8 | 8 |
+| BMAD Workflow | 17 | 17 |
+| 공통 Core 지침 | 16 | 16 |
 | 자체 실행 스크립트·훅·서버 | 0 | 0 |
 
 ## 점검한 계약
 
 1. 각 Skill의 메타데이터 이름·설명과 디렉터리명이 일치합니다.
 2. 설치 패키지에 포함된 상대 참조가 존재합니다. Agent·Skill·Playbook·Workflow 파일은 함께 배포됩니다.
-3. Cursor/Claude Code용 선언에는 BMAD 역할 다섯 개만 하위 Agent로 노출합니다. **Poteto는 여섯 번째 역할이지만 최상위 Dev Owner로 Skill에서 활성화**하므로 네이티브 하위 Agent 목록에서는 제외합니다.
+3. Grok Build/Claude Code/Antigravity/Codex 선언에는 Poteto·Matt을 포함한 **일곱 역할 전체**를 하위 Agent로 등록합니다. `bstack-build`는 현재 세션에서 Poteto 모드를 실행하고 범위가 정해진 구현을 `bstack-poteto`에 위임합니다.
 4. 명시적 Skill 호출은 자동 라우팅을 다시 거치지 않습니다. 다단계 작업은 사용자 요청에 포함된 단계만 이어갑니다.
 5. Investigation은 읽기 전용, Multi-phase Plan은 계획만 작성, Babysit은 병합 권한 없음, Shipping은 독립 검증과 권한을 확인합니다.
 6. Sofia는 Ticket Requirements/Constraints를 소유하고 Poteto는 구현 결정을 소유합니다. 제품 정책 변경은 조용히 전파되지 않습니다.
-7. 기본 패키지에는 선택형 고급 Skill이 없습니다. Full 패키지로 교체할 때만 고급 8개가 노출됩니다.
+7. 기본 패키지에는 선택형 고급 Skill이 없습니다. Full 패키지로 교체할 때만 고급 6개(`party`, `interrogate`, `arena`, `swarm`, `formal`, `eval`)가 노출됩니다.
 8. 프로젝트 내 사용자 파일을 바꾸는 설치기·Wrapper·Manifest·자동 검증 코드를 패키지에 포함하지 않았습니다.
 
 ## 원본 참고에 대한 판단

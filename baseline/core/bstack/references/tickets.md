@@ -1,4 +1,4 @@
-# Tickets — source of truth and BMAD workflow
+# Tickets — source of truth and BMAD V7 workflow
 
 The authoritative requirements live in Sofia-managed Ticket files or a planned Ticket Entry; Bstack does not invent a second ticket database. Implemented source/board conventions are described in:
 
@@ -8,9 +8,9 @@ The authoritative requirements live in Sofia-managed Ticket files or a planned T
 - `../workflows/bmad/replan.md`: significant changes and stale descendent plans.
 - `../workflows/bmad/handoff.md`: qualified contract sent to Poteto.
 
-**Sofia is the only editor of derived Requirements/Constraints.** Any other Agent proposes source/decision changes with reasons; it does not rewrite an approved Ticket spec. Epic Refinement precedes Story slicing. Planned Entries need no Story file, and standalone small work needs no invented Epic. `built` is not `done`; PR merge is not product acceptance.
+**Sofia is the only editor of derived Requirements/Constraints.** Any other Agent proposes source/decision changes with reasons; it does not rewrite an approved Ticket spec. Sofia writes new Entries below refined Epics. A planned Entry can exist without a Story file. Standalone small work goes to backlog or directly to Poteto. Preserve the path and ID of legacy Initiative-level Entries. PR, Plan and Ticket completion are read from their own sources.
 
-Under a different installed tracker, treat this as a *workflow convention*, not a claim that Bstack can write tickets through an unavailable connector. Report blocked external operations rather than inventing a successful status update.
+With no tracker, read the owning Ticket’s decision record for completion. When a tracker is present, follow the project’s designated source and report discrepancies. See [Board](../workflows/bmad/board.md) for approval and legacy Plan handling.
 
 ## Writing aids and source-of-truth reminder
 

@@ -1,6 +1,6 @@
 ---
 name: bstack-code-review
-description: "BMAD v7.3 rebuilt Code Review (zero finding quotas, low/medium/high effort, 2-hop N+2 dependency graph, 2-pass blind review, temporary Git worktree PR checkout, incremental fix verification) plus Document Review mode for PRDs/UX/Architecture/Plans. Not for silent auto-fixes without permission."
+description: "BMAD rebuilt Code Review (zero finding quotas, low/medium/high effort, 2-hop N+2 dependency graph, 2-pass blind review, temporary Git worktree PR checkout, incremental fix verification) plus Document Review mode for PRDs/UX/Architecture/Plans. Not for silent auto-fixes without permission."
 ---
 # bstack-code-review
 
@@ -21,13 +21,13 @@ description: "BMAD v7.3 rebuilt Code Review (zero finding quotas, low/medium/hig
 - Before saving a new requested Bstack artifact, apply the [output-folder rules](../../references/output-folder.md) and load any matching `.bstack/custom/` overrides and base-pinned `REVIEW.md` per [customization.md](../../references/customization.md).
 
 ## Procedure
-1. **Route Code vs Document Review:** If the target is strictly a planning/spec document (PRD, Brief, UX, Architecture, Ticket, or Plan) with no code diff or codebase audit requested, load and follow [Document Review workflow](../../workflows/bmad/doc-review.md) on demand. Otherwise run the BMAD v7.3 Code Review workflow below.
+1. **Route Code vs Document Review:** If the target is strictly a planning/spec document (PRD, Brief, UX, Architecture, Ticket, or Plan) with no code diff or codebase audit requested, load and follow [Document Review workflow](../../workflows/bmad/doc-review.md) on demand. Otherwise run the BMAD Code Review workflow below.
 2. **Select effort level (default `medium`):**
    - `low`: Two inline passes over the target and direct dependencies (`+1`).
    - `medium` *(default, legacy `quick` maps here)*: Fresh reviewer subagent(s) running the 2-pass blind protocol with **N+2 bidirectional dependency tracing** (callers `+2`, callees `+2`, lateral siblings `1 up / 1 down`), scaling across clusters when large.
    - `high` *(legacy `thorough` maps here)*: Adversarial multi-angle fresh subagents (cold enclosing-flow, cross-file/history/claims, verification-gap, intent-alignment, standards/PR-threads, adaptive security/concurrency) + recall-first 3-state verification + one bounded clean-slate gap sweep.
    - Honor an explicit `review_model` target when supported by the host; if unavailable, fall back to session-model subagents and report the fallback explicitly.
-3. **Stage cleanly & load full v7.3 protocols:** Read [Code Review v7.3 Protocols](../../workflows/bmad/code-review-protocols.md) on demand for the matching target mode (`PR` temp worktree without disturbing local edits, `Code Change`, or `Existing Code Audit`), the 2-pass blind protocol, and recall-first 3-state triage (`CONFIRMED` / `PLAUSIBLE` / `REFUTED` → `patch` / `decision-needed` / `defer`).
+3. **Stage cleanly & load full protocols:** Read [Code Review Protocols](../../workflows/bmad/code-review-protocols.md) on demand for the matching target mode (`PR` temp worktree without disturbing local edits, `Code Change`, or `Existing Code Audit`), the 2-pass blind protocol, and recall-first 3-state triage (`CONFIRMED` / `PLAUSIBLE` / `REFUTED` → `patch` / `decision-needed` / `defer`).
 4. **Zero finding quota, full file accounting & deferred-work loop:** A clean change returns `No findings.` rather than padded nits, and every reviewer ends with `Checked: <assigned files + key dependencies inspected>`. Append `defer`-routed findings to `<output_folder>/deferred-work.md` ([deferred-work.md](../../templates/deferred-work.md)) with paths and trigger conditions. If reviewing a single story that already passed `bstack-build` built-in `medium`/`high` review, clarify whether the user wants a higher effort tier, an independent `review_model`, or a combined PR pass to avoid duplicate token spend. Never auto-apply code edits without explicit user approval; clean up any temporary PR worktree/files before exiting.
 
 ## Upstream BMAD-METHOD (`method/bmad-code-review` v7.3) prompt

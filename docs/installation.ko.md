@@ -76,16 +76,16 @@ npx bstack-cli config --output-folder docs
 ```sh
 # 프로젝트 로컬 비대화형 설치
 npx --yes bstack-cli install \
-  --directory /path/to/project --variant full --tools codex,claude-code,cursor,antigravity --yes
+  --directory /path/to/project --variant full --tools codex,claude-code,grok-build,agy --yes
 npx bstack-cli status --directory /path/to/project
 
 # 사용자 전역($HOME) 설치 · 상태 확인 · 제거
-npx --yes bstack-cli install --global --variant full --tools codex,claude-code,antigravity,gemini --yes
+npx --yes bstack-cli install --global --variant full --tools codex,claude-code,agy --yes
 npx bstack-cli status --global
 npx bstack-cli uninstall --global
 ```
 
-- `npx bstack-cli --list-tools`로 플랫폼 ID를 확인할 수 있습니다(`antigravity`·`agy`·`antigravity-cli`는 동일, `grok-build`·`cursor`는 동일).
+- `npx bstack-cli --list-tools`로 플랫폼 ID를 확인할 수 있습니다(`agy`는 `antigravity`·`antigravity-cli`·`gemini`·`gemini-cli` 별칭 허용, `grok-build`는 `cursor` 별칭 허용).
 - `--global`(`-g`)은 `--directory`와 함께 쓸 수 없습니다. 전역 설치는 `~/.bstack/plugin/`에 원본 번들을 두고 각 플랫폼의 전역 경로(`~/.agents/skills/`, `~/.codex/agents/`, `~/.claude/skills/`, `~/.claude/agents/`, `~/.gemini/config/skills/`, `~/.gemini/agents/` 등)에 절대 경로 참조로 등록합니다.
 - `uninstall`은 `.bstack/install.json`에 기록된 관리 파일만 제거하고 `.bstack/config.json`, `.bstack/custom/`, 사용자 산출물(`_bstack-output/` 등)은 보존합니다. 직접 수정된 관리 파일을 의도적으로 덮어쓰거나 삭제할 때만 `--force`를 사용합니다.
 - **오프라인 설치:** 인터넷이 연결된 환경에서 `npm pack bstack-cli`로 tarball을 만든 뒤 대상 환경에서 `npx --offline --yes file:/path/to/bstack-cli-<version>.tgz`를 실행합니다. 저장소를 클론한 경우 `node /path/to/Bstack/cli/bstack.mjs`로도 실행할 수 있습니다.
@@ -96,11 +96,10 @@ npx bstack-cli uninstall --global
 | --- | --- | --- |
 | Codex | `.agents/skills/`, `.codex/agents/` | `$bstack`, `$bstack-prd` |
 | Claude Code | `.claude/skills/`, `.claude/agents/` | `/bstack`, `/bstack-prd` |
-| Grok Build 데스크톱 (구 Cursor) | `.cursor/skills/`, `.cursor/agents/` | `/bstack`, `/bstack-prd` |
+| Grok Build | `.cursor/skills/`, `.cursor/agents/` | `/bstack`, `/bstack-prd` |
 | Google Antigravity (`agy`) | `.agents/skills/`, `.agents/agents/` | `/skills`로 확인한 뒤 `/bstack` 또는 `/bstack-prd` 실행 |
-| Gemini CLI | `.gemini/skills/`, `.gemini/agents/` | `/skills list`로 확인한 뒤 `bstack-prd` 스킬 사용 요청 |
 
-프로젝트를 신뢰한 뒤 새 세션을 여세요. Antigravity 세션이 이미 열려 있으면 `/skills reload`로 갱신하고, Gemini CLI는 `gemini skills list`로 설치를 확인할 수 있습니다. 계정·로그인·모델은 각 플랫폼에서 선택합니다. [Grok Build Skill 경로](https://docs.grok.com/build/agents-window/skills) · [Antigravity Skill](https://antigravity.google/docs/skills?app=antigravity) · [Codex CLI](https://developers.openai.com/api/reference/cli) · [Claude Code Skill](https://code.claude.com/docs/en/skills) · [Gemini CLI Skill](https://geminicli.com/docs/cli/skills/)
+프로젝트를 신뢰한 뒤 새 세션을 여세요. Antigravity 세션이 이미 열려 있으면 `/skills reload`로 갱신할 수 있습니다. 계정·로그인·모델은 각 플랫폼에서 선택합니다. [Grok Build Skill 경로](https://docs.grok.com/build/agents-window/skills) · [Antigravity Skill](https://antigravity.google/docs/skills?app=antigravity) · [Codex CLI](https://developers.openai.com/api/reference/cli) · [Claude Code Skill](https://code.claude.com/docs/en/skills)
 
 실전 프롬프트와 워크플로 예제는 [사용 가이드](usage.ko.md)를 참고하세요.
 
@@ -112,9 +111,8 @@ Core와 Full 모두 `bstack-poteto`를 구현 하위 에이전트로 등록합�
 | --- | --- |
 | Codex | `$bstack-build`를 선택하고 계획 경로 전달 |
 | Claude Code | `/bstack-build`에 계획 경로 전달 |
-| Grok Build 데스크톱 | `/bstack-build`에 계획 경로 전달 |
+| Grok Build | `/bstack-build`에 계획 경로 전달 |
 | Google Antigravity CLI | `/bstack-build`에 계획 경로 전달 |
-| Gemini CLI | "`bstack-build` 스킬로 이 계획을 구현해줘" 요청 |
 
 `bstack`으로 계획을 먼저 저장한 뒤 새 세션에서 `bstack-build`에 전달하는 흐름을 권장합니다. [계획과 구현 예제](workflows/planning.ko.md)
 
@@ -136,16 +134,15 @@ project/
 │       ├── references/               # 공통 계약과 라우팅 규칙
 │       └── templates/                # PRD·Epic·Story Plan·결과 템플릿
 ├── .agents/
-│   ├── skills/bstack/SKILL.md        # Codex·Antigravity·Grok Build 데스크톱·Gemini CLI 공용
+│   ├── skills/bstack/SKILL.md        # Codex·Antigravity·Grok Build 공용
 │   └── agents/bstack-poteto.md       # Antigravity 구현 하위 에이전트
 ├── .codex/agents/                    # bstack-poteto.toml·bstack-matt.toml 포함 7개 역할
 ├── .claude/
 │   ├── skills/bstack/SKILL.md        # Claude Code용 Skill
 │   └── agents/bstack-poteto.md
-├── .cursor/agents/bstack-poteto.md
-└── .gemini/agents/bstack-poteto.md
+└── .cursor/agents/bstack-poteto.md   # Grok Build 구현 하위 에이전트
 ```
 
-Antigravity만 선택하면 `.bstack/`과 `.agents/`가 생성됩니다. Codex와 Antigravity는 `.agents/skills/`를 공유하며, Grok Build 데스크톱 또는 Gemini CLI와 함께 선택하면 해당 경로를 공유합니다(단독 선택 시 Grok Build는 `.cursor/skills/`, Gemini CLI는 `.gemini/skills/` 사용).
+Antigravity만 선택하면 `.bstack/`과 `.agents/`가 생성됩니다. Codex와 Antigravity는 `.agents/skills/`를 공유하며, Grok Build와 함께 선택하면 해당 경로를 공유합니다(단독 선택 시 Grok Build는 `.cursor/skills/` 사용).
 
-팀에서 설치를 공유할 때는 `.bstack/`과 선택한 플랫폼 경로를 함께 버전 관리합니다. ZIP은 Codex·Claude Code·Cursor의 로컬 플러그인용이며, Antigravity와 Gemini CLI는 `bstack-cli`로 설정합니다.
+팀에서 설치를 공유할 때는 `.bstack/`과 선택한 플랫폼 경로를 함께 버전 관리합니다. ZIP은 Codex·Claude Code·Grok Build의 로컬 플러그인용이며, Antigravity는 `bstack-cli`로 설정합니다.

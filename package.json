@@ -1,7 +1,7 @@
 {
   "name": "bstack-cli",
-  "version": "0.1.1",
-  "description": "Install Bstack skills for Codex, Claude Code, Grok Build desktop, Antigravity, and Gemini CLI",
+  "version": "0.1.2",
+  "description": "Install Bstack skills for Codex, Claude Code, Grok Build, and Antigravity",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/yeomin4242/Bstack.git"
@@ -10,6 +10,10 @@
   "license": "MIT",
   "type": "module",
   "bin": { "bstack": "cli/bstack.mjs" },
+  "scripts": {
+    "verify": "python3 docs/validation/tools/verify_release.py",
+    "pack:release": "python3 docs/validation/tools/verify_release.py --zip && npm pack --pack-destination release"
+  },
   "engines": { "node": ">=22" },
   "files": [
     "THIRD_PARTY_NOTICES.md",

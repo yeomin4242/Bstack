@@ -1,4 +1,4 @@
-# Bstack Build Evidence, Scope Discipline, TEST-only & Simplify Modes (BMAD v7.3)
+# Bstack Build Evidence, Scope Discipline, TEST-only & Simplify Modes
 
 Loaded on demand by `bstack-build` alongside Poteto mode. Enforces `*-result.md` AC proof (`NOT VERIFIED` for unrun checks), bug-fix seam reproduction, unrelated-bug scope discipline, `TEST`-only E2E/API testing (absorbing legacy `qa`), and diff `simplify` mode. Always honor Bstack's non-committing default unless the user explicitly authorizes a commit.
 

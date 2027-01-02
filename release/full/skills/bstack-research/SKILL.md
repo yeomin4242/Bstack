@@ -1,6 +1,6 @@
 ---
 name: bstack-research
-description: "Investigate factual questions with cited evidence across codebase, Git history, local documents/datasets, and web sources (Deep Recon v7.3), distill sprawling sources into concise notes (Distill), or losslessly shard long documents (Shard). Not for making live claims without sources."
+description: "Investigate factual questions with cited evidence across codebase, Git history, local documents/datasets, and web sources (Deep Recon), distill sprawling sources into concise notes (Distill), or losslessly shard long documents (Shard). Not for making live claims without sources."
 ---
 # bstack-research
 
@@ -25,7 +25,7 @@ description: "Investigate factual questions with cited evidence across codebase,
 1. **Route by mode:**
    - **Distill** (whole-source notes, transcript/memo/document distillation): read and follow [Distill workflow](../../workflows/bmad/distill.md) on demand.
    - **Shard** (lossless splitting of long source documents): read and follow [Shard workflow](../../workflows/bmad/shard.md) on demand.
-   - **Deep Recon** (default — cited factual research across codebase, local corpus, and/or web): follow the upstream Deep Recon v7.3 procedure below.
+   - **Deep Recon** (default — cited factual research across codebase, local corpus, and/or web): follow the upstream Deep Recon procedure below.
 2. Frame bounded neutral questions and comparison criteria; pin Git revision (`repository`, `branch`, `commit`) for codebase recon and record exact paths/URLs/dates for corpus and web sources.
 3. Keep researchers isolated from leading assumptions where host subagent delegation allows; separate verified sourced findings, contradictions, and open questions cleanly.
 4. Deliver a decision-oriented cited report (or distilled note / shard index) and a clear next handoff (`bstack-grill`, `bstack-brief`, `bstack-prd`, `bstack-tickets`, or `bstack-build`).

@@ -15,27 +15,25 @@ const packageFile = new URL('../package.json', import.meta.url);
 const { version } = JSON.parse(readFileSync(packageFile));
 const variants = { core: 18, full: 24 };
 const variantDetails = {
-  core: 'Reframe, research/distill, planning, Brownfield grill/wayfinder, Sofia tickets, explore, build/TEST, v7.3 review, babysit, ship and correct.',
-  full: 'Adds Party, Interrogate, Arena, Swarm, Formal verification and v7.3 human-calibrated Eval.',
+  core: 'Reframe, research/distill, planning, Brownfield grill/wayfinder, Sofia tickets, explore, build/TEST, code review, babysit, ship and correct.',
+  full: 'Adds Party, Interrogate, Arena, Swarm, Formal verification and human-calibrated Eval.',
 };
 const sharedSkillsPath = '.agents/skills';
 const platforms = {
   codex: { label: 'Codex', skills: sharedSkillsPath, entry: '$bstack' },
   'claude-code': { label: 'Claude Code', skills: '.claude/skills', agents: '.claude/agents', entry: '/bstack' },
-  cursor: { label: 'Grok Build (Cursor)', skills: '.cursor/skills', agents: '.cursor/agents', sharedSkills: true, entry: '/bstack' },
-  antigravity: {
+  'grok-build': { label: 'Grok Build', skills: '.cursor/skills', agents: '.cursor/agents', sharedSkills: true, entry: '/bstack' },
+  agy: {
     label: 'Google Antigravity (agy)', skills: sharedSkillsPath, agents: '.agents/agents',
     globalSkills: '.gemini/config/skills', globalAgents: '.gemini/agents',
     entry: '/bstack',
     agentFlags: '\nsubagent: true\nmainAgent: false',
   },
-  gemini: {
-    label: 'Gemini CLI', skills: '.gemini/skills', agents: '.gemini/agents', sharedSkills: true,
-    entry: 'Ask to use the bstack Skill',
-  },
 };
 const platformAliases = new Map([
-  ['grok-build', 'cursor'], ['agy', 'antigravity'], ['antigravity-cli', 'antigravity'], ['gemini-cli', 'gemini'],
+  ['cursor', 'grok-build'],
+  ['antigravity', 'agy'], ['antigravity-cli', 'agy'],
+  ['gemini', 'agy'], ['gemini-cli', 'agy'],
 ]);
 const statePath = '.bstack/install.json';
 const configPath = '.bstack/config.json';
@@ -81,7 +79,7 @@ function variantId(value) {
 }
 
 function toolIds(value) {
-  const ids = new Set(value.split(',').map(id => id.trim()).map(id => platformAliases.get(id) ?? id));
+  const ids = new Set(value.split(',').map(id => id.trim().toLowerCase()).map(id => platformAliases.get(id) ?? id));
   for (const id of ids) {
     if (!Object.hasOwn(platforms, id)) throw new Error(`Unknown platform: ${id || '(empty)'}. Use --list-tools.`);
   }
@@ -277,14 +275,14 @@ async function choices(root, values, saved, config, interactive) {
     showChoice('Package', variantLabel(variant));
     if (values.tools === undefined) {
       const options = platformIds.map(id => ({ id, label: platforms[id].label }));
-      tools = toolIds(await pick('Choose platforms', options, tools ?? ['codex'], true));
+      tools = toolIds(await pick('Choose platforms', options, tools?.length ? tools : ['codex'], true));
     }
     showChoice('Platforms', platformLabels(tools));
     if (values['output-folder'] === undefined) {
       outputFolder = outputFolderValue(await askPath('Output folder', outputFolder));
     }
   }
-  if (!tools) throw new Error('Choose at least one platform with --tools or use an interactive terminal.');
+  if (!tools?.length) throw new Error('Choose at least one platform with --tools or use an interactive terminal.');
   return { variant, tools, outputFolder };
 }
 
@@ -355,19 +353,8 @@ function bundle(variant, tools, options = {}) {
 }
 
 function plannedChanges(root, saved, files, settings, options = {}) {
-  const { global = false, force = false } = options;
+  const { force = false } = options;
   const changes = [];
-  if (settings.tools.includes('gemini') && !force) {
-    // Gemini discovers both directories and prefers .agents/skills for duplicate names.
-    const [sourceRoot, otherRoot] = usesSharedSkills(settings.tools, global) ? ['.agents', '.gemini'] : ['.gemini', '.agents'];
-    for (const path of files.keys()) {
-      if (!path.startsWith(`${sourceRoot}/skills/`)) continue;
-      const alternate = otherRoot + path.slice(sourceRoot.length);
-      if (!Object.hasOwn(saved.files, alternate) && stat(join(root, alternate))) {
-        throw new Error(`Existing Gemini skill would conflict: ${alternate}`);
-      }
-    }
-  }
   for (const path of new Set([...Object.keys(saved.files), ...files.keys()])) {
     const old = readProjectFile(root, path);
     const expected = saved.files[path];
@@ -547,7 +534,7 @@ function uninstall(root, values, saved, global = false) {
 
 function status(root, saved, global = false) {
   if (!saved.raw) throw new Error(`Bstack is not installed in ${root}.`);
-  console.log(`Bstack ${saved.version} ${saved.variant} (${variants[saved.variant]} skills)${global ? ' [global]' : ''} — ${saved.tools.join(', ')}`);
+  console.log(`Bstack ${saved.version} ${saved.variant} (${variants[saved.variant]} skills)${global ? ' [global]' : ''} — ${saved.tools.join(', ') || 'none'}`);
   console.log(root);
   const cfg = readConfig(root, { allowWorktreeInherit: !global });
   console.log(`Output folder: ${cfg.outputFolder}${cfg.inheritedFrom ? ` (inherited from ${cfg.inheritedFrom})` : ''}`);
@@ -610,8 +597,9 @@ async function main() {
     throw new Error('Use config to change the output folder.');
   }
   const global = Boolean(values.global);
-  const root = realpathSync(resolve(global ? homedir() : (values.directory ?? '.')));
-  if (!stat(root).isDirectory()) throw new Error(`Choose an existing project directory: ${root}`);
+  const resolved = resolve(global ? homedir() : (values.directory ?? '.'));
+  if (!stat(resolved)?.isDirectory()) throw new Error(`Choose an existing project directory: ${resolved}`);
+  const root = realpathSync(resolved);
   if (action === 'config') {
     const value = values['output-folder'];
     if (value === undefined) {

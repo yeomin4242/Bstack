@@ -1,4 +1,4 @@
-# Bstack Code Review v7.3 Protocols
+# Bstack Code Review Protocols
 
 Loaded on demand by `bstack-code-review` for target staging (`PR` temporary Git worktree, `Code Change`, `Audit`), Two-Pass N+2 DAG tracing, Medium/High lenses, Recall-First 3-state verification (`CONFIRMED`/`PLAUSIBLE`/`REFUTED`), and presentation/cleanup.
 

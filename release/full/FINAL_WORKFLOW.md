@@ -1,4 +1,4 @@
-# Bstack final workflow — instruction-only Plugin (v0.1.0)
+# Bstack final workflow — instruction-only Plugin
 
 **User-visible rule:** a named individual Skill runs once and stops. The `/bstack` Entry can coordinate multiple explicitly requested stages, with only one Owner active per stage. Poteto retains all engineering playbook ownership; a read-only playbook never silently mutates product code.
 
@@ -14,7 +14,7 @@ flowchart TD
     OWNER -->|"Brownfield / Fog of War"| MATT["Matt · bstack-grill (Grill / Wayfinder)"]
     OWNER -->|"Ticket & Retro"| SOFIA["Sofia · bstack-tickets"]
     OWNER -->|"Engineering / PR"| POTETO["Current session · Poteto mode"]
-    OWNER -->|"Specialist review / verify"| REVIEW["v7.3 Code Review / Verify / Interrogate"]
+    OWNER -->|"Specialist review / verify"| REVIEW["Code Review / Verify / Interrogate"]
     PRODUCT --> RESULT
     MATT --> RESULT
     SOFIA --> RESULT

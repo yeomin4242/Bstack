@@ -1,38 +1,26 @@
-# Bstack Skill catalog
+# Bstack Skill catalog — Core 18
 
-Choose one distribution: **Core 30** or **Full 38**. The Full variant includes advanced Skills. The two variants have the same plugin identity and must not be loaded simultaneously. The tier changes **public Skill entrypoints**; the internal Poteto playbook documents are shared and their presence does not grant an uninstalled advanced command.
+Choose one distribution: **Core 18** or **Full 24**. This Core distribution exposes the **18 Core public Skills**. Both variants share the same plugin identity (`bstack`) and must not be loaded simultaneously. The tier changes **public Skill entrypoints**; shared facilitation, ticket, exploration, and engineering workflow references live on demand under `workflows/` and `engineering/`.
 
-| Skill | Tier | Role Owner |
-|---|---|---|
-| `bstack` | core | router |
-| `bstack-setup` | core | router |
-| `bstack-project-context` | core | router |
-| `bstack-brainstorm` | core | analyst |
-| `bstack-forge-idea` | core | analyst |
-| `bstack-discover` | core | analyst |
-| `bstack-research` | core | analyst |
-| `bstack-ingest` | core | analyst |
-| `bstack-brief` | core | analyst |
-| `bstack-prd` | core | product-manager |
-| `bstack-ux` | core | ux-designer |
-| `bstack-architecture` | core | architect |
-| `bstack-epics` | core | product-owner |
-| `bstack-stories` | core | product-owner |
-| `bstack-tickets` | core | product-owner |
-| `bstack-build` | core | poteto |
-| `bstack-how` | core | poteto |
-| `bstack-why` | core | poteto |
-| `bstack-architect` | core | poteto |
-| `bstack-impact` | core | poteto |
-| `bstack-review` | core | specialist |
-| `bstack-code-review` | core | specialist |
-| `bstack-interrogate` | core | specialist |
-| `bstack-qa` | core | specialist |
-| `bstack-verify` | core | specialist |
-| `bstack-walkthrough` | core | poteto |
-| `bstack-babysit` | core | poteto |
-| `bstack-ship` | core | poteto |
-| `bstack-retro` | core | product-owner |
-| `bstack-correct` | core | poteto |
+| Skill | Tier | Role Owner | Consolidated Modes / Scope |
+|---|---|---|---|
+| `bstack` | core | router | Entry router, Plan-only, `/bstack setup`, `/bstack context` (`AGENTS.md`), `/bstack customize` |
+| `bstack-reframe` | core | analyst | One-shot expert vocabulary, neighboring-field analogies & rewritten problem statement (`pstack/reframe`) |
+| `bstack-brainstorm` | core | analyst | Brainstorming (`diverge`) + Forge Idea (`forge`) |
+| `bstack-research` | core | analyst | Deep Recon (code+Git+corpus+web) + Distill + Shard |
+| `bstack-brief` | core | analyst | Discovery / Opportunity + Product Brief / PRFAQ (`facilitate.md`) |
+| `bstack-prd` | core | product-manager | PRD (Program/Initiative/Epic) + Capabilities Matrix `CAP-N` (`facilitate.md`) |
+| `bstack-ux` | core | ux-designer | UX flows, `DESIGN.md` / `EXPERIENCE.md`, UI Audit (`facilitate.md`) |
+| `bstack-architecture` | core | architect | Architecture Spine, Epic Tech Design, RFC, ADR, Migration (`facilitate.md`) |
+| `bstack-grill` | core | matt | Brownfield decision-tree grilling (`decision-brief`) + multi-session Wayfinder (`map.md`) |
+| `bstack-tickets` | core | product-owner | Sofia unified: Initiative/Epic `spec`, Story `slice`, `board`, `replan`, `retro` |
+| `bstack-explore` | core | poteto | Read-only code understanding: `how`, `why`, `impact`, `walkthrough` |
+| `bstack-code-design` | core | poteto | Code-level types, signatures, and module boundaries |
+| `bstack-build` | core | poteto | Poteto Build + Amelia verification (`*-result.md`, `NOT VERIFIED`, scope discipline, `TEST`-only, `simplify`) |
+| `bstack-code-review` | core | specialist | BMAD Code Review (`low/medium/high`, N+2 DAG, 2-pass blind, PR temp worktree) + Document Review |
+| `bstack-verify` | core | specialist | Real-surface verification harness creation & maintenance |
+| `bstack-babysit` | core | poteto | PR CI / reviewer / Bugbot triage (never merges) |
+| `bstack-ship` | core | poteto | Independent-verdict + head/base SHA race-protected authorized merge |
+| `bstack-correct` | core | poteto | Repo guardrail hardening (`correct`) + optional workflow/skill improvement (`reflect`) |
 
-The 8 advanced Skills are not included in this package. To use them, switch from Core 30 to Full 38.
+*Full 24 adds 6 advanced Skills: `bstack-party`, `bstack-interrogate`, `bstack-arena`, `bstack-swarm`, `bstack-formal`, and `bstack-eval`.*

@@ -20,9 +20,8 @@ Pick **[Core (18)](https://github.com/yeomin4242/Bstack/blob/main/release/core/C
 | --- | --- |
 | Codex | `$bstack` |
 | Claude Code | `/bstack` |
-| Grok Build desktop (formerly Cursor) | `/bstack` |
+| Grok Build | `/bstack` |
 | Google Antigravity CLI (`agy`) | `/skills` → `/bstack` |
-| Gemini CLI | Ask Gemini to use `bstack` |
 
 **One command does it all:** You don't need to memorize 18 or 24 skill names — just start with `bstack` (`/bstack` or `$bstack`) and describe your goal. Bstack routes to the right role and stage automatically (and you can still invoke individual skills like `bstack-build` directly whenever you want).
 

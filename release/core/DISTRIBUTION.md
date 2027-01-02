@@ -1,12 +1,12 @@
-# Bstack 배포 정책 — 0.0.8
+# Bstack 배포 정책
 
 **로컬 개발과 팀 공유용 배포입니다.** Core 18 또는 Full 24 중 하나를 고릅니다. 별도 `bstack` CLI로 프로젝트에 플랫폼별 Skill을 설치하거나 ZIP을 호스트 플러그인으로 등록할 수 있습니다. 공개 Marketplace 제출이나 자동 설치를 이 릴리스의 완료 조건으로 주장하지 않습니다.
 
 ## 결정된 범위
 
-- 플러그인 ZIP은 **지침 파일과 호스트 설정**을 제공합니다. CLI 설치는 `npx --yes bstack-cli install --variant core --tools codex,claude-code,cursor --yes`로 시작합니다. CLI 배포 파일은 ZIP과 별도로 받습니다.
+- 플러그인 ZIP은 **지침 파일과 호스트 설정**을 제공합니다. CLI 설치는 `npx --yes bstack-cli install --variant core --tools codex,claude-code,grok-build --yes`로 시작합니다. CLI 배포 파일은 ZIP과 별도로 받습니다.
 - 세 호스트의 기존 로컬 플러그인 기능을 사용합니다. **각 호스트에서 실제로 불러오기 전까지 상태는 `NOT RUN`**입니다.
-- Grok Build 데스크톱과 Claude Code 플러그인은 Poteto 구현 하위 에이전트를 포함한 여섯 역할을 등록합니다. 프로젝트 CLI 설치는 Codex에도 여섯 역할을 `.codex/agents/`에 등록합니다.
+- Grok Build와 Claude Code 플러그인은 Poteto·Matt을 포함한 일곱 역할을 등록합니다. 프로젝트 CLI 설치는 Codex에도 일곱 역할을 `.codex/agents/`에 등록합니다.
 - Core와 Full은 플러그인 식별자 `bstack`을 공유합니다. 같은 호스트의 같은 범위에 둘 다 설치하지 않습니다.
 - 옛 `.cursor/skills`, `.agents/skills`, `.claude/skills` 등의 중복 Bstack Wrapper는 **사용자가 소유권 확인 후** 정리합니다. 플러그인은 사용자 파일을 자동으로 삭제하지 않습니다.
 
@@ -14,7 +14,7 @@
 
 | 호스트 | 진입 설정 | 시험 방법 | 확인할 실제 결과 |
 |---|---|---|---|
-| Grok Build 데스크톱 (구 Cursor) | `.cursor-plugin/plugin.json` | 플러그인 폴더를 `~/.cursor/plugins/local/bstack/` 아래에 두고 앱 재시작 또는 Reload Window | Customize에서 18/24 Skill 및 Poteto를 포함한 에이전트 6개 |
+| Grok Build | `.cursor-plugin/plugin.json` | 플러그인 폴더를 `~/.cursor/plugins/local/bstack/` 아래에 두고 앱 재시작 또는 Reload Window | Customize에서 18/24 Skill 및 Poteto·Matt을 포함한 에이전트 7개 |
 | Claude Code | `.claude-plugin/plugin.json` | `claude plugin validate ./bstack`; `claude --plugin-dir ./bstack` | 이름공간 명령 `/bstack:bstack-prd` 및 Agent 등록 |
 | Codex | `.codex-plugin/plugin.json` | 앱/CLI가 지원하는 로컬 Marketplace에 플러그인 폴더 등록 | 18/24 Skill 탐색 및 Poteto Skill 호출 |
 

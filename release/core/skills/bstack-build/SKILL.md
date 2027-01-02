@@ -1,6 +1,6 @@
 ---
 name: bstack-build
-description: "Lead a plan-based Build in Poteto mode with BMAD v7.3 verification discipline: resolve the Plan or ticket, delegate scoped edits to bstack-poteto, write *-result.md AC proof (explicit NOT VERIFIED for unrun checks), enforce scope discipline, or run TEST-only E2E/API and simplify modes. For plan-only, point to bstack."
+description: "Lead a plan-based Build in Poteto mode with BMAD verification discipline: resolve the Plan or ticket, delegate scoped edits to bstack-poteto, write *-result.md AC proof (explicit NOT VERIFIED for unrun checks), enforce scope discipline, or run TEST-only E2E/API and simplify modes. For plan-only, point to bstack."
 ---
 # bstack-build
 
@@ -26,7 +26,7 @@ description: "Lead a plan-based Build in Poteto mode with BMAD v7.3 verification
 
 ## Procedure
 1. **Require explicit build intent & resolve target:** Run [Poteto mode](../../engineering/poteto-mode.md) in the current session and keep ownership of Build there. Resolve an explicitly named Plan, Ticket, spec, or recent exchange Plan first. If a referenced Plan cannot be identified or read, ask for its path before writing files.
-2. **Select specialized v7.3 modes when requested:** Read [Build Evidence & Modes](../../workflows/bmad/build-evidence.md) on demand:
+2. **Select specialized modes when requested:** Read [Build Evidence & Modes](../../workflows/bmad/build-evidence.md) on demand:
    - **`TEST`-only (E2E / API / browser tests, absorbing legacy `qa`):** Add deterministic black-box tests without altering product behavior (except minimal test hooks), run the 2x zero-retry flake gate, and classify failures (`Test wrong` / `Harness wrong` / `App wrong` → `xfail`).
    - **`simplify`:** Simplify a completed diff without altering external behavior or weakening tests, then re-verify.
    - **Standard Build / Bug Fix / Refactor:** Continue with Steps 3–8 below.

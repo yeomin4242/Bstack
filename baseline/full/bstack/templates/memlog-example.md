@@ -13,6 +13,7 @@ The following is an **illustrative Bstack-readable convention**, not a claim tha
 - Assumption: <unconfirmed premise>. Evidence needed: <source or experiment>.
 - Open question: <unresolved product decision>. Owner: <role>. Blocks: <entry IDs, if known>.
 - Event: <YYYY-MM-DD> — <recorded review/status event, only if it happened>.
+- Completion decision: <local Entry ID or standalone Ticket ID> — done. Approved by: <actual approver>. Approved at: <observed date/time>. Acceptance evidence: <path/URL and observed result>.
 ```
 
 ## Rules
@@ -21,5 +22,6 @@ The following is an **illustrative Bstack-readable convention**, not a claim tha
 2. Keep Requirement IDs stable when meaning is unchanged. When meaning changes, record the change and review impacted descendants and Build Plans.
 3. Link every derived Requirement to an actual source or owning parent Requirement; a citation is not approval.
 4. Update the Ticket's `sources:` and `companions:` references when an adopted source changes; do not bulk-copy the referenced document.
-5. A narrative log alone does not validate Ticket Tree consistency. Sofia checks Coverage, `covers`, `after`, unknown blockers and status separately.
-6. Under Markdown-only Bstack, these rules are **Agent instructions**, not a parser or a transaction system; read and reconcile the actual files before asserting success.
+5. For a trackerless Epic, append the completion decision to that Epic’s `.memlog.md`. For standalone backlog work, record it in the owning Ticket’s decision record. Preserve the project’s established record format.
+6. A narrative log alone does not validate Ticket Tree consistency. Sofia checks Coverage, `covers`, `after`, unknown blockers and status separately.
+7. Under Markdown-only Bstack, these rules are **Agent instructions**, not a parser or a transaction system; read and reconcile the actual files before asserting success.

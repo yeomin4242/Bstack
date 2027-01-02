@@ -1,6 +1,6 @@
 ---
 name: bstack-eval
-description: "Evaluate Bstack Skills with blinded tasks, human-calibrated PASS/MID/FAIL grading, multi-turn and fresh-session checks, and blind A/B comparisons (BMAD v7.3 Eval). Not for trusting candidate self-reports as objective success."
+description: "Evaluate Bstack Skills with blinded tasks, human-calibrated PASS/MID/FAIL grading, multi-turn and fresh-session checks, and blind A/B comparisons (BMAD Eval). Not for trusting candidate self-reports as objective success."
 ---
 # bstack-eval
 

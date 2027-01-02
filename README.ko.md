@@ -20,9 +20,8 @@ npx bstack-cli
 | --- | --- |
 | Codex | `$bstack` |
 | Claude Code | `/bstack` |
-| Grok Build 데스크톱 (구 Cursor) | `/bstack` |
+| Grok Build | `/bstack` |
 | Google Antigravity CLI (`agy`) | `/skills` → `/bstack` |
-| Gemini CLI | `bstack` 스킬 사용 요청 |
 
 **`bstack` 하나로 충분합니다:** 18개·24개 스킬 이름을 외울 필요 없이 `bstack`(`/bstack` 또는 `$bstack`)으로 원하는 작업을 말하면 됩니다. 상황에 맞는 역할과 단계를 자동으로 연결해 주며, 필요할 때만 `bstack-build` 같은 개별 스킬을 직접 호출하면 됩니다.
 

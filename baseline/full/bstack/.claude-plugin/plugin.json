@@ -1,12 +1,14 @@
 {
   "name": "bstack",
-  "version": "0.1.1",
-  "description": "BMAD planning and Ticket workflows with Poteto engineering playbooks; instruction-only.",
+  "version": "0.1.2",
+  "description": "Slim All-in-One BMAD planning/tickets/review, Matt Brownfield grilling, and Poteto engineering playbooks; instruction-only.",
   "agents": [
     "./agents/analyst.md",
     "./agents/product-manager.md",
     "./agents/ux-designer.md",
     "./agents/architect.md",
-    "./agents/product-owner.md"
+    "./agents/product-owner.md",
+    "./agents/poteto.md",
+    "./agents/matt.md"
   ]
 }

@@ -1,4 +1,4 @@
-# Bstack Distill Workflow (v7.3 — replaces legacy Ingest)
+# Bstack Distill Workflow (replaces legacy Ingest)
 
 Loaded on demand by `bstack-research` to distill transcripts, threads, memos, or long documents into concise, source-referenced notes while keeping original sources untouched.
 

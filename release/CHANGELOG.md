@@ -1,5 +1,18 @@
 # Bstack 변경 기록
 
+## 0.1.2
+
+- **지원 플랫폼 정리 (Gemini CLI 제거 · Cursor → Grok Build 통일)**:
+  - 지원 플랫폼을 4개(`codex`, `claude-code`, `grok-build`, `agy`)로 정리하고 `gemini` 플랫폼을 제거했습니다.
+  - 기존 `.bstack/install.json`에 `cursor`·`antigravity`·`gemini`가 기록된 프로젝트에서도 `install --yes`·`status`·`uninstall`이 깨지지 않도록 `cursor → grok-build`, `antigravity`/`gemini → agy` 자동 마이그레이션과 대소문자 무시 `--tools` 파싱, 구 `.gemini/` 관리 파일 자동 정리를 추가하고 `verify_release.py` 회귀 테스트를 반영했습니다.
+- **라이브 호스트 E2E 검증 완료 및 `agents/poteto.md` 버그 수정**:
+  - Codex CLI(`0.173.0`), Claude Code(`2.1.358`), Antigravity 7인 Party(Sofia·Matt·Poteto 읽기 전용) 실호출 E2E를 완료하고 결과를 [HOST_EXECUTION_STATUS.md](full/HOST_EXECUTION_STATUS.md)와 [OPEN_ISSUES.md](OPEN_ISSUES.md)에 기록했습니다.
+  - Claude Code `/bstack-party` 라이브 실행 중 발견된 `agents/poteto.md`의 구버전 `skills/poteto-mode/SKILL.md` 경로 누수를 `engineering/poteto-mode.md`로 수정하고, `verify_release.py`에 회귀 차단 규칙을 추가했습니다.
+- **`release/` 정합성 정리 및 바이너리 아카이브 Git 추적 중단**:
+  - `release/{core,full}/` 내부의 잔존 `0.1.0`·`v7.3` 표기 및 `README.ko.md`를 정리하고 `baseline/{core,full}/bstack/`을 현행 `release/`와 완전 동기화했습니다.
+  - `release/*.zip`·`release/*.tgz`를 `.gitignore`에 추가하고 기존 커밋 바이너리를 Git 추적에서 제외해 배포 아카이브는 [GitHub Releases](https://github.com/yeomin4242/Bstack/releases)와 npm으로만 제공하도록 정리했습니다.
+  - `package.json`에 `verify` 및 `pack:release` 스크립트를 추가했습니다. [체크섬](CHECKSUMS_0.1.2.txt) · [GitHub Release](https://github.com/yeomin4242/Bstack/releases/tag/0.1.2)
+
 ## 0.1.1
 
 - **README 및 실행 흐름 히어로 이미지 전면 개편**:
@@ -36,7 +49,7 @@
   - [references/parallel-auto.md](full/references/parallel-auto.md)에 파일 비겹침(`touched_paths`/`parallel_group`, 2~4 worktree 상한), 무인 체크포인트(`plan_checkpoint`/`done_checkpoint`), intent gap 시 `.patch` 보존 롤백, 5-key 오케스트레이터 JSON 요약을 정의했습니다.
   - `bstack-brief`에 `template-prfaq.md` (PRFAQ 건틀릿), `bstack-ux`에 `template-ux-system.md` (Anti-Slop `DESIGN.md`/`EXPERIENCE.md` + 6-State Matrix) 및 온디맨드 [references/design-md-spec.md](full/references/design-md-spec.md)(`DESIGN.md` YAML 토큰 스펙 + 외부 디자인 툴 브리지), `bstack-code-design`에 온디맨드 [references/deep-modules.md](full/references/deep-modules.md)(Deep Modules 어휘 + 얕은 모듈 개선 스캔)을 추가하고, `bstack-build` 내장 리뷰와 단독 `bstack-code-review`의 중복 실행 방지 경계를 명시했습니다.
   - `bstack-party` 로스터를 **7개 페르소나 전체**로 확장해 범위·분할·재계획/출시 기준 안건에 **Sofia (`bstack-product-owner`)**, Brownfield/레거시 안건에 **Matt (`bstack-matt`)**, 개발·구현·리팩토링·검증 안건에 **Poteto (`bstack-poteto`, `Writable: none` 읽기 전용)**가 주제에 맞춰 자동 참여하도록 개선하고, `GLOSSARY.md` 공유 어휘 연결 및 24 Principles 1줄 조향 가이드를 추가했습니다.
-  - 개발 저장소 전용 `evals/` 스위트(`evals/trigger-matrix.json` 24스킬 전수 38쿼리 + `evals/invariants/cases.json` 핵심 불변식 8케이스)를 추가하고 `verify_release.py`에서 24스킬 커버리지·업그레이드 정리·worktree/poly-repo 상속·`.bstack/custom/` 보존을 자동 검증합니다. [검증 리포트](VALIDATION_0.1.0.md) · [체크섬](CHECKSUMS_0.1.0.txt) · [Core ZIP](bstack-core-0.1.0.zip) · [Full ZIP](bstack-full-0.1.0.zip) · [npm 설치용 tarball](bstack-cli-0.1.0.tgz)
+  - 개발 저장소 전용 `evals/` 스위트(`evals/trigger-matrix.json` 24스킬 전수 38쿼리 + `evals/invariants/cases.json` 핵심 불변식 8케이스)를 추가하고 `verify_release.py`에서 24스킬 커버리지·업그레이드 정리·worktree/poly-repo 상속·`.bstack/custom/` 보존을 자동 검증합니다. [검증 리포트](VALIDATION_0.1.0.md) · [체크섬](CHECKSUMS_0.1.0.txt) · [Core ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.1.0) · [Full ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.1.0) · [npm 설치용 tarball](https://github.com/yeomin4242/Bstack/releases/tag/0.1.0)
 
 ## 0.0.8
 
@@ -47,7 +60,7 @@
 - **스킬 이름·경계·오너 정합성 정리**:
   - Poteto 코드 레벨 설계 스킬 `bstack-architect`를 **`bstack-code-design`**으로 리네임해 Winston 에이전트(`bstack-architect`) 및 스킬(`bstack-architecture`)과의 이름 충돌을 완전히 제거했습니다.
   - `bstack-how` vs `bstack-walkthrough`, `bstack-correct` vs `bstack-reflect`의 트리거 설명을 선명하게 구분했습니다.
-  - `bstack-shard` 오너를 `poteto`에서 `analyst` (Mary)로 맞춰 문서/자료 처리 역할 일관성을 확보했습니다. [Core ZIP](bstack-core-0.0.8.zip) · [Full ZIP](bstack-full-0.0.8.zip) · [npm 설치용 tarball](bstack-cli-0.0.8.tgz)
+  - `bstack-shard` 오너를 `poteto`에서 `analyst` (Mary)로 맞춰 문서/자료 처리 역할 일관성을 확보했습니다. [Core ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.0.8) · [Full ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.0.8) · [npm 설치용 tarball](https://github.com/yeomin4242/Bstack/releases/tag/0.0.8)
 
 ## 0.0.7
 
@@ -56,7 +69,7 @@
   - 9개 스킬(`bstack-brainstorm`, `bstack-code-review`, `bstack-customize`, `bstack-eval`, `bstack-project-context`, `bstack-research`, `bstack-retro`, `bstack-review`, `bstack-shard`)에 남아 있던 미존재 `references/*.md` 포인터 52건을 인라인 지침으로 정제해 에이전트가 없는 파일을 찾다 헤매는 문제를 제거했습니다.
 - **Brownfield 진입 가이드 및 자동 제안 보강**:
   - `docs/usage.md` · `docs/usage.ko.md`에 Brownfield 진입 시나리오(`bstack-project-context` · `bstack-verify` 1회 세팅 → `bstack-grill` / `bstack-wayfinder` → 중규모 이상 Plan 선행 후 `bstack-build` → 반복 실수 시 `bstack-correct`)를 추가했습니다.
-  - `references/routing.md`와 `skills/bstack-build/SKILL.md`에 중규모 이상 변경 시 Plan-only 선행 권장, `AGENTS.md` 또는 로컬 검증 하네스 부재 시 `bstack-project-context` / `bstack-verify` 1회 실행 비차단 안내(1줄)를 반영했습니다. [Core ZIP](bstack-core-0.0.7.zip) · [Full ZIP](bstack-full-0.0.7.zip) · [npm 설치용 tarball](bstack-cli-0.0.7.tgz)
+  - `references/routing.md`와 `skills/bstack-build/SKILL.md`에 중규모 이상 변경 시 Plan-only 선행 권장, `AGENTS.md` 또는 로컬 검증 하네스 부재 시 `bstack-project-context` / `bstack-verify` 1회 실행 비차단 안내(1줄)를 반영했습니다. [Core ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.0.7) · [Full ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.0.7) · [npm 설치용 tarball](https://github.com/yeomin4242/Bstack/releases/tag/0.0.7)
 
 ## 0.0.6
 
@@ -65,7 +78,7 @@
   - `bstack-reflect` · `poteto-mode.md` · `authoring-a-skill.md` · `bstack-how` · `bstack-swarm`: Cursor 전용 경로·`subagent_type: "poteto-agent"`/`generalPurpose`·`environment: "cloud"`·`cloud_base_branch`를 호스트 중립 `delegation.md` 기반 위임 표현으로 통일했습니다.
   - `bstack-formal` · `worktree-cleanup.md`: Bstack에 없는 `/statechart`·`/maintain-formal-verification-skill`·`scripts/worktree-audit.sh` 참조를 `bstack-formal` 자체 재검증 및 표준 `git worktree list --porcelain` 절차로 대체했습니다.
   - BMAD 업스트림 스크립트 잔재 전수 제거: `agents/product-owner.md`, `workflows/bmad/{board,slice,spec}.md`, `bstack-{architecture,brief,discover,prd,ux,forge-idea,code-review,qa,retro}`에서 미설치 스크립트(`tickets.py`, `progress.py`, `spec_lint.py`, `resolve_*.py`) 참조를 모두 직접 파일·TOML·마커 점검 지침으로 정리했습니다.
-  - `references/host-adapters.md`에 `0.0.5` 기준 구성(`Skill 31/40개`, `bstack-matt` 포함 에이전트 7개)을 반영했습니다. [Core ZIP](bstack-core-0.0.6.zip) · [Full ZIP](bstack-full-0.0.6.zip) · [npm 설치용 tarball](bstack-cli-0.0.6.tgz)
+  - `references/host-adapters.md`에 `0.0.5` 기준 구성(`Skill 31/40개`, `bstack-matt` 포함 에이전트 7개)을 반영했습니다. [Core ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.0.6) · [Full ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.0.6) · [npm 설치용 tarball](https://github.com/yeomin4242/Bstack/releases/tag/0.0.6)
 
 ## 0.0.5
 
@@ -73,7 +86,7 @@
   - **`bstack-grill` (Core)**: 코드 팩트는 Read-only 서브에이전트(미지원 호스트는 현재 세션 짧은 조회)로 직접 확인하고, 유저에게는 의존성이 풀린 결정(Frontier)만 라운드 단위로 집요하게 물어 Design Tree를 수렴합니다. 제품 코드/테스트/`tickets.toml` 수정 금지, 3~4라운드 초과 시 `[ASSUMPTION]` 마감 또는 승격(Core/Full 분기) 탈출구, `artifact_type: decision-brief` 인계를 적용했습니다.
   - **`bstack-wayfinder` (Full)**: 한 세션에 안 담기는 대형 Brownfield 안개를 로컬 `_bstack-output/wayfinder/<slug>/map.md`의 One-way door 결정 노드(`DEC-xx`, 3~10개)로 관리합니다. `baseline_revision` + `watched_paths` 기반 Drift 재확인, `depends_on` 연쇄 재검토, `needs_probe` Poteto 루프백, 완료 시 `status: handed-off` 인계(소규모 Poteto / 대규모 Winston·Sofia `sources:`)를 적용했습니다.
 - `references/routing.md` Owner 표에 Matt을 추가하고 `/bstack` 멀티 스테이지에서 `bstack-grill`·`bstack-wayfinder`를 Hard Human Gate(자가 답변 금지)로 지정했습니다. `bstack-party` 로스터에서는 Matt을 제외해 다자 토론(`Party`)과 1:1 수렴(`Grill`) 경계를 유지했습니다.
-- 배포 구성을 **Agent 7개 · Core 31 / Full 40**으로 갱신하고 `THIRD_PARTY_NOTICES.md`, `licenses/mattpocock-skills.txt`, `HOST_CHECKLIST.md`(H37–H38 부정 테스트) 및 CLI·플러그인 매니페스트를 `0.0.5`로 맞췄습니다. [Core ZIP](bstack-core-0.0.5.zip) · [Full ZIP](bstack-full-0.0.5.zip) · [npm 설치용 tarball](bstack-cli-0.0.5.tgz)
+- 배포 구성을 **Agent 7개 · Core 31 / Full 40**으로 갱신하고 `THIRD_PARTY_NOTICES.md`, `licenses/mattpocock-skills.txt`, `HOST_CHECKLIST.md`(H37–H38 부정 테스트) 및 CLI·플러그인 매니페스트를 `0.0.5`로 맞췄습니다. [Core ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.0.5) · [Full ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.0.5) · [npm 설치용 tarball](https://github.com/yeomin4242/Bstack/releases/tag/0.0.5)
 
 ## 0.0.4
 
@@ -84,7 +97,7 @@
   - 호스트에 `bstack-<role>` 네이티브 하위 에이전트가 없으면 일반 읽기 전용 워커(`fallback-worker`)에 `agents/<role>.md` 프로필을 전달해 자동 폴백하고, 위임 불가 또는 `--mode session` 시 `SIMULATED (session mode)`로 명시합니다. `PENDING`/`PARTIAL` 조기 반환 시에도 후보안 목록·역할 상태표·이미 도착한 의견을 유지합니다.
   - Codex `.codex/agents/bstack-*.toml` 생성 시 각 BMAD 페르소나의 실제 설명과 Party 후보안 평가 지침을 반영합니다.
 - `bstack` CLI에 `--global` (`-g`) 전역 설치·상태 확인, 관리 파일만 안전하게 제거하는 `uninstall`, 그리고 기존 미관리/수정 Bstack 파일 정리용 `--force` 옵션을 추가했습니다. 전역 설치는 `~/.bstack/plugin/`에 번들을 저장하고 플랫폼별 전역 스킬·에이전트 경로에 절대 경로로 등록합니다.
-- 업스트림 재동기화 도구(`docs/validation/tools/sync_upstream.py`)를 추가하고, `verify_release.py`에 중복 섹션·미해결 Jinja·비호환 명령어 및 BMAD 원본 스킬명 누수·Party 필수 블록·5개 플랫폼 프로젝트/`--global` CLI 설치 및 링크 전수 검사를 추가했습니다. [Core ZIP](bstack-core-0.0.4.zip) · [Full ZIP](bstack-full-0.0.4.zip) · [npm 설치용 tarball](bstack-cli-0.0.4.tgz)
+- 업스트림 재동기화 도구(`docs/validation/tools/sync_upstream.py`)를 추가하고, `verify_release.py`에 중복 섹션·미해결 Jinja·비호환 명령어 및 BMAD 원본 스킬명 누수·Party 필수 블록·5개 플랫폼 프로젝트/`--global` CLI 설치 및 링크 전수 검사를 추가했습니다. [Core ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.0.4) · [Full ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.0.4) · [npm 설치용 tarball](https://github.com/yeomin4242/Bstack/releases/tag/0.0.4)
 
 ## 0.0.3
 
@@ -93,19 +106,19 @@
 - 기존 설치에서 `npx bstack-cli@latest install --yes`로 업데이트하는 방법을 문서에 추가했습니다. 공개된 `0.0.1`에서 설정과 프로젝트 문서를 유지하고, 직접 수정한 관리 파일을 만나면 변경 없이 멈추는 것을 확인했습니다.
 - Build는 작업 단위의 위임과 검증 상태를 Plan에 기록하고 재개할 때 기존 결과를 확인합니다.
 - 설치 화면과 문서에 Grok Build 데스크톱의 새 이름을 반영했습니다. `--tools grok-build`와 `--tools cursor`는 같은 프로젝트 구성을 사용합니다.
-- Codex 프로젝트 설치에 여섯 역할을 등록하고 Party, Arena, Swarm, Code Review, Eval의 하위 에이전트 호출을 보강했습니다. [Core ZIP](bstack-core-0.0.3.zip) · [Full ZIP](bstack-full-0.0.3.zip) · [npm 설치용 tarball](bstack-cli-0.0.3.tgz)
+- Codex 프로젝트 설치에 여섯 역할을 등록하고 Party, Arena, Swarm, Code Review, Eval의 하위 에이전트 호출을 보강했습니다. [Core ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.0.3) · [Full ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.0.3) · [npm 설치용 tarball](https://github.com/yeomin4242/Bstack/releases/tag/0.0.3)
 
 ## 0.0.2
 
 - npm 패키지에 공개 GitHub 저장소와 프로젝트 홈페이지를 등록했습니다.
 - 두 README에서 영문·한국어 사용 가이드, Mermaid 작업별 흐름도, 설치 GIF로 바로 이동할 수 있습니다.
-- CLI와 Core·Full 플러그인 버전을 `0.0.2`로 맞췄습니다. [Core ZIP](bstack-core-0.0.2.zip) · [Full ZIP](bstack-full-0.0.2.zip) · [npm 설치용 tarball](bstack-cli-0.0.2.tgz)
+- CLI와 Core·Full 플러그인 버전을 `0.0.2`로 맞췄습니다. [Core ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.0.2) · [Full ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.0.2) · [npm 설치용 tarball](https://github.com/yeomin4242/Bstack/releases/tag/0.0.2)
 
 ## 0.0.1
 
 Core 30과 Full 38은 같은 이름의 로컬 플러그인으로 배포합니다. 두 변형의 `VERSION`과 Cursor·Claude Code·Codex Manifest, 배포 안내와 ZIP 파일명에 `0.0.1`을 사용합니다. 비교 출처는 원래의 v0.2.2 입력본입니다.
 
-배포 작업본과 npm 패키지 내부에서 `release/core/`와 `release/full/`을 사용합니다. ZIP 이름에도 변형과 버전을 표시합니다. [Core ZIP](bstack-core-0.0.1.zip) · [Full ZIP](bstack-full-0.0.1.zip)
+배포 작업본과 npm 패키지 내부에서 `release/core/`와 `release/full/`을 사용합니다. ZIP 이름에도 변형과 버전을 표시합니다. [Core ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.0.1) · [Full ZIP](https://github.com/yeomin4242/Bstack/releases/tag/0.0.1)
 
 | 변경 파일 | 사용자에게 보이는 동작 |
 |---|---|

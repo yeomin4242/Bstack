@@ -3,9 +3,9 @@
 A stage contract captures user goal, observable done predicate, exclusions, source paths, qualified Ticket/Requirement refs if applicable, accepted product constraints, unknowns, intended output and permission boundaries. **Do not create fake Tickets for small direct tasks.**
 
 - A resolved Ticket/Entry and its source/companion documents are the execution spec; a stale PRD doesn't override settled Sofia Requirements.
-- Story Acceptance may be finalized by a Build Plan when entry alone is thin. Don't fabricate previously approved Acceptance IDs.
-- An Investigation contract is read-only; a Multi-phase Plan ends with a plan; Feature/Bug Fix require matching-surface checks; Shipping requires separate authorization and actual independent verdict according to project policy.
-- A named Skill and a new requested effect can conflict. Explain the mismatch or explicitly choose a new requested stage; don't silently bypass the existing playbook's safety/exit contract.
+- Use the Entry's accepted, runnable verification. A Plan can add technical checks within that scope. Return missing or ambiguous product acceptance to Sofia.
+- An Investigation contract is read-only; a Plan-only request writes one Plan file and ends the invocation. A separate explicit Build request authorizes later implementation. Feature/Bug Fix require matching-surface checks; Shipping requires separate authorization and actual independent verdict according to project policy.
+- Respect the requested effect and the named Skill’s stop contract. A plan-only request submitted to Build stops before edits and points to the dedicated Bstack Entry route.
 - Each handoff reports artifact paths, evidence, blockers, role and precise next step. Completion claims need observed proof, not an Agent's confidence.
 
 See `../workflows/bmad/handoff.md`.

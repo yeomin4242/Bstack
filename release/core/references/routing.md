@@ -1,4 +1,4 @@
-# Bstack routing, named Skills and stage transitions (v0.1.0)
+# Bstack routing, named Skills and stage transitions
 
 ## One deterministic entry policy
 
@@ -18,7 +18,7 @@
 | System Architecture Spine, Epic Tech Design, RFC, ADR, Migration | Winston (`architect`) | `bstack-architecture` |
 | Initiative, Thin/Refined Epic, Story slicing, board, replan, retrospective | Sofia (`product-owner`) | `bstack-tickets` |
 | Read-only code exploration (`how`/`why`/`impact`/`walkthrough`), code design, plans, build/`TEST`-only/simplify, PR follow-up, shipping, guardrail hardening | Poteto (`poteto`) | `bstack-explore`, `bstack-code-design`, `/bstack` (Plan), `bstack-build`, `bstack-babysit`, `bstack-ship`, `bstack-correct` |
-| Independent v7.3 Code/Document Review, real-surface verification, falsifying probes | Selected specialist Skill | `bstack-code-review`, `bstack-verify`, `bstack-interrogate` (Full) |
+| Independent Code/Document Review, real-surface verification, falsifying probes | Selected specialist Skill | `bstack-code-review`, `bstack-verify`, `bstack-interrogate` (Full) |
 | Advanced comparison, parallel execution, formal verification, human-calibrated skill evals | Full advanced Skills | `bstack-arena`, `bstack-swarm`, `bstack-formal`, `bstack-eval` (Full) |
 
 ## Multi-stage coordination (only from `/bstack`)
